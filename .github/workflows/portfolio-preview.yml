@@ -1,4 +1,4 @@
-name: Portfolio static validation
+name: Portfolio validation
 on:
   push:
     branches:
@@ -9,38 +9,29 @@ permissions:
   contents: read
 
 jobs:
-  static:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Verify JavaScript syntax
-        run: node --check docs/app.js
-      - name: Inspect HTML, internal anchors and local assets
-        run: |
-          python - <<'PY'
-          from html.parser import HTMLParser
-          from pathlib import Path
-
-          class Audit(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.ids=set()
-                  self.links=[]
-                  self.assets=[]
-              def handle_starttag(self, tag, attrs):
-                  a=dict(attrs)
-                  if 'id' in a: self.ids.add(a['id'])
-                  if tag=='a' and 'href' in a: self.links.append(a['href'])
-                  if tag in ('script','link') and a.get('src','').startswith('./'): self.assets.append(a['src'])
-                  if tag=='link' and a.get('href','').startswith('./'): self.assets.append(a['href'])
-
-          page=Path("docs/index.html")
-          audit=Audit(); audit.feed(page.read_text(encoding="utf8"))
-          missing=[href for href in audit.links if href.startswith('#') and href[1:] not in audit.ids]
-          assert not missing, f"Broken internal links: {missing}"
-          for asset in audit.assets:
-              assert (page.parent / asset).is_file(), f"Missing local asset: {asset}"
-          assert len([x for x in audit.links if 'github.com/MohammedZaidO' in x]) >= 4
-          print(f"PASS: {len(audit.ids)} anchors, {len(audit.links)} links, {len(audit.assets)} local assets")
-          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: JavaScript syntax
+        run: node --check docs/assets/js/site.js
+      - name: Static audit (anchors, assets, metadata, sitemap, legacy files)
+        run: npm run check
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser + axe tests at 320/375/390/768/1024/1440 px
+        run: npm run test:e2e
+        env:
+          CI: "true"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

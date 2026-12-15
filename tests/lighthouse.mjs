@@ -1,0 +1,30 @@
+// Runs Lighthouse (mobile + desktop) against the local static server and writes reports/lighthouse.md + JSON.
+import lighthouse from "lighthouse";
+import * as chromeLauncher from "chrome-launcher";
+import { writeFile, mkdir } from "node:fs/promises";
+import { start } from "./serve.mjs";
+
+const PORT = 4174;
+const pages = ["", "projects/talentgraph/", "projects/apex-engine/", "projects/terranexus-ai/", "projects/liwalink-nexus/"];
+const server = await start(PORT);
+const chrome = await chromeLauncher.launch({ chromePath: process.env.CHROME_PATH, chromeFlags: ["--headless=new", "--no-sandbox"] });
+const rows = [], raw = {};
+for (const formFactor of ["mobile", "desktop"]) {
+  const config = formFactor === "desktop" ? (await import("lighthouse/core/config/desktop-config.js")).default : undefined;
+  for (const p of pages) {
+    const url = `http://localhost:${PORT}/MyPortfolio/${p}`;
+    const { lhr } = await lighthouse(url, { port: chrome.port, output: "json", logLevel: "error", onlyCategories: ["performance", "accessibility", "best-practices", "seo"] }, config);
+    const s = k => Math.round(lhr.categories[k].score * 100);
+    const a = k => lhr.audits[k]?.displayValue ?? "";
+    const row = { page: "/" + p, formFactor, performance: s("performance"), accessibility: s("accessibility"), bestPractices: s("best-practices"), seo: s("seo"), lcp: a("largest-contentful-paint"), cls: a("cumulative-layout-shift"), tbt: a("total-blocking-time"), fcp: a("first-contentful-paint") };
+    rows.push(row); raw[`${formFactor} ${p || "/"}`] = { categories: row, failing: Object.values(lhr.audits).filter(x => x.score !== null && x.score < 0.9 && x.scoreDisplayMode === "binary").map(x => x.id) };
+    console.log(JSON.stringify(row));
+  }
+}
+await chrome.kill(); server.close();
+await mkdir("reports", { recursive: true });
+const md = `# Lighthouse results\n\nLighthouse ${(await import("lighthouse/package.json", { with: { type: "json" } })).default.version}, headless Chrome, local static server (\`npm run lighthouse\`). Mobile uses Lighthouse's default simulated throttling (Moto G Power, slow 4G); desktop uses the desktop preset. Measured ${new Date().toISOString().slice(0, 10)}.\n\n| Page | Form factor | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|\n` +
+  rows.map(r => `| \`${r.page}\` | ${r.formFactor} | ${r.performance} | ${r.accessibility} | ${r.bestPractices} | ${r.seo} | ${r.fcp} | ${r.lcp} | ${r.tbt} | ${r.cls} |`).join("\n") + "\n";
+await writeFile("reports/lighthouse.md", md);
+await writeFile("reports/lighthouse.json", JSON.stringify(raw, null, 2));
+console.log("\n" + md);

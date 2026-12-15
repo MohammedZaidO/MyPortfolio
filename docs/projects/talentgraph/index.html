@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalentGraph — case study · Mohammed Zaid</title>
+<meta name="description" content="TalentGraph case study: an idempotent GH Archive ingestion pipeline on PostgreSQL with transactional rollback, rejection diagnostics and a pipeline health API.">
+<meta name="author" content="Mohammed Zaid">
+<link rel="canonical" href="https://mohammedzaido.github.io/MyPortfolio/projects/talentgraph/">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammed Zaid — Engineering Portfolio">
+<meta property="og:title" content="TalentGraph — case study · Mohammed Zaid">
+<meta property="og:description" content="TalentGraph case study: an idempotent GH Archive ingestion pipeline on PostgreSQL with transactional rollback, rejection diagnostics and a pipeline health API.">
+<meta property="og:url" content="https://mohammedzaido.github.io/MyPortfolio/projects/talentgraph/">
+<meta property="og:image" content="https://mohammedzaido.github.io/MyPortfolio/assets/og/talentgraph.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TalentGraph — case study · Mohammed Zaid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TalentGraph — case study · Mohammed Zaid">
+<meta name="twitter:description" content="TalentGraph case study: an idempotent GH Archive ingestion pipeline on PostgreSQL with transactional rollback, rejection diagnostics and a pipeline health API.">
+<meta name="twitter:image" content="https://mohammedzaido.github.io/MyPortfolio/assets/og/talentgraph.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem("mz-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "TalentGraph", "description": "TalentGraph case study: an idempotent GH Archive ingestion pipeline on PostgreSQL with transactional rollback, rejection diagnostics and a pipeline health API.", "codeRepository": "https://github.com/MohammedZaidO/TalentGraph", "author": {"@type": "Person", "name": "Mohammed Zaid", "url": "https://mohammedzaido.github.io/MyPortfolio/"}, "programmingLanguage": ["Python", "SQL"]}</script>
+</head>
+<body class="case" style="--c:var(--tg)">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="../../" aria-label="Mohammed Zaid — home"><span class="brand-mark" aria-hidden="true">MZ</span><span>Mohammed Zaid<small>Applied AI · Data Engineering</small></span></a>
+    <ul class="nav-links" id="site-menu"><li><a href="../../#work">Work</a></li><li><a href="../../#capabilities">Capabilities</a></li><li><a href="../../#evidence">Evidence</a></li><li><a href="../../#research">Research</a></li><li><a href="../../#about">About</a></li><li class="menu-only"><a href="https://github.com/MohammedZaidO" target="_blank" rel="noopener">GitHub</a></li><li class="menu-only"><a href="https://www.linkedin.com/in/mohammedzaidmz/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    <div class="nav-actions">
+      <a class="icon-btn social" href="https://github.com/MohammedZaidO" target="_blank" rel="noopener" aria-label="GitHub profile (opens in new tab)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <a class="icon-btn social" href="https://www.linkedin.com/in/mohammedzaidmz/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in new tab)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.63 13.63h-2.37V9.92c0-.89-.02-2.03-1.24-2.03-1.24 0-1.43.97-1.43 1.97v3.77H6.22V6h2.28v1.04h.03a2.5 2.5 0 0 1 2.24-1.23c2.4 0 2.85 1.58 2.85 3.63v4.19ZM3.54 4.96a1.37 1.37 0 1 1 0-2.75 1.37 1.37 0 0 1 0 2.75Zm1.19 8.67H2.36V6h2.37v7.63ZM14.81 0H1.18C.53 0 0 .52 0 1.15v13.7C0 15.48.53 16 1.18 16h13.63c.65 0 1.19-.52 1.19-1.15V1.15C16 .52 15.46 0 14.81 0Z"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </nav>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="cs-crumbs"><ol class="crumbs"><li><a href="../../">Home</a></li><li><a href="../../#work">Work</a></li><li aria-current="page">TalentGraph</li></ol></nav>
+    <header class="cs-hero">
+      <span class="status" style="--c:var(--tg)"><span class="dot"></span>Data engineering · development preview</span>
+      <h1 class="hero-title">TalentGraph</h1>
+      <p class="lead">A developer-activity pipeline built to answer a data-engineering question first: can an hourly batch be re-run safely, and does it explain what it rejected? It ingests GH Archive into PostgreSQL and exposes run health next to the analytics.</p>
+      <div class="cs-actions"><a class="btn" href="https://github.com/MohammedZaidO/TalentGraph" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Source code</a></div>
+      <ul class="cs-meta"><li><span>Type</span><b>Independent project</b></li><li><span>Stack</span><b>Python · PostgreSQL · FastAPI · Docker</b></li><li><span>Data</span><b>GH Archive (public) + labelled synthetic</b></li><li><span>Status</span><b>Development preview</b></li></ul>
+    </header>
+    <figure class="cs-shot panel reveal"><img src="../../assets/shots/talentgraph-dashboard-1440.webp" srcset="../../assets/shots/talentgraph-dashboard-800.webp 800w, ../../assets/shots/talentgraph-dashboard-1440.webp 1440w" sizes="(max-width: 1200px) 100vw, 1200px" width="1440" height="900" alt="TalentGraph dashboard showing 10,000 synthetic events, 800 developers, 350 repositories, an activity trend and event distribution" fetchpriority="high" decoding="async"><figcaption class="small muted">Local Docker run on the synthetic namespace. Synthetic records are labelled in the interface.</figcaption></figure>
+  </div>
+  <div class="container section-sm">
+    <div class="cs-layout">
+      <nav aria-label="On this page"><ul class="toc"><li><a href="#problem">Problem</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#decisions">Engineering decisions</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#limits">Limitations & next steps</a></li></ul></nav>
+      <div class="prose"><section id="problem" class="reveal" aria-labelledby="problem-h"><h2 id="problem-h">Problem</h2><p>Public activity data arrives as large hourly archives with malformed records, retries and overlaps. A pipeline that silently drops records or double-counts a re-run produces dashboards nobody should trust.</p><p>TalentGraph is deliberately <strong>not</strong> a hiring score: the README states that activity volume is not a proxy for skill and that no sensitive attributes are inferred.</p></section><section id="architecture" class="reveal" aria-labelledby="architecture-h"><h2 id="architecture-h">Architecture</h2><div class="arch panel" data-arch>
+  <p class="arch-hint small muted">Select a component to trace its connections.</p>
+  <div class="arch-stage" role="group" aria-label="TalentGraph data pipeline architecture"><noscript><p>Interactive diagram requires JavaScript; the component list below describes the same architecture.</p></noscript></div>
+  <div class="arch-detail" aria-live="polite"><p class="small muted">Hover or tap a component to see what it does and where it is implemented.</p></div>
+  <script type="application/json">{"initial": "pipe", "lanes": [{"title": "Sources", "nodes": [{"id": "gha", "label": "GH Archive", "tech": "hourly .json.gz", "detail": "Public GitHub event archive. One UTC hour is requested per batch, e.g. <code>pipeline.py --hour 2026-01-01-0</code>.", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/pipeline.py"}, {"id": "syn", "label": "Synthetic generator", "tech": "deterministic \u00b7 10k", "detail": "Deterministic generator configured for 10,000 events across 800 developers and 350 repositories, stored in a separate source namespace and labelled in the UI.", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/pipeline.py"}]}, {"title": "Ingest", "nodes": [{"id": "pipe", "label": "Batch pipeline", "tech": "Python \u00b7 psycopg", "detail": "Streams the hour, validates each record and writes inside one transaction. A failed batch rolls back fully; a successful batch is recorded so re-runs skip it.", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/pipeline.py"}, {"id": "rel", "label": "Reliability layer", "tech": "retries \u00b7 validation", "detail": "Bounded retries for timeouts and HTTP 429/500/502/503/504 with 1/2/4 s backoff; strict validation records the ordinal and reason of each rejected record (no raw payloads retained).", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/reliability.py"}]}, {"title": "Store", "nodes": [{"id": "ev", "label": "events", "tech": "PK (source, id)", "detail": "Source-separated activity table. The composite primary key makes inserts conflict-safe, so overlapping batches cannot create duplicates.", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/schema.sql"}, {"id": "runs", "label": "runs + rejected_records", "tech": "run history", "detail": "Each batch records status, received / inserted / rejected counts and errors. A partial unique index allows only one successful run per batch.", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/schema.sql"}, {"id": "views", "label": "developers \u00b7 run_health", "tech": "SQL views", "detail": "Views aggregate developers by stable actor ID and derive duplicates, duration and events-per-second per run.", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/schema.sql"}]}, {"title": "Serve", "nodes": [{"id": "api", "label": "FastAPI", "tech": "/api/overview \u00b7 /api/health", "detail": "Read-only endpoints for overview metrics, developer search with pagination limits, and pipeline health. OpenAPI docs at <code>/docs</code>.", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/app.py"}, {"id": "dash", "label": "Dashboard", "tech": "HTML \u00b7 Docker", "detail": "Responsive dashboard with activity trend, event distribution, most-active repositories, quality metrics and a pipeline control centre.", "evidence": "https://github.com/MohammedZaidO/TalentGraph/blob/main/dashboard.html"}]}], "edges": [["gha", "pipe"], ["syn", "ev"], ["pipe", "rel"], ["pipe", "ev"], ["pipe", "runs"], ["ev", "views"], ["runs", "views"], ["views", "api"], ["api", "dash"]]}</script>
+</div>
+<details class="data"><summary>Component list (text alternative)</summary><ul class="bullets"><li><strong>GH Archive</strong> — Public GitHub event archive. One UTC hour is requested per batch, e.g. <code>pipeline.py --hour 2026-01-01-0</code>.</li><li><strong>Synthetic generator</strong> — Deterministic generator configured for 10,000 events across 800 developers and 350 repositories, stored in a separate source namespace and labelled in the UI.</li><li><strong>Batch pipeline</strong> — Streams the hour, validates each record and writes inside one transaction. A failed batch rolls back fully; a successful batch is recorded so re-runs skip it.</li><li><strong>Reliability layer</strong> — Bounded retries for timeouts and HTTP 429/500/502/503/504 with 1/2/4 s backoff; strict validation records the ordinal and reason of each rejected record (no raw payloads retained).</li><li><strong>events</strong> — Source-separated activity table. The composite primary key makes inserts conflict-safe, so overlapping batches cannot create duplicates.</li><li><strong>runs + rejected_records</strong> — Each batch records status, received / inserted / rejected counts and errors. A partial unique index allows only one successful run per batch.</li><li><strong>developers · run_health</strong> — Views aggregate developers by stable actor ID and derive duplicates, duration and events-per-second per run.</li><li><strong>FastAPI</strong> — Read-only endpoints for overview metrics, developer search with pagination limits, and pipeline health. OpenAPI docs at <code>/docs</code>.</li><li><strong>Dashboard</strong> — Responsive dashboard with activity trend, event distribution, most-active repositories, quality metrics and a pipeline control centre.</li></ul></details></section><section id="decisions" class="reveal" aria-labelledby="decisions-h"><h2 id="decisions-h">Engineering decisions</h2><div class="kv"><div><h3>Idempotency at the key</h3><p>Composite primary key <code>(source, id)</code> plus a partial unique index on successful runs, so repeating an hour is a no-op.</p></div><div><h3>All-or-nothing batches</h3><p>Stream interruptions roll back the whole batch — no partial event or rejection writes survive a failure.</p></div><div><h3>Explain rejections</h3><p>Each rejected record stores its ordinal and reason in <code>rejected_records</code>; raw payloads are intentionally not retained.</p></div><div><h3>Observability in SQL</h3><p>The <code>run_health</code> view derives duplicates, duration and throughput, served by <code>GET /api/health</code>.</p></div></div></section><section id="evidence" class="reveal" aria-labelledby="evidence-h"><h2 id="evidence-h">Evidence</h2><div class="stat-row"><div><b>10,000</b><span>synthetic events configured</span></div><div><b>800</b><span>developers in the synthetic set</span></div><div><b>350</b><span>repositories</span></div><div><b>1 · 2 · 4 s</b><span>bounded retry backoff</span></div></div><p class="small muted">Counts are from <code>GET /api/overview</code> on a local <code>docker compose up</code> of the synthetic namespace. Integration results against live GH Archive hours are marked as pending in the repository and are not claimed here. Source: <a class="link ext" href="https://github.com/MohammedZaidO/TalentGraph#readme" target="_blank" rel="noopener">TalentGraph README</a>.</p></section><section id="limits" class="reveal" aria-labelledby="limits-h"><h2 id="limits-h">Limitations & next steps</h2><ul class="bullets"><li>Synchronous ingestion on PostgreSQL — not a distributed processing engine.</li><li>Retries cover request establishment, not mid-stream failures; re-run the hour to recover.</li><li>GitHub REST enrichment, Prefect scheduling and Power BI are listed as future extensions.</li><li>Local development credentials only; not intended to be exposed publicly without authentication.</li></ul></section></div>
+    </div>
+  </div>
+  <div class="container section-sm">
+    <nav class="pager" aria-label="More case studies">
+      <a href="../../projects/liwalink-nexus/"><span>← Previous</span><b>LiwaLink Nexus</b></a>
+      <a class="next" href="../../projects/apex-engine/"><span>Next →</span><b>APEX Engine</b></a>
+    </nav>
+  </div>
+</main>
+<dialog class="lightbox" aria-label="Screenshot preview"><div class="lightbox-bar"><span class="lightbox-caption"></span><button class="icon-btn lightbox-close" type="button" aria-label="Close preview"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div><img alt="" width="1440" height="900"></dialog>
+<footer class="site-footer">
+  <div class="container footer-row">
+    <p>© <span id="year">2026</span> Mohammed Zaid · Dubai, UAE · Static site, no tracking.</p>
+    <ul>
+      <li><a href="https://github.com/MohammedZaidO" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mohammedzaidmz/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/MohammedZaidO/MyPortfolio" target="_blank" rel="noopener">Site source</a></li>
+      <li><a href="https://github.com/MohammedZaidO/MyPortfolio/tree/main" target="_blank" rel="noopener">Original portfolio (legacy)</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../../assets/vendor/lenis.min.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{
+  "mobile /": {
+    "categories": {
+      "page": "/",
+      "formFactor": "mobile",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "2.8 s",
+      "cls": "0",
+      "tbt": "80 ms",
+      "fcp": "1.7 s"
+    },
+    "failing": []
+  },
+  "mobile projects/talentgraph/": {
+    "categories": {
+      "page": "/projects/talentgraph/",
+      "formFactor": "mobile",
+      "performance": 96,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "2.6 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.7 s"
+    },
+    "failing": []
+  },
+  "mobile projects/apex-engine/": {
+    "categories": {
+      "page": "/projects/apex-engine/",
+      "formFactor": "mobile",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "2.6 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "fcp": "1.5 s"
+    },
+    "failing": []
+  },
+  "mobile projects/terranexus-ai/": {
+    "categories": {
+      "page": "/projects/terranexus-ai/",
+      "formFactor": "mobile",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "2.9 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.5 s"
+    },
+    "failing": []
+  },
+  "mobile projects/liwalink-nexus/": {
+    "categories": {
+      "page": "/projects/liwalink-nexus/",
+      "formFactor": "mobile",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "2.6 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "fcp": "1.5 s"
+    },
+    "failing": []
+  },
+  "desktop /": {
+    "categories": {
+      "page": "/",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "0.4 s"
+    },
+    "failing": [
+      "label-content-name-mismatch"
+    ]
+  },
+  "desktop projects/talentgraph/": {
+    "categories": {
+      "page": "/projects/talentgraph/",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "cls": "0.001",
+      "tbt": "0 ms",
+      "fcp": "0.4 s"
+    },
+    "failing": [
+      "label-content-name-mismatch"
+    ]
+  },
+  "desktop projects/apex-engine/": {
+    "categories": {
+      "page": "/projects/apex-engine/",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "0.4 s"
+    },
+    "failing": [
+      "label-content-name-mismatch"
+    ]
+  },
+  "desktop projects/terranexus-ai/": {
+    "categories": {
+      "page": "/projects/terranexus-ai/",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "cls": "0.001",
+      "tbt": "0 ms",
+      "fcp": "0.4 s"
+    },
+    "failing": [
+      "label-content-name-mismatch"
+    ]
+  },
+  "desktop projects/liwalink-nexus/": {
+    "categories": {
+      "page": "/projects/liwalink-nexus/",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "0.4 s"
+    },
+    "failing": [
+      "label-content-name-mismatch"
+    ]
+  }
+}

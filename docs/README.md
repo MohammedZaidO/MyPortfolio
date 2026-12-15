@@ -1,35 +1,43 @@
-# Engineering portfolio redesign — isolated preview
+# Engineering Portfolio 2.0 (`docs/`)
 
-This is a **review branch** for a modern static portfolio. The existing root `index.html`, `style.css` and image assets in `main` are untouched.
+Static, framework-free portfolio for Mohammed Zaid. The original site at the repository root (`index.html`, `style.css`, images) is untouched and remains the rollback option.
 
-## Run
+## Structure
 
-Open `docs/index.html` in a browser, or serve the `docs` directory using a simple local HTTP server:
-
-```bash
-python -m http.server 8080 --directory docs
+```
+docs/
+  index.html                    home: hero schematic, project bento + search/filter, capabilities, evidence charts, research, background
+  projects/<slug>/index.html    case studies: talentgraph, apex-engine, terranexus-ai, liwalink-nexus
+  assets/css/site.css           design tokens (dark/light), layout, components, motion
+  assets/js/site.js             progressive enhancement: theme, nav, search/filter, tabs, charts, architecture diagrams, lightbox
+  assets/shots/                 real screenshots of the public demos / local runs (WebP, 800 + 1440 w)
+  assets/og/                    1200×630 social preview images (npm run og)
+  assets/fonts/                 Geist + Geist Mono (SIL OFL)
+  assets/vendor/lenis.min.js    smooth scrolling (MIT); disabled for reduced motion and touch
+  404.html · sitemap.xml · robots.txt · site.webmanifest · favicon.svg
 ```
 
-Then open http://127.0.0.1:8080.
+Content is plain HTML. Chart values and architecture diagrams live in `<script type="application/json">` blocks next to the markup that uses them, so every number sits beside its source link. Without JavaScript every page still renders its content, data tables and component lists.
 
-## Architecture and scope
+## Content rules
 
-- Responsive, dark-themed, original HTML/CSS portfolio with no frameworks, SDKs, tracking, APIs or build step.
-- Functional, accessible category filters, keyboard focus states, navigation anchors and reduced-motion support.
-- Four verified public repositories, including actual live demos where available.
-- No invented performance, revenue, awards, user counts or paid-client claims.
-- Honest separation between deployed demo functionality and unvalidated real-world outcomes.
-- Links lead to existing project repositories and public demos.
+- Every metric links to the report in the project repository it came from; synthetic or replay data is labelled where it appears.
+- No contact form, testimonials, invented metrics or unverified experience.
 
-## Review checklist
+## Run and test
 
-- [ ] Real desktop/mobile browser rendering at 320, 375, 390, 768, 1024, 1440 px.
-- [ ] English copy, grammar and current evidence reviewed.
-- [ ] Internal anchor links and external repository/demo links confirmed.
-- [ ] Project filters and keyboard accessibility manually verified.
-- [ ] Lighthouse accessibility/performance measured, with actual reports.
-- [ ] No accidental external API calls, secrets, or tracking.
-- [ ] Existing original site remains available for rollback.
-- [ ] Owner explicitly approves any merge and GitHub Pages activation.
+```bash
+npm ci
+npm run serve          # http://localhost:4173/MyPortfolio/ (legacy site at /legacy/)
+npm run check          # static audit; add -- --external to request every outbound link
+npm run test:e2e       # Playwright + axe at 320/375/390/768/1024/1440 px, interactions, 404, legacy
+npm run lighthouse     # writes reports/lighthouse.md
+npm run og             # re-render social preview images
+npm run screenshots    # re-capture demo screenshots (needs network)
+```
 
-This work is **not yet publicly deployed** and no browser performance score has been claimed.
+Set `CHROME_PATH` to use a system Chrome instead of Playwright's Chromium.
+
+## Release (owner approval required)
+
+Not deployed. To publish later: GitHub → Settings → Pages → Deploy from branch → `main` / `docs`. Canonical URLs assume `https://mohammedzaido.github.io/MyPortfolio/`; update `BASE` in metadata, `sitemap.xml` and `robots.txt` if a custom domain is used.
