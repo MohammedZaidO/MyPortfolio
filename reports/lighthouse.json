@@ -9,7 +9,7 @@
       "seo": 100,
       "lcp": "2.8 s",
       "cls": "0",
-      "tbt": "80 ms",
+      "tbt": "40 ms",
       "fcp": "1.7 s"
     },
     "failing": []
@@ -39,7 +39,7 @@
       "seo": 100,
       "lcp": "2.6 s",
       "cls": "0",
-      "tbt": "10 ms",
+      "tbt": "20 ms",
       "fcp": "1.5 s"
     },
     "failing": []
@@ -63,13 +63,13 @@
     "categories": {
       "page": "/projects/liwalink-nexus/",
       "formFactor": "mobile",
-      "performance": 97,
+      "performance": 96,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
       "lcp": "2.6 s",
       "cls": "0",
-      "tbt": "10 ms",
+      "tbt": "90 ms",
       "fcp": "1.5 s"
     },
     "failing": []
@@ -117,7 +117,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.6 s",
-      "cls": "0",
+      "cls": "0.001",
       "tbt": "0 ms",
       "fcp": "0.4 s"
     },
@@ -151,7 +151,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.6 s",
-      "cls": "0",
+      "cls": "0.001",
       "tbt": "0 ms",
       "fcp": "0.4 s"
     },

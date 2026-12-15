@@ -48,8 +48,17 @@
   };
   menuBtn?.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
   menu?.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  const menuOpen = () => menuBtn?.getAttribute("aria-expanded") === "true";
+  menuBtn?.addEventListener("click", e => { if (menuOpen() && e.detail === 0) requestAnimationFrame(() => $("a", menu)?.focus()); });
   addEventListener("keydown", e => {
-    if (e.key === "Escape" && menuBtn?.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); }
+    if (e.key === "Escape" && menuOpen()) { setMenu(false); menuBtn.focus(); }
+    if (e.key === "Tab" && menuOpen()) {
+      const links = $$("a", menu), first = links[0], last = links[links.length - 1];
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); menuBtn.focus(); }
+      else if (!e.shiftKey && document.activeElement === menuBtn) { e.preventDefault(); first?.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); menuBtn.focus(); }
+      else if (e.shiftKey && document.activeElement === menuBtn) { e.preventDefault(); last?.focus(); }
+    }
   });
 
   /* smooth scrolling (desktop, motion allowed) ---------------------------- */
@@ -131,6 +140,7 @@
     };
     btns.forEach(b => {
       b.addEventListener("click", () => select(b.dataset.path));
+      b.addEventListener("focus", () => select(b.dataset.path));
       if (finePointer.matches) b.addEventListener("mouseenter", () => select(b.dataset.path));
     });
     if (btns[0]) select(btns[0].dataset.path);
@@ -156,7 +166,7 @@
       f.append(badge);
     });
 
-    const apply = (announce = true) => {
+    const apply = () => {
       const terms = norm(input?.value.trim() || "").split(/\s+/).filter(Boolean);
       let shown = 0;
       cards.forEach((c, i) => {
@@ -168,7 +178,7 @@
       });
       filters.forEach(f => f.setAttribute("aria-pressed", String(f.dataset.filter === current)));
       if (empty) empty.hidden = shown !== 0;
-      if (status && announce) {
+      if (status) {
         const label = filters.find(f => f.dataset.filter === current)?.firstChild?.textContent.trim() || "All";
         status.textContent = `Showing ${shown} of ${cards.length} projects` + (current !== "all" ? ` in ${label}` : "") + (terms.length ? ` matching “${input.value.trim()}”` : "") + ".";
       }
@@ -189,7 +199,7 @@
     const params = new URLSearchParams(location.search);
     if (params.get("q") && input) input.value = params.get("q");
     if (params.get("filter") && filters.some(f => f.dataset.filter === params.get("filter"))) current = params.get("filter");
-    apply(false);
+    apply();
   }
 
   /* tabs (capabilities) — WAI-ARIA tabs pattern -------------------------- */
@@ -206,8 +216,13 @@
           if (sel && !reduceMotion.matches) { panel.removeAttribute("data-entering"); void panel.offsetWidth; panel.setAttribute("data-entering", ""); }
         }
       });
-      if (focus) tab.focus();
+      if (focus) {
+        tab.focus({ preventScroll: true });
+        if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      }
     };
+    const syncOrientation = () => list.setAttribute("aria-orientation", getComputedStyle(list).flexDirection === "row" ? "horizontal" : "vertical");
+    syncOrientation(); addEventListener("resize", syncOrientation);
     tabs.forEach((tab, i) => {
       tab.addEventListener("click", () => activate(tab));
       tab.addEventListener("keydown", e => {
