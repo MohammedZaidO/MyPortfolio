@@ -1,0 +1,46 @@
+name: Portfolio static validation
+on:
+  push:
+    branches:
+      - feature/engineering-portfolio-redesign
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify JavaScript syntax
+        run: node --check docs/app.js
+      - name: Inspect HTML, internal anchors and local assets
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids=set()
+                  self.links=[]
+                  self.assets=[]
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if 'id' in a: self.ids.add(a['id'])
+                  if tag=='a' and 'href' in a: self.links.append(a['href'])
+                  if tag in ('script','link') and a.get('src','').startswith('./'): self.assets.append(a['src'])
+                  if tag=='link' and a.get('href','').startswith('./'): self.assets.append(a['href'])
+
+          page=Path("docs/index.html")
+          audit=Audit(); audit.feed(page.read_text(encoding="utf8"))
+          missing=[href for href in audit.links if href.startswith('#') and href[1:] not in audit.ids]
+          assert not missing, f"Broken internal links: {missing}"
+          for asset in audit.assets:
+              assert (page.parent / asset).is_file(), f"Missing local asset: {asset}"
+          assert len([x for x in audit.links if 'github.com/MohammedZaidO' in x]) >= 4
+          print(f"PASS: {len(audit.ids)} anchors, {len(audit.links)} links, {len(audit.assets)} local assets")
+          PY
