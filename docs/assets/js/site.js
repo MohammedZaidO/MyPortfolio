@@ -533,7 +533,7 @@
   if (tocLinks.length && hasIO) {
     const map = new Map(tocLinks.map(a => [document.getElementById(a.hash.slice(1)), a]).filter(([s]) => s));
     const io = new IntersectionObserver(entries => {
-      for (const en of entries) if (en.isIntersecting) { tocLinks.forEach(a => a.classList.remove("active")); map.get(en.target)?.classList.add("active"); }
+      for (const en of entries) if (en.isIntersecting) { tocLinks.forEach(a => { a.classList.remove("active"); a.removeAttribute("aria-current"); }); const a = map.get(en.target); if (a) { a.classList.add("active"); a.setAttribute("aria-current", "location"); } }
     }, { rootMargin: "-30% 0px -60% 0px" });
     map.forEach((_, s) => io.observe(s));
   }
@@ -603,6 +603,7 @@
       else if (e.key === "Enter") { e.preventDefault(); run(active); }
     });
     pal.addEventListener("click", e => { if (e.target === pal) pal.close(); });
+    $(".palette-close", pal)?.addEventListener("click", () => pal.close());
   }
 
   /* footer: local time in Dubai + year ----------------------------------- */

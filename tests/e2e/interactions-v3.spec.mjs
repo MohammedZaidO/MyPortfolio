@@ -233,3 +233,61 @@ test.describe("case-study publication layout", () => {
     }
   });
 });
+
+test.describe("rev 3.0 browser-test regressions", () => {
+  test("unselected schematic labels keep full opacity (AA contrast)", async ({ page }) => {
+    for (const theme of ["dark", "light"]) {
+      await page.addInitScript(t => localStorage.setItem("mz-theme", t), theme);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto("./");
+      await page.locator('.legend button[data-path="apex"]').click();
+      const dim = page.locator(".schematic .node:not(.on)").first();
+      expect(Number(await dim.evaluate(el => getComputedStyle(el).opacity))).toBe(1);
+      const ink3 = await page.evaluate(() => { const d = document.createElement("span"); d.style.color = "var(--ink-3)"; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; });
+      await expect.poll(() => dim.locator("text").evaluate(el => getComputedStyle(el).fill)).toBe(ink3);
+    }
+  });
+
+  test("palette has a tappable close button and a touch entry point at 390 px", async ({ browser }) => {
+    const ctx = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto("./");
+    const btn = page.locator(".palette-btn");
+    await expect(btn).toBeVisible();
+    await btn.tap();
+    await expect(page.locator("dialog.palette")).toBeVisible();
+    await page.locator(".palette-close").tap();
+    await expect(page.locator("dialog.palette")).toBeHidden();
+    await ctx.close();
+  });
+
+  test("lightbox opens centred in the viewport", async ({ page }) => {
+    for (const w of [320, 1440]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto("projects/talentgraph/");
+      await page.locator('.gallery button[data-w="390"]').click();
+      const box = await page.locator("dialog.lightbox").boundingBox();
+      expect(Math.abs(box.x + box.width / 2 - w / 2)).toBeLessThan(3);
+      expect(Math.abs(box.y + box.height / 2 - 450)).toBeLessThan(3);
+      await page.keyboard.press("Escape");
+    }
+  });
+
+  test("story tags stay inside the viewport at 320 px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("./");
+    const over = await page.locator(".story-tag, .story-n").evaluateAll(els => els.filter(e => e.getBoundingClientRect().right > innerWidth).map(e => e.textContent));
+    expect(over).toEqual([]);
+  });
+
+  test("TOC exposes the current section and stays available on small screens", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("projects/talentgraph/");
+    await page.locator('.toc a[href="#decisions"]').click();
+    await expect(page.locator('.toc a[href="#decisions"]')).toHaveAttribute("aria-current", "location");
+    await expect(page.locator('.toc a[aria-current]')).toHaveCount(1);
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect(page.locator('.toc a[href="#limits"]')).toBeVisible();
+  });
+});
