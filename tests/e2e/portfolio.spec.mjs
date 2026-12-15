@@ -132,8 +132,8 @@ test.describe("home interactions", () => {
   test("theme toggle switches and persists", async ({ page }) => {
     const before = await page.evaluate(() => document.documentElement.dataset.theme);
     await page.click(".theme-toggle");
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).not.toBe(before);
     const after = await page.evaluate(() => document.documentElement.dataset.theme);
-    expect(after).not.toBe(before);
     await page.reload();
     expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(after);
   });
