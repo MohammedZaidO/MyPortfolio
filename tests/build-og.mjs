@@ -7,28 +7,32 @@ import { writeFileSync, rmSync } from "node:fs";
 const docs = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../docs");
 const url = p => "file://" + path.join(docs, p);
 const cards = [
-  { out: "home", kicker: "Applied AI · Data Engineering · Dubai", title: "Mohammed Zaid", sub: "Data systems and applied AI, measured honestly.", tags: ["TalentGraph", "APEX Engine", "TerraNexus AI", "LiwaLink Nexus"], shot: "terra-overview", color: "#f5b544" },
-  { out: "talentgraph", kicker: "Case study · Data engineering", title: "TalentGraph", sub: "Idempotent GH Archive ingestion on PostgreSQL with run health.", tags: ["Python", "PostgreSQL", "FastAPI", "Docker"], shot: "talentgraph-dashboard", color: "#7aa2ff" },
-  { out: "apex-engine", kicker: "Case study · Fintech SDK", title: "APEX Engine", sub: "Zero-dependency TypeScript + Canvas 2D charting SDK.", tags: ["21.08 kB gzip", "30.73 ms / 100k bars", "0 deps"], shot: "apex-terminal", color: "#4ade80" },
-  { out: "terranexus-ai", kicker: "Case study · Applied AI · IoT", title: "TerraNexus AI", sub: "Calibrated ONNX screening, VPD and HiGHS irrigation.", tags: ["n = 145 field audit", "ECE 0.1198", "Arduino serial"], shot: "terra-vision", color: "#a3e635" },
-  { out: "liwalink-nexus", kicker: "Case study · Operations research", title: "LiwaLink Nexus", sub: "OR-Tools MILP for fair cooperative procurement.", tags: ["200/200 units", "HHI 0.202", "3.39 ms OPTIMAL"], shot: "liwa-command", color: "#f5b544" },
+  { out: "home", kicker: "Applied AI · Data engineering · Dubai", title: "Mohammed <em>Zaid</em>", sub: "Builds data systems & applied AI — and publishes the evidence.", tags: ["TalentGraph", "APEX Engine", "TerraNexus AI", "LiwaLink Nexus"], shot: "tg22-quality", color: "#c9f35c" },
+  { out: "talentgraph", kicker: "Case study № 01 · Data engineering · v2.2.0", title: "TalentGraph", sub: "Schema contracts, bulk COPY, lineage and replay on PostgreSQL 16.", tags: ["2.17× vs row-by-row", "137,019 real events", "Prefect 3"], shot: "tg22-overview", color: "#86c9b9" },
+  { out: "apex-engine", kicker: "Case study № 02 · Fintech SDK", title: "APEX Engine", sub: "Zero-dependency TypeScript + Canvas 2D charting SDK.", tags: ["21.08 kB gzip", "30.73 ms / 100k bars", "0 deps"], shot: "apex-terminal", color: "#c9f35c" },
+  { out: "terranexus-ai", kicker: "Case study № 03 · Applied AI · IoT", title: "TerraNexus AI", sub: "Calibrated ONNX screening, VPD and HiGHS irrigation.", tags: ["n = 145 field audit", "ECE 0.1198", "Arduino serial"], shot: "terra-vision", color: "#e8895e" },
+  { out: "liwalink-nexus", kicker: "Case study № 04 · Operations research", title: "LiwaLink Nexus", sub: "OR-Tools MILP for fair cooperative procurement.", tags: ["200/200 units", "HHI 0.202", "3.39 ms OPTIMAL"], shot: "liwa-command", color: "#ddb862" },
 ];
 const html = c => `<!doctype html><html><head><style>
-@font-face{font-family:G;src:url("${url("assets/fonts/Geist-Variable.woff2")}")}
-@font-face{font-family:M;src:url("${url("assets/fonts/GeistMono-Variable.woff2")}")}
+@font-face{font-family:S;src:url("${url("assets/fonts/InstrumentSerif-Regular.woff2")}")}
+@font-face{font-family:S;font-style:italic;src:url("${url("assets/fonts/InstrumentSerif-Italic.woff2")}")}
+@font-face{font-family:G;src:url("${url("assets/fonts/InstrumentSans-Variable.woff2")}")}
+@font-face{font-family:M;src:url("${url("assets/fonts/JetBrainsMono-Variable.woff2")}")}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#0b0c0e;color:#f4f4f5;font-family:G;position:relative;overflow:hidden}
-.grid{position:absolute;inset:0;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:22px 22px}
-.l{position:absolute;left:64px;top:64px;width:560px;display:flex;flex-direction:column;gap:22px;height:502px}
-.k{font:500 17px M;letter-spacing:.06em;text-transform:uppercase;color:#a1a1aa;display:flex;align-items:center;gap:12px}
-.k i{width:10px;height:10px;border-radius:50%;background:${c.color};box-shadow:0 0 0 4px ${c.color}33}
-h1{font-size:${c.title.length > 12 ? 76 : 88}px;letter-spacing:-.045em;line-height:.95;font-weight:600}
-p{font-size:28px;line-height:1.3;color:#c4c4cc;letter-spacing:-.01em}
-ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding:0}
-li{font:500 16px M;padding:8px 14px;border:1px solid #2a2d33;border-radius:999px;color:#d4d4d8;background:#131417}
-.s{position:absolute;left:670px;top:84px;width:640px;height:462px;border-radius:16px;border:1px solid #2a2d33;overflow:hidden;box-shadow:0 30px 80px #0009}
+body{width:1200px;height:630px;background:#0c0c0a;color:#ede8dd;font-family:G;position:relative;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:radial-gradient(rgba(237,232,221,.09) 1px,transparent 1px);background-size:24px 24px}
+.l{position:absolute;left:60px;top:56px;width:600px;display:flex;flex-direction:column;gap:20px;height:520px}
+.k{font:500 15px M;letter-spacing:.1em;text-transform:uppercase;color:#959084;display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(237,232,221,.3)}
+.k i{width:9px;height:9px;border-radius:50%;background:${c.color}}
+h1{font:400 ${c.title.length > 14 ? 92 : 108}px/0.9 S;letter-spacing:-.035em;margin-top:8px}
+h1 em{font-style:italic}
+p{font-size:26px;line-height:1.3;color:#bdb7ab}
+ul{list-style:none;display:flex;flex-wrap:wrap;gap:0;margin-top:auto;padding:0;border-top:1px solid rgba(237,232,221,.17)}
+li{font:500 15px M;padding:12px 18px 0 0;color:#bdb7ab}
+li:not(:last-child)::after{content:"/";margin-left:18px;color:rgba(237,232,221,.3)}
+.s{position:absolute;left:700px;top:84px;width:620px;height:462px;border:1px solid rgba(237,232,221,.3);overflow:hidden;background:#11110f}
+.s::before{content:"";position:absolute;inset:0;box-shadow:inset 3px 0 0 ${c.color};z-index:1}
 .s img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.f{position:absolute;left:64px;bottom:40px;font:500 15px M;color:#71717a}
 </style></head><body><div class="grid"></div>
 <div class="l"><span class="k"><i></i>${c.kicker}</span><h1>${c.title}</h1><p>${c.sub}</p><ul>${c.tags.map(t => `<li>${t}</li>`).join("")}</ul></div>
 <div class="s"><img src="${url(`assets/shots/${c.shot}-1440.webp`)}"></div>

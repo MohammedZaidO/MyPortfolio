@@ -1,4 +1,4 @@
-# Engineering Portfolio 2.0 (`docs/`)
+# Engineering Portfolio — rev 3.0 (`docs/`)
 
 Static, framework-free portfolio for Mohammed Zaid. The original site at the repository root (`index.html`, `style.css`, images) is untouched and remains the rollback option.
 
@@ -6,18 +6,20 @@ Static, framework-free portfolio for Mohammed Zaid. The original site at the rep
 
 ```
 docs/
-  index.html                    home: hero schematic, project bento + search/filter, capabilities, evidence charts, research, background
+  index.html                    home: typographic hero + Fig. 1 schematic, project index (search/filter, screenshot previews),
+                                sticky system stories, principles, capabilities, evidence charts, research, background, contact
   projects/<slug>/index.html    case studies: talentgraph, apex-engine, terranexus-ai, liwalink-nexus
   assets/css/site.css           design tokens (dark/light), layout, components, motion
-  assets/js/site.js             progressive enhancement: theme, nav, search/filter, tabs, charts, architecture diagrams, lightbox
+  assets/js/site.js             progressive enhancement (no dependencies): theme + view transitions, nav indicator, command palette (Ctrl/⌘K),
+                                search/filter, index previews, sticky stories, tabs, charts, architecture diagrams, lightbox,
+                                cursor ring / magnetic CTAs / parallax (fine pointer + motion allowed only)
   assets/shots/                 real screenshots of the public demos / local runs (WebP, 800 + 1440 w)
   assets/og/                    1200×630 social preview images (npm run og)
-  assets/fonts/                 Geist + Geist Mono (SIL OFL)
-  assets/vendor/lenis.min.js    smooth scrolling (MIT); disabled for reduced motion and touch
+  assets/fonts/                 Instrument Serif, Instrument Sans, JetBrains Mono — self-hosted, latin subset (SIL OFL, see LICENSES-OFL.txt)
   404.html · sitemap.xml · robots.txt · site.webmanifest · favicon.svg
 ```
 
-Content is plain HTML. Chart values and architecture diagrams live in `<script type="application/json">` blocks next to the markup that uses them, so every number sits beside its source link. Without JavaScript every page still renders its content, data tables and component lists.
+Scrolling is native (CSS `scroll-behavior`), with no scroll hijacking; every animation is disabled under `prefers-reduced-motion`. Content is plain HTML. Chart values and architecture diagrams live in `<script type="application/json">` blocks next to the markup that uses them, so every number sits beside its source link. Without JavaScript every page still renders its content, data tables and component lists.
 
 ## Content rules
 

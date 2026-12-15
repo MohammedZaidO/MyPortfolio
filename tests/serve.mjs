@@ -5,6 +5,7 @@ import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.PORT || 4173);
@@ -27,8 +28,12 @@ export function start(port = PORT) {
     const file = await resolve(urlPath);
     try {
       if (!file) throw new Error("not found");
-      const body = await readFile(file);
-      res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "public, max-age=3600" });
+      let body = await readFile(file);
+      const type = types[path.extname(file)] || "application/octet-stream";
+      const headers = { "Content-Type": type, "Cache-Control": "public, max-age=3600", "Vary": "Accept-Encoding" };
+      // gzip text responses, as GitHub Pages does
+      if (/text|javascript|json|svg|xml|manifest/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) { body = gzipSync(body); headers["Content-Encoding"] = "gzip"; }
+      res.writeHead(200, headers);
       res.end(body);
     } catch {
       const body = await readFile(path.join(root, "docs/404.html"));
