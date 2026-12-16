@@ -831,3 +831,5 @@ mark.hl{background:linear-gradient(transparent 60%,var(--mark) 60%);color:inheri
 .hero-role-line{max-width:38ch}
 .hero-grid{row-gap:clamp(20px,2.6vw,36px)}
 .hero-intro .glance{margin-top:20px}
+@media (max-width:640px){.hero .lead{font-size:17px;line-height:1.5}.hero-role-line{font-size:19px}.hero-intro .glance{margin-top:16px}.glance dd{font-size:14px}}
+@media (max-width:360px){.hero{padding-top:calc(var(--header-h) + 14px)}.glance-sub{display:none}.glance>div{grid-template-columns:64px minmax(0,1fr);gap:8px}}

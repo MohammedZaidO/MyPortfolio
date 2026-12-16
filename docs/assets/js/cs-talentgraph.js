@@ -4,8 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  let lastMove = 0;
-  addEventListener("pointermove", () => { lastMove = performance.now(); }, { passive: true });
+  let hovered = null;
 
   const er = $("[data-er]");
   if (er) {
@@ -64,7 +63,7 @@
     };
     cards.forEach((c, id) => {
       c.addEventListener("click", () => selectTable(id));
-      if (fine.matches) c.addEventListener("mouseenter", () => { if (performance.now() - lastMove < 120) selectTable(id); });
+      if (fine.matches) c.addEventListener("pointermove", () => { if (hovered !== c) { hovered = c; selectTable(id); } }); c.addEventListener("pointerleave", () => { hovered = null; });
     });
     $$(".er-v", er).forEach(v => v.addEventListener("click", () => selectView(v.dataset.v)));
     if ("ResizeObserver" in window) new ResizeObserver(draw).observe(stage);

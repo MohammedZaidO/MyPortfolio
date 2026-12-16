@@ -129,6 +129,8 @@ test.describe("APEX terminal", () => {
 test.describe("TerraNexus field report", () => {
   test("wiring sheet highlights components and marks unconnected parts", async ({ page }) => {
     await page.goto("projects/terranexus-ai/#bench");
+    await expect(page.locator("#bench")).toHaveClass(/\bin\b/);
+    await page.locator("#bench").evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished))); // reveal settled
     await page.locator('.pin-btn[data-pin="relay"]').click();
     await expect(page.locator('.wiring .w[data-w="relay"]')).toHaveClass(/on/);
     await expect(page.locator(".pin-detail")).toContainText("ENABLE_RELAY 0");

@@ -3,8 +3,7 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  let lastMove = 0;
-  addEventListener("pointermove", () => { lastMove = performance.now(); }, { passive: true });
+  let hovered = null;
 
   const reg = $("[data-region]");
   if (reg) {
@@ -21,7 +20,7 @@
     };
     btns.forEach(b => {
       b.addEventListener("click", () => pick(b.dataset.hub));
-      if (fine.matches) b.addEventListener("mouseenter", () => { if (performance.now() - lastMove < 120) pick(b.dataset.hub); });
+      if (fine.matches) b.addEventListener("pointermove", () => { if (hovered !== b) { hovered = b; pick(b.dataset.hub); } }); b.addEventListener("pointerleave", () => { hovered = null; });
     });
     pick("mezairaa");
   }

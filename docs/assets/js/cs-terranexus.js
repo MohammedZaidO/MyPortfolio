@@ -3,8 +3,6 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  let lastMove = 0;
-  addEventListener("pointermove", () => { lastMove = performance.now(); }, { passive: true });
 
   const bench = $("[data-bench]");
   if (bench) {
@@ -16,7 +14,7 @@
     };
     btns.forEach(b => {
       b.addEventListener("click", () => pick(b.dataset.pin));
-      if (fine.matches) b.addEventListener("mouseenter", () => { if (performance.now() - lastMove < 120) pick(b.dataset.pin); });
+      if (fine.matches) b.addEventListener("pointermove", () => { if (b.getAttribute("aria-pressed") !== "true") pick(b.dataset.pin); });
     });
     pick("soil");
   }
