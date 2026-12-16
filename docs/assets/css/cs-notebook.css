@@ -65,6 +65,7 @@
 .rl-v{overflow-wrap:anywhere;min-width:0}
 .rl-v b{color:var(--ink);font-weight:600}
 .rl-v .warn{color:var(--pen)}
+[data-theme="light"] .rl-v .warn{color:#96301f}
 .rl-v code{font-size:.92em}
 .runlog.playing .rl-line:not(.shown){visibility:hidden}
 .rl-line.cur{background:color-mix(in srgb,var(--c) 12%,transparent)}

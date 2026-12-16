@@ -88,8 +88,8 @@
       const k = { ArrowLeft: -1, ArrowRight: 1, PageDown: -8, PageUp: 8 }[e.key];
       if (k) { e.preventDefault(); pick(cur + k); } else if (e.key === "Home") { e.preventDefault(); pick(0); } else if (e.key === "End") { e.preventDefault(); pick(shown - 1); }
     });
-    $$("[data-jump]", root).forEach(b => b.addEventListener("click", () => pick(+b.dataset.jump)));
     let raf = 0;
+    $$("[data-jump]", root).forEach(b => b.addEventListener("click", () => { cancelAnimationFrame(raf); raf = 0; shown = N; pick(+b.dataset.jump); }));
     replay?.addEventListener("click", () => {
       cancelAnimationFrame(raf);
       if (reduce.matches) { shown = N; pick(N - 1); return; }

@@ -156,3 +156,32 @@ test.describe("identity and budgets", () => {
     expect(total).toBeLessThan(750 * 1024);
   });
 });
+
+test.describe("review fixes", () => {
+  test("APEX jump buttons work while the stream is replaying", async ({ page }) => {
+    await page.goto("./");
+    const card = page.locator(".card-apex");
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator("[data-preview]")).toHaveAttribute("data-ready", "1");
+    await card.locator(".pv-play").click();
+    await card.locator('[data-jump="27"]').click();
+    await expect(card.locator(".pv-status")).toContainText("Missing interval");
+    await page.waitForTimeout(600);
+    await expect(card.locator("canvas")).toHaveAttribute("aria-valuenow", "28");
+  });
+
+  test("TalentGraph run-log WARN label meets AA contrast in light theme", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("mz-theme", "light"));
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("projects/talentgraph/");
+    const ratio = await page.locator(".rl-v .warn").first().evaluate(el => {
+      const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      let n = el, bg = "rgba(0, 0, 0, 0)";
+      while (n && /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { bg = getComputedStyle(n).backgroundColor; n = n.parentElement; }
+      if (/rgba\(0, 0, 0, 0\)/.test(bg)) bg = getComputedStyle(document.body).backgroundColor;
+      const a = lum(getComputedStyle(el).color), b = lum(bg);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+});

@@ -3,29 +3,31 @@
     "categories": {
       "page": "/",
       "formFactor": "mobile",
-      "performance": 98,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.3 s",
-      "cls": "0",
-      "tbt": "0 ms",
-      "fcp": "1.7 s"
+      "lcp": "2.0 s",
+      "cls": "0.001",
+      "tbt": "30 ms",
+      "fcp": "1.4 s"
     },
-    "failing": []
+    "failing": [
+      "aria-allowed-role"
+    ]
   },
   "mobile projects/talentgraph/": {
     "categories": {
       "page": "/projects/talentgraph/",
       "formFactor": "mobile",
-      "performance": 97,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.3 s",
-      "cls": "0",
+      "lcp": "2.0 s",
+      "cls": "0.012",
       "tbt": "0 ms",
-      "fcp": "2.1 s"
+      "fcp": "1.5 s"
     },
     "failing": []
   },
@@ -37,10 +39,10 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
-      "cls": "0.012",
+      "lcp": "1.8 s",
+      "cls": "0.011",
       "tbt": "0 ms",
-      "fcp": "1.7 s"
+      "fcp": "1.5 s"
     },
     "failing": []
   },
@@ -48,14 +50,14 @@
     "categories": {
       "page": "/projects/terranexus-ai/",
       "formFactor": "mobile",
-      "performance": 98,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.1 s",
-      "cls": "0.005",
-      "tbt": "0 ms",
-      "fcp": "1.7 s"
+      "lcp": "2.0 s",
+      "cls": "0.012",
+      "tbt": "80 ms",
+      "fcp": "1.4 s"
     },
     "failing": []
   },
@@ -63,14 +65,14 @@
     "categories": {
       "page": "/projects/liwalink-nexus/",
       "formFactor": "mobile",
-      "performance": 97,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.3 s",
-      "cls": "0.018",
+      "lcp": "2.1 s",
+      "cls": "0.011",
       "tbt": "0 ms",
-      "fcp": "1.8 s"
+      "fcp": "1.5 s"
     },
     "failing": []
   },
@@ -82,12 +84,13 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "0.5 s",
+      "lcp": "0.4 s",
       "cls": "0",
-      "tbt": "0 ms",
+      "tbt": "10 ms",
       "fcp": "0.4 s"
     },
     "failing": [
+      "aria-allowed-role",
       "label-content-name-mismatch"
     ]
   },
@@ -100,7 +103,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.5 s",
-      "cls": "0.003",
+      "cls": "0.006",
       "tbt": "0 ms",
       "fcp": "0.4 s"
     },
@@ -117,7 +120,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.4 s",
-      "cls": "0.011",
+      "cls": "0.005",
       "tbt": "0 ms",
       "fcp": "0.4 s"
     },
@@ -134,9 +137,9 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.5 s",
-      "cls": "0.009",
+      "cls": "0.002",
       "tbt": "0 ms",
-      "fcp": "0.4 s"
+      "fcp": "0.3 s"
     },
     "failing": [
       "label-content-name-mismatch"
@@ -151,7 +154,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.5 s",
-      "cls": "0.01",
+      "cls": "0.009",
       "tbt": "0 ms",
       "fcp": "0.4 s"
     },
