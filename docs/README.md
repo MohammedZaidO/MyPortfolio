@@ -16,7 +16,8 @@ docs/
   assets/shots/                 real screenshots of the public demos / local runs (WebP, 800 + 1440 w)
   assets/og/                    1200×630 social preview images (npm run og)
   assets/fonts/                 Instrument Serif, Instrument Sans, JetBrains Mono — self-hosted, latin subset (SIL OFL, see LICENSES-OFL.txt)
-  404.html · sitemap.xml · robots.txt · site.webmanifest · favicon.svg
+  assets/icons/                 PNG favicon, apple-touch and manifest icons rendered from favicon.svg (npm run icons)
+  404.html · sitemap.xml · robots.txt · site.webmanifest · favicon.svg · .nojekyll
 ```
 
 Scrolling is native (CSS `scroll-behavior`), with no scroll hijacking; every animation is disabled under `prefers-reduced-motion`. Content is plain HTML. Chart values and architecture diagrams live in `<script type="application/json">` blocks next to the markup that uses them, so every number sits beside its source link. Without JavaScript every page still renders its content, data tables and component lists.
@@ -43,3 +44,14 @@ Set `CHROME_PATH` to use a system Chrome instead of Playwright's Chromium.
 ## Release (owner approval required)
 
 Not deployed. To publish later: GitHub → Settings → Pages → Deploy from branch → `main` / `docs`. Canonical URLs assume `https://mohammedzaido.github.io/MyPortfolio/`; update `BASE` in metadata, `sitemap.xml` and `robots.txt` if a custom domain is used.
+
+## Hosting and rollback
+
+GitHub Pages serves this folder from `main` → `/docs` at `https://mohammedzaido.github.io/MyPortfolio/`. Every page uses relative paths (the 404 page uses `/MyPortfolio/` absolute paths because it is served from any URL), so the site works under that base path and locally at `npm run serve`.
+
+To roll back, use either option:
+
+1. **Serve the legacy site:** Settings → Pages → Branch `main`, folder `/ (root)`. The original `index.html`, `style.css` and images at the repository root are unchanged. Or run `gh api -X PUT repos/MohammedZaidO/MyPortfolio/pages -f "source[branch]=main" -f "source[path]=/"`.
+2. **Revert the redesign:** `git revert -m 1 <merge-commit>` on `main`, then keep or switch the Pages folder as above.
+
+To take the site offline: Settings → Pages → Unpublish (or `gh api -X DELETE repos/MohammedZaidO/MyPortfolio/pages`).

@@ -8,6 +8,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  let lastMove = 0;
+  addEventListener("pointermove", () => { lastMove = performance.now(); }, { passive: true });
   const wide = matchMedia("(min-width: 901px)");
   const motionOK = () => !reduceMotion.matches;
   const hasIO = "IntersectionObserver" in window;
@@ -179,7 +181,7 @@
     btns.forEach(b => {
       b.addEventListener("click", () => select(b.dataset.path));
       b.addEventListener("focus", () => select(b.dataset.path));
-      if (finePointer.matches) b.addEventListener("mouseenter", () => select(b.dataset.path));
+      if (finePointer.matches) b.addEventListener("mouseenter", () => { if (performance.now() - lastMove < 120) select(b.dataset.path); });
     });
     if (btns[0]) select(btns[0].dataset.path);
     if (motionOK()) schematic.classList.add("live");
@@ -520,7 +522,7 @@
     };
     nodes.forEach((v, k) => {
       v.el.addEventListener("click", () => select(k));
-      if (finePointer.matches) v.el.addEventListener("mouseenter", () => select(k));
+      if (finePointer.matches) v.el.addEventListener("mouseenter", () => { if (performance.now() - lastMove < 120) select(k); });
     });
     if ("ResizeObserver" in window) new ResizeObserver(draw).observe(stage);
     addEventListener("load", draw);

@@ -277,5 +277,5 @@ test("404 page and legacy site are served", async ({ page }) => {
 });
 
 test("SEO files are served", async ({ request }) => {
-  for (const f of ["sitemap.xml", "robots.txt", "site.webmanifest", "favicon.svg", "assets/og/home.png"]) expect((await request.get(f)).status(), f).toBe(200);
+  for (const f of ["sitemap.xml", "robots.txt", "site.webmanifest", "favicon.svg", "assets/og/home.png", "assets/icons/favicon-32.png", "assets/icons/apple-touch-icon.png", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/icon-maskable-512.png", ".nojekyll"]) expect((await request.get(f)).status(), f).toBe(200);
 });

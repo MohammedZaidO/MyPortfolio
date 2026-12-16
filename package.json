@@ -9,7 +9,8 @@
     "test:e2e": "playwright test",
     "lighthouse": "node tests/lighthouse.mjs",
     "screenshots": "node tests/capture-screens.mjs",
-    "og": "node tests/build-og.mjs"
+    "og": "node tests/build-og.mjs",
+    "icons": "node tests/build-icons.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
