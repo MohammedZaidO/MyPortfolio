@@ -53,8 +53,8 @@ test.describe("command palette", () => {
     for (const c of CASES) {
       await page.goto(`projects/${c}/`);
       await page.keyboard.press("Control+k");
-      await page.locator("dialog.palette input").fill("index");
-      await expect(page.locator("dialog.palette [role=option]").first()).toContainText("Index");
+      await page.locator("dialog.palette input").fill("projects");
+      await expect(page.locator("dialog.palette [role=option]").first()).toContainText("Projects");
       await page.keyboard.press("Escape");
     }
   });
@@ -66,7 +66,10 @@ test.describe("project index", () => {
     await page.goto("./#work");
     const row = page.locator("#project-grid .row").nth(1);
     await row.scrollIntoViewIfNeeded();
-    await row.hover({ position: { x: 300, y: 30 } });
+    await page.evaluate(() => document.fonts.ready);
+    const rb = await row.boundingBox();
+    await page.mouse.move(rb.x + 300, rb.y + 30);
+    await page.mouse.move(rb.x + 304, rb.y + 32, { steps: 2 });
     const pv = page.locator(".index-preview");
     await expect(pv).toHaveClass(/show/);
     await expect(pv.locator("img")).toHaveAttribute("src", /apex-terminal-800\.webp$/);
@@ -139,10 +142,13 @@ test.describe("stories, nav and motion", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("./");
     const cta = page.locator(".hero-ctas .btn-primary");
-    await page.waitForTimeout(1300); // let the entrance reveal settle
+    await expect(page.locator(".hero-intro")).toHaveClass(/\bin\b/);
+    await page.locator(".hero-intro").evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished))); // entrance reveal settled
+    await page.evaluate(() => document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))); // web fonts swapped, layout stable
     const box = await cta.boundingBox();
-    await cta.hover({ position: { x: box.width - 8, y: box.height - 8 } });
-    await cta.hover({ position: { x: box.width - 4, y: box.height - 4 } });
+    // raw mouse moves: locator.hover() re-scrolls a moving (magnetic) target, which made this flaky on slow runners
+    await page.mouse.move(box.x + box.width - 14, box.y + box.height / 2);
+    await page.mouse.move(box.x + box.width - 10, box.y + box.height / 2 + 4, { steps: 2 });
     await expect.poll(() => cta.evaluate(el => el.style.transform)).toMatch(/translate\(/);
     await page.mouse.move(5, 5);
     await expect.poll(() => cta.evaluate(el => el.style.transform)).toBe("");
@@ -153,7 +159,7 @@ test.describe("stories, nav and motion", () => {
     const title = page.locator("#work-title");
     await title.scrollIntoViewIfNeeded();
     await expect(title).toHaveClass(/in/);
-    await expect(title).toHaveText("Index");
+    await expect(title).toHaveText("Projects");
     const t = page.locator(".theme-toggle");
     const label = await t.getAttribute("aria-label");
     await t.click();

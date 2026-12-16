@@ -1,0 +1,76 @@
+/* 5.0 concepts — structure for the four signature previews. Concepts skin them with --pv-* tokens. */
+.pv{--pv-ink:currentColor;--pv-muted:color-mix(in srgb,currentColor 74%,transparent);--pv-line:color-mix(in srgb,currentColor 16%,transparent);--pv-accent:#bd4935;--pv-up:#2f7d5b;--pv-down:#bd4935;position:relative;font-size:14px;line-height:1.45}
+.pv button{font:inherit;color:inherit;cursor:pointer}
+.pv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.pv-k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--pv-muted)}
+.pv-play,.pv-jumps button,.pv-method{border:1px solid var(--pv-line);background:transparent;padding:6px 11px;border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;transition:background-color .25s,border-color .25s,color .25s}
+.pv-play:hover,.pv-jumps button:hover,.pv-method:hover{border-color:var(--pv-accent)}
+.pv-method[aria-pressed="true"],.pv-play[aria-pressed="true"]{background:var(--pv-accent);border-color:var(--pv-accent);color:var(--pv-on-accent,#fff)}
+.pv-note{margin-top:10px;font-size:12px;color:var(--pv-muted)}
+.pv-status{font-family:var(--mono);font-size:12px;min-height:1.45em}
+.pv :focus-visible{outline:2px solid var(--pv-accent);outline-offset:2px}
+
+/* TalentGraph */
+.pv-track{position:relative;height:96px;margin:4px 0 6px}
+.pv-rail{position:absolute;left:4%;right:4%;top:50%;height:1px;background:var(--pv-line)}
+.pv-rail-q,.pv-rail-d{left:37%;right:auto;width:1px;height:34%;top:50%}
+.pv-rail-d{left:61%}
+.pv-track::before,.pv-track::after{content:"";position:absolute;top:calc(50% - 4px);width:8px;height:8px;border:1px solid var(--pv-line);border-radius:50%;left:calc(37% - 4px);background:var(--pv-bg,transparent)}
+.pv-track::after{left:calc(61% - 4px)}
+.pv-dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--pv-tg,#2b6e5f);opacity:0}
+.pv-dot.pv-quar{background:var(--pv-accent)}
+.pv-dot.pv-dup{background:var(--pv-muted)}
+.pv-stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pv-stage{border-top:2px solid var(--pv-line);padding-top:6px;transition:border-color .3s}
+.pv-stage.lit{border-top-color:var(--pv-tg,#2b6e5f)}
+.pv-stage b{display:block;font-weight:600;font-size:13px}
+.pv-stage>span{font-family:var(--mono);font-size:11px;color:var(--pv-muted)}
+.pv-branches{display:flex;gap:18px;margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--pv-muted)}
+.pv-branches b{color:var(--pv-accent);font-weight:500}
+
+/* APEX */
+.pv-apex canvas{display:block;width:100%;height:170px;touch-action:pan-y;cursor:crosshair;border-radius:2px}
+.pv-readout{font-family:var(--mono);font-size:11.5px;margin-top:8px;color:var(--pv-ink)}
+.pv-receipt{display:flex;align-items:center;gap:8px;margin-top:2px}
+.pv-receipt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pv-up)}
+.pv-apex[data-receipt="duplicate"] .pv-receipt::before,.pv-apex[data-receipt="gap"] .pv-receipt::before,.pv-apex[data-receipt="corrected"] .pv-receipt::before{background:var(--pv-accent)}
+.pv-jumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* TerraNexus */
+.pv-lensstage{--lx:30%;--ly:30%;position:relative;overflow:hidden;border:1px solid var(--pv-line);aspect-ratio:16/9}
+.pv-lensstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-base{filter:grayscale(1) contrast(.9);opacity:.55}
+.pv-lens{clip-path:circle(0% at var(--lx) var(--ly));transition:clip-path .45s cubic-bezier(.2,.7,.2,1)}
+.lens-on .pv-lens,.pv-lensstage:focus-within .pv-lens{clip-path:circle(18% at var(--lx) var(--ly))}
+.pv-spot{position:absolute;left:var(--x);top:var(--y);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:1.5px solid var(--pv-accent);background:color-mix(in srgb,var(--pv-accent) 22%,transparent);padding:0}
+.pv-spot::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--pv-accent)}
+.pv-spot[aria-pressed="true"]{box-shadow:0 0 0 6px color-mix(in srgb,var(--pv-accent) 25%,transparent)}
+.pv-caption{margin-top:10px;min-height:2.9em;font-size:13.5px}
+.pv-tracewrap{display:flex;align-items:center;gap:14px;margin-top:8px}
+.pv-trace{flex:1;height:40px;color:var(--pv-accent)}
+.pv-trace svg{width:100%;height:100%}
+
+/* LiwaLink */
+.pv-liwa{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.pv-map{width:100%;height:auto;display:block;overflow:visible}
+.pv-map line{stroke:var(--pv-liwa,#b07d1c);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0;opacity:.7}
+.drawn .pv-map line{animation:pv-draw .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pv-draw{from{stroke-dashoffset:1}}
+.pv-site{cursor:pointer;outline:none}
+.pv-site circle{fill:var(--pv-bg,#fff);stroke:var(--pv-liwa,#b07d1c);stroke-width:1.5;transition:r .2s}
+.pv-site[aria-pressed="true"] circle{fill:var(--pv-liwa,#b07d1c);r:7px}
+.pv-site:focus-visible circle{stroke:var(--pv-accent);stroke-width:3}
+.pv-site text{font:500 9.5px var(--sans);fill:currentColor}
+.pv-site text.ar{font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,serif;font-size:9.5px;fill:var(--pv-muted)}
+.pv-mapinfo{font-size:12.5px;margin-top:6px;min-height:2.9em}
+.pv-methods{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.pv-boxes{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:12px}
+.pv-boxes i{aspect-ratio:1;border-radius:2px;background:var(--pv-liwa,#b07d1c);transition:background-color .5s calc(var(--g) * 60ms),transform .5s calc(var(--g) * 60ms)}
+[data-method="milp"] .pv-boxes i{background:color-mix(in srgb,var(--pv-liwa,#b07d1c) calc(100% - var(--g) * 17%),var(--pv-accent))}
+[data-method="milp"] .pv-boxes i:nth-child(8n+1){transform:scale(.82)}
+.pv-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:0}
+.pv-stats div{border-top:1px solid var(--pv-line);padding-top:4px}
+.pv-stats dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-muted)}
+.pv-stats dd{margin:0;font-weight:600}
+@media (max-width:700px){.pv-liwa{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.pv *{transition:none!important;animation:none!important}}

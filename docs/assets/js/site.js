@@ -1,4 +1,4 @@
-/* Mohammed Zaid — Portfolio rev 3.0. Progressive enhancement only:
+/* Mohammed Zaid — Portfolio rev 5.0. Progressive enhancement only:
    every section is readable without JavaScript, and all motion respects
    prefers-reduced-motion. No dependencies. */
 (() => {
@@ -13,6 +13,7 @@
   const wide = matchMedia("(min-width: 901px)");
   const motionOK = () => !reduceMotion.matches;
   const hasIO = "IntersectionObserver" in window;
+  const idle = cb => ("requestIdleCallback" in window ? requestIdleCallback(cb, { timeout: 1200 }) : setTimeout(cb, 200));
   doc.classList.add("js");
   requestAnimationFrame(() => requestAnimationFrame(() => doc.classList.add("loaded")));
 
@@ -185,6 +186,30 @@
     });
     if (btns[0]) select(btns[0].dataset.path);
     if (motionOK()) schematic.classList.add("live");
+  }
+
+  /* journey: highlight one thread + pen line that follows reading ---------- */
+  const journal = $(".journal");
+  if (journal) {
+    const threadBtns = $$(".thread"), entries = $$(".entry", journal), tStatus = $("#thread-status");
+    threadBtns.forEach(b => b.addEventListener("click", () => {
+      const t = b.dataset.thread;
+      threadBtns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      let n = 0;
+      entries.forEach(e => { const m = t === "all" || e.dataset.threads.split(" ").includes(t); e.classList.toggle("match", m && t !== "all"); if (m) n++; });
+      journal.classList.toggle("filtering", t !== "all");
+      if (tStatus) tStatus.textContent = t === "all" ? `Showing all ${entries.length} entries` : `${n} of ${entries.length} entries highlighted: ${b.textContent.trim()}`;
+    }));
+    let jq = false;
+    const jprog = () => {
+      jq = false;
+      const r = journal.getBoundingClientRect(), mark = innerHeight * 0.62;
+      journal.style.setProperty("--jp", Math.min(1, Math.max(0, (mark - r.top) / r.height)).toFixed(3));
+      entries.forEach(e => e.classList.toggle("lit", e.getBoundingClientRect().top + 30 < mark));
+    };
+    addEventListener("scroll", () => { if (!jq) { jq = true; requestAnimationFrame(jprog); } }, { passive: true });
+    addEventListener("resize", jprog);
+    idle(jprog);
   }
 
   /* index: search + filters ---------------------------------------------- */
@@ -360,7 +385,7 @@
       $$(".seg button", card).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.series === key)));
     };
     $$(".seg button", card).forEach(b => b.addEventListener("click", () => render(b.dataset.series)));
-    render(data.initial || Object.keys(data.series)[0]);
+    idle(() => render(data.initial || Object.keys(data.series)[0]));
   });
   if (chartCards.length && hasIO && motionOK()) {
     doc.classList.add("charts-armed");
@@ -543,14 +568,39 @@
   /* screenshot lightbox ------------------------------------------------- */
   const lb = $("dialog.lightbox");
   if (lb && typeof lb.showModal === "function") {
-    const img = $("img", lb), cap = $(".lightbox-caption", lb);
-    $$("[data-lightbox]").forEach(btn => btn.addEventListener("click", () => {
+    const img = $("img", lb), cap = $(".lightbox-caption", lb), shots = $$("[data-lightbox]");
+    let cur = 0;
+    const count = document.createElement("span");
+    count.className = "lightbox-count";
+    count.setAttribute("aria-live", "polite");
+    const show = i => {
+      cur = (i + shots.length) % shots.length;
+      const btn = shots[cur];
       img.src = btn.dataset.lightbox; img.alt = btn.querySelector("img")?.alt || "";
       const w = btn.dataset.w, h = btn.dataset.h;
       if (w && h) { img.width = +w; img.height = +h; } else { img.width = 1440; img.height = 900; }
       cap.textContent = btn.dataset.caption || img.alt;
-      lb.showModal();
-    }));
+      count.textContent = `${cur + 1} / ${shots.length}`;
+      if (lb.open && motionOK()) img.animate([{ opacity: .35, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.7,.2,1)" });
+    };
+    if (shots.length > 1) {
+      const nav = document.createElement("div");
+      nav.className = "lightbox-nav";
+      const mk = (cls, label, d, step) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "icon-btn " + cls; b.setAttribute("aria-label", label);
+        b.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>`;
+        b.addEventListener("click", () => show(cur + step));
+        return b;
+      };
+      nav.append(mk("lightbox-prev", "Previous screenshot", "M10 3 5 8l5 5", -1), count, mk("lightbox-next", "Next screenshot", "m6 3 5 5-5 5", 1));
+      $(".lightbox-bar", lb).insertBefore(nav, $(".lightbox-close", lb));
+      lb.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      });
+    }
+    shots.forEach((btn, i) => btn.addEventListener("click", () => { show(i); lb.showModal(); }));
     lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
     $(".lightbox-close", lb)?.addEventListener("click", () => lb.close());
   }
@@ -617,5 +667,58 @@
   }
   const year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
+  /* rev 5.0 — pointer light + tilt (rAF-batched), hero previews, artefact stacks,
+     and animation lifecycle (SVG packets pause off-screen or in a hidden tab) */
+  if (finePointer.matches) {
+    let pending = null, rafL = 0;
+    const flush = () => {
+      rafL = 0; if (!pending) return;
+      const { el, x, y } = pending; pending = null;
+      const r = el.getBoundingClientRect(), fx = (x - r.left) / r.width, fy = (y - r.top) / r.height;
+      el.style.setProperty("--mx", (fx * 100).toFixed(1) + "%"); el.style.setProperty("--my", (fy * 100).toFixed(1) + "%");
+      if (el.dataset.tilt && motionOK()) {
+        const max = +el.dataset.tilt;
+        el.style.setProperty("--ry", ((fx - 0.5) * max).toFixed(2) + "deg"); el.style.setProperty("--rx", ((0.5 - fy) * max).toFixed(2) + "deg");
+      }
+    };
+    $$("[data-light]").forEach(el => {
+      el.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; pending = { el, x: e.clientX, y: e.clientY }; if (!rafL) rafL = requestAnimationFrame(flush); }, { passive: true });
+      el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+    });
+  }
+
+  const peekWrap = $(".hero-peeks");
+  if (peekWrap && schematic) {
+    const peeks = $$(".hero-peek", peekWrap);
+    const load = () => peeks.forEach(p => { const i = $("img", p); if (i && !i.getAttribute("src")) i.src = i.dataset.src; });
+    const show = key => peeks.forEach(p => p.classList.toggle("on", p.dataset.peek === key));
+    schematic.addEventListener("pointerenter", load, { once: true });
+    schematic.addEventListener("focusin", load, { once: true });
+    $$(".legend button", schematic).forEach(b => {
+      b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { load(); show(b.dataset.path); } });
+      b.addEventListener("focus", () => { load(); show(b.dataset.path); });
+      let wasOn = false;
+      b.addEventListener("pointerdown", () => { wasOn = !!peeks.find(p => p.dataset.peek === b.dataset.path)?.classList.contains("on"); });
+      b.addEventListener("click", () => { load(); show(wasOn && !finePointer.matches ? null : b.dataset.path); wasOn = false; });
+    });
+    schematic.addEventListener("pointerleave", () => show(null));
+    schematic.addEventListener("focusout", e => { if (!schematic.contains(e.relatedTarget)) show(null); });
+  }
+
+  $$(".art-stack-wrap").forEach(w => {
+    const imgs = $$(".art-stack img", w), cap = $("figcaption", w), btn = $(".art-next", w);
+    let i = 0;
+    btn?.addEventListener("click", () => { imgs[i].classList.remove("on"); i = (i + 1) % imgs.length; imgs[i].classList.add("on"); if (cap) cap.textContent = imgs[i].dataset.cap; });
+  });
+
+  const schemSvg = $(".schematic svg");
+  if (schemSvg && typeof schemSvg.pauseAnimations === "function") {
+    let visible = true;
+    const sync = () => { if (visible && !document.hidden && motionOK()) schemSvg.unpauseAnimations(); else schemSvg.pauseAnimations(); };
+    if (hasIO) new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }).observe(schemSvg);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+  }
+
   onScroll();
 })();

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C1 — The Curious Engineer · Mohammed Zaid</title>
+<meta name="description" content="Concept C1: an independent engineering magazine.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/previews.css">
+<link rel="stylesheet" href="c1.css">
+<script>(function(){try{var t=localStorage.getItem("mz-theme");if(!t)t="light";document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body class="c1">
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-bar"><p><b>Concept C1 of 2</b> · prototype for review, not published · <a href="../c2/">See C2</a> · <a href="../../">Current site</a></p></div>
+<header class="mast">
+  <div class="mast-top"><span>The Curious Engineer</span><span>No. 05 · Dubai, UAE</span><span>Winter 2026</span></div>
+  <div class="mast-row">
+    <a class="wordmark" href="#top"><span class="wm-first">Mohammed</span> <span class="wm-name">Zaid<i>.</i></span><span class="sr-only"> home</span></a>
+    <nav class="nav" aria-label="Main"><a href="#work">Work</a><a href="#journey">Journey</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a><a class="nav-ext" href="https://github.com/MohammedZaidO" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a><a class="nav-ext" href="https://www.linkedin.com/in/mohammedzaidmz/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a></nav>
+    <button class="theme-btn" type="button" data-theme-toggle><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<section class="cover" id="top" aria-labelledby="cover-h">
+  <div class="cover-text">
+    <p class="kicker rv">Applied AI · Data engineering · Analytics</p>
+    <h1 id="cover-h" class="cover-h rv">I’m Zaid. I build things with data and software, and I like knowing how a system works all the way through.</h1>
+    <p class="cover-sub rv">MSc Data Science &amp; AI at Middlesex University Dubai. Open to AI &amp; data engineering opportunities, research and meaningful collaborations in the UAE.</p>
+    <p class="cover-actions rv"><a class="btn" href="#work" data-magnetic>Selected work <span aria-hidden="true">↓</span></a><a class="ln" href="https://github.com/MohammedZaidO" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a><a class="ln" href="https://www.linkedin.com/in/mohammedzaidmz/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a><a class="ln" href="#contact">Contact</a></p>
+  </div>
+  <aside class="contents rv" aria-labelledby="contents-h"><h2 id="contents-h" class="contents-k">In this issue</h2><ol><li><a href="#tg"><span class="pg">04</span><b>TalentGraph</b><em>A data platform that can explain every batch it ingests.</em></a></li><li><a href="#apex"><span class="pg">12</span><b>APEX Engine</b><em>A charting SDK that tells you when the feed is wrong.</em></a></li><li><a href="#terra"><span class="pg">20</span><b>TerraNexus AI</b><em>Farm sensing and leaf screening that says when it isn’t sure.</em></a></li><li><a href="#liwa"><span class="pg">28</span><b>LiwaLink Nexus</b><em>Putting a price on fairness in cooperative procurement.</em></a></li></ol></aside>
+  <figure class="collage rv" aria-label="Four of the systems in this issue">
+    <div class="collage-a"><img class="" src="../../assets/shots/tg22-overview-1440.webp" srcset="../../assets/shots/tg22-overview-800.webp 800w, ../../assets/shots/tg22-overview-1440.webp 1440w" sizes="(max-width: 900px) 70vw, 30vw" width="1440" height="1100" alt="TalentGraph overview dashboard on its synthetic demo namespace" decoding="async"></div>
+    <div class="collage-b"><img class="" src="../../assets/shots/apex-terminal-1440.webp" srcset="../../assets/shots/apex-terminal-800.webp 800w, ../../assets/shots/apex-terminal-1440.webp 1440w" sizes="(max-width: 900px) 60vw, 24vw" width="1440" height="900" alt="APEX Engine terminal on simulated data" decoding="async"></div>
+    <div class="collage-c"><img class="" src="../../assets/shots/terra-hardware-1440.webp" srcset="../../assets/shots/terra-hardware-800.webp 800w, ../../assets/shots/terra-hardware-1440.webp 1440w" sizes="(max-width: 900px) 60vw, 22vw" width="1440" height="810" alt="TerraNexus recorded hardware session" decoding="async"></div>
+    <figcaption>Fig. 1 — Real screens from four systems. Synthetic, simulated and recorded data are labelled inside each app.</figcaption>
+  </figure>
+</section>
+
+<section class="features" id="work" aria-labelledby="work-h">
+  <header class="sec rv"><p class="sec-n">Features</p><h2 id="work-h">Selected work</h2><p class="sec-dek">Four projects. Each one has something you can try right here.</p></header>
+
+  <article class="feat feat-tg" id="tg" aria-labelledby="tg-h">
+    <figure class="feat-img feat-reveal" data-track><img class="" src="../../assets/shots/tg22-lineage-1440.webp" srcset="../../assets/shots/tg22-lineage-800.webp 800w, ../../assets/shots/tg22-lineage-1440.webp 1440w" sizes="(max-width: 900px) 100vw, 60vw" width="1440" height="1100" alt="TalentGraph lineage view tracing a batch through manifests and checkpoints" loading="lazy" decoding="async"></figure>
+    <div class="feat-text rv"><p class="feat-k"><span class="pg">p. 04</span>Data engineering · v2.2.0</p><h3 id="tg-h">TalentGraph</h3><p class="feat-line">A data platform that can explain every batch it ingests.</p><p>Every record that arrives is either stored, quarantined with a reason, or counted as a duplicate — and the three numbers always add back up to what was received.</p><p class="feat-stack">Python 3.12 · PostgreSQL 16 · Prefect 3 · Docker</p><p class="p-links"><a class="ln ln-strong" href="../../projects/talentgraph/">Read the case study</a> <a class="ln" href="https://github.com/MohammedZaidO/TalentGraph/releases/tag/v2.2.0" target="_blank" rel="noopener">Release v2.2.0<span class="sr-only"> (opens in new tab)</span></a></p></div>
+    <div class="feat-pv card-paper rv"><div class="pv pv-tg" data-preview="talentgraph">
+  <div class="pv-head"><span class="pv-k">Pipeline replay</span><button class="pv-play" type="button" aria-pressed="false">Replay run</button></div>
+  <div class="pv-track" aria-hidden="true"><span class="pv-rail"></span><span class="pv-rail pv-rail-q"></span><span class="pv-rail pv-rail-d"></span></div>
+  <ol class="pv-stages">
+    <li class="pv-stage" data-at="0"><b>Ingest</b><span><span data-count="137019" data-at="0">137,019</span> events</span></li>
+    <li class="pv-stage" data-at="0.3"><b>Validate</b><span>contract 2.2</span></li>
+    <li class="pv-stage" data-at="0.55"><b>Store</b><span><span data-count="137016" data-at="0.55">137,016</span> rows</span></li>
+    <li class="pv-stage" data-at="0.85"><b>Analytics</b><span>reconciled · WARN</span></li>
+  </ol>
+  <p class="pv-branches"><span>Quarantined <b data-count="2" data-at="0.4">2</b></span><span>Duplicates <b data-count="1" data-at="0.62">1</b></span></p>
+  <p class="pv-status" aria-live="polite"></p>
+  <p class="pv-note">Replays the counts of one recorded GH Archive hour. A demonstration, not a live workload.</p>
+</div></div>
+  </article>
+
+  <article class="feat feat-apex" id="apex" aria-labelledby="apex-h">
+    <div class="feat-text rv"><p class="feat-k"><span class="pg">p. 12</span>Fintech charting SDK</p><h3 id="apex-h">APEX Engine</h3><p class="feat-line">A charting SDK that tells you when the feed is wrong.</p><p>Every update gets a receipt: accepted, duplicate, out of order, corrected or rejected. Gaps are classified instead of drawn over.</p><p class="feat-stack">TypeScript · Canvas 2D · zero runtime dependencies</p><p class="p-links"><a class="ln ln-strong" href="../../projects/apex-engine/">Read the case study</a> <a class="ln" href="https://apex-engine-ie3a.vercel.app/" target="_blank" rel="noopener">Live demo<span class="sr-only"> (opens in new tab)</span></a></p></div>
+    <div class="feat-pv card-ink rv"><div class="pv pv-apex" data-preview="apex">
+  <div class="pv-head"><span class="pv-k">Simulated data · not market prices</span><button class="pv-play" type="button">Replay stream</button></div>
+  <canvas role="slider" tabindex="0" aria-label="Simulated candle chart. Use the arrow keys to move the crosshair." aria-valuemin="1"></canvas>
+  <p class="pv-readout" aria-hidden="true"></p>
+  <p class="pv-receipt"><span class="pv-status"></span></p>
+  <p class="pv-jumps"><button type="button" data-jump="14">Duplicate</button><button type="button" data-jump="27">Gap</button><button type="button" data-jump="41">Correction</button></p>
+</div></div>
+    <figure class="feat-img feat-thumb"><img class="" src="../../assets/shots/apex-terminal-1440.webp" srcset="../../assets/shots/apex-terminal-800.webp 800w, ../../assets/shots/apex-terminal-1440.webp 1440w" sizes="(max-width: 900px) 90vw, 30vw" width="1440" height="900" alt="APEX Engine terminal rendering a dense candlestick chart on simulated data" loading="lazy" decoding="async"></figure>
+  </article>
+
+  <article class="feat feat-terra" id="terra" aria-labelledby="terra-h">
+    <div class="feat-pv rv"><div class="pv pv-terra" data-preview="terranexus">
+  <div class="pv-lensstage"><img class="pv-base" src="../../assets/shots/terra-hardware-1440.webp" srcset="../../assets/shots/terra-hardware-800.webp 800w, ../../assets/shots/terra-hardware-1440.webp 1440w" sizes="(max-width: 900px) 100vw, 60vw" width="1440" height="810" alt="TerraNexus hardware screen replaying the recorded COM6 session from terranode-uno-01" loading="lazy" decoding="async"><img class="pv-lens" src="../../assets/shots/terra-hardware-1440.webp" width="1440" height="810" alt="" aria-hidden="true" loading="lazy" decoding="async"><button class="pv-spot" type="button" style="--x:28.4%;--y:31.2%" data-x="28.4" data-y="31.2" data-note="&lt;b&gt;terranode-uno-01&lt;/b&gt; — an Arduino Uno (ATmega328P) running the TerraNode firmware." aria-pressed="false"><span class="sr-only">Device</span></button><button class="pv-spot" type="button" style="--x:39.8%;--y:31.2%" data-x="39.8" data-y="31.2" data-note="&lt;b&gt;COM6 at 115200 baud&lt;/b&gt; — NDJSON over USB serial; no ESP32, Bluetooth or MQTT." aria-pressed="false"><span class="sr-only">Port</span></button><button class="pv-spot" type="button" style="--x:61.8%;--y:31.2%" data-x="61.8" data-y="31.2" data-note="&lt;b&gt;34 packets · 0 duplicates · 0 parse errors · 0 reconnects&lt;/b&gt; in the recorded session." aria-pressed="false"><span class="sr-only">Packets</span></button><button class="pv-spot" type="button" style="--x:84.1%;--y:31.2%" data-x="84.1" data-y="31.2" data-note="&lt;b&gt;UNCALIBRATED&lt;/b&gt; — two-point soil calibration was still to be done, so readings stay raw." aria-pressed="false"><span class="sr-only">Calibration</span></button><button class="pv-spot" type="button" style="--x:29.5%;--y:56.2%" data-x="29.5" data-y="56.2" data-note="&lt;b&gt;Raw soil ADC 613&lt;/b&gt; · air 26.7 °C · 64 % RH · VPD 1.261 kPa." aria-pressed="false"><span class="sr-only">Soil reading</span></button><button class="pv-spot" type="button" style="--x:52.1%;--y:86%" data-x="52.1" data-y="86" data-note="&lt;b&gt;Raw serial log&lt;/b&gt; — every frame carries a sequence number, so duplicates and gaps can be detected." aria-pressed="false"><span class="sr-only">Serial log</span></button></div>
+  <p class="pv-caption" aria-live="polite"></p>
+  <div class="pv-tracewrap"><span class="pv-k">Session A · raw soil ADC</span><div class="pv-trace" data-series="[591,559,528,605,612]"></div></div>
+  <p class="pv-note">Recorded session replay. Soil values are raw, uncalibrated ADC counts.</p>
+</div></div>
+    <div class="feat-text card-note rv"><p class="feat-k"><span class="pg">p. 20</span>Applied AI · IoT · Tatweer Ed. 2</p><h3 id="terra-h">TerraNexus AI</h3><p class="feat-line">Farm sensing and leaf screening that says when it isn’t sure.</p><p>Hover or tab across the recorded hardware screen. The leaf screener answers on 30.34% of field images and abstains on the rest; irrigation results are simulated, so no water savings are claimed.</p><p class="feat-stack">Arduino · Python · ONNX · SciPy</p><p class="p-links"><a class="ln ln-strong" href="../../projects/terranexus-ai/">Read the case study</a> <a class="ln" href="https://terra-nexus-ai.vercel.app/" target="_blank" rel="noopener">Live demo<span class="sr-only"> (opens in new tab)</span></a></p></div>
+  </article>
+
+  <article class="feat feat-liwa" id="liwa" aria-labelledby="liwa-h">
+    <div class="feat-text rv"><p class="feat-k"><span class="pg">p. 28</span>Operations research · EN / AR</p><h3 id="liwa-h">LiwaLink Nexus <span class="ar" lang="ar">ليوا لينك نكسس</span></h3><p class="feat-line">Putting a price on fairness in cooperative procurement.</p><p>Lowest-price-first buys from one supplier for AED 7,395.00. The MILP brings in five small producers for AED 9,247.22. The page shows the price of that choice; a person makes it.</p><p class="feat-stack">OR-Tools · FastAPI · Next.js 15 · scikit-learn</p><p class="p-links"><a class="ln ln-strong" href="../../projects/liwalink-nexus/">Read the case study</a> <a class="ln" href="https://liwa-link-nexus.vercel.app/" target="_blank" rel="noopener">Live demo<span class="sr-only"> (opens in new tab)</span></a></p></div>
+    <div class="feat-pv card-paper rv"><div class="pv pv-liwa" data-preview="liwalink">
+  <script type="application/json">{"mezairaa": {"en": "Mezaira'a (Liwa Oasis)", "ar": "مزيرعة (واحة ليوا)", "lat": 23.136, "lon": 53.788}, "arada": {"en": "Arada, Liwa", "ar": "عرادة، ليوا", "lat": 22.976, "lon": 53.435}, "hameem": {"en": "Hameem, Liwa", "ar": "حميم، ليوا", "lat": 22.979, "lon": 54.308}, "mahdar": {"en": "Mahdar Bin Usayyan", "ar": "محضر بن عصيان", "lat": 23.081, "lon": 53.662}, "shah": {"en": "Shah, Liwa", "ar": "شاه، ليوا", "lat": 22.842, "lon": 53.914}, "zayed": {"en": "Madinat Zayed", "ar": "مدينة زايد", "lat": 23.6522, "lon": 53.7052}, "mirfa": {"en": "Al Mirfa", "ar": "المرفأ", "lat": 24.095, "lon": 53.489}, "ghayathi": {"en": "Ghayathi", "ar": "غياثي", "lat": 23.84, "lon": 52.81}}</script>
+  <div class="pv-mapwrap"><p class="pv-k">Al Dhafra · public settlement coordinates</p><svg class="pv-map" viewBox="0 0 400 300" role="group" aria-label="Al Dhafra settlements. Select one to see distances."></svg><p class="pv-mapinfo" aria-live="polite"></p></div>
+  <div class="pv-proc">
+    <p class="pv-k">Scenario S1 · 200 date boxes · synthetic</p>
+    <div class="pv-methods" role="group" aria-label="Procurement method"><button class="pv-method" data-m="lpf" type="button" aria-pressed="false">Lowest price first</button><button class="pv-method" data-m="milp" type="button" aria-pressed="true">Multi-objective MILP</button></div>
+    <div class="pv-boxes" aria-hidden="true"></div>
+    <dl class="pv-stats"></dl>
+    <p class="pv-note">Fictional producers and synthetic orders (seed 42) on public settlement coordinates. Solver output, not commercial activity.</p>
+  </div>
+</div></div>
+  </article>
+
+  <aside class="also rv" aria-labelledby="also-h"><h3 id="also-h">Also in this issue</h3>
+    <p><b>Ambulance-first traffic signal</b> · 2025 · YOLOv8 vehicle counts with an ambulance detector that holds the green. <a class="ln" href="https://github.com/MohammedZaidO/Smart_traffic_system" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in new tab)</span></a></p>
+    <p><b>Voice-controlled robotic arm</b> · 2024 · Python speech recognition driving Arduino servos over serial. <a class="ln" href="https://github.com/MohammedZaidO/Hackthon-Arm" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in new tab)</span></a></p>
+  </aside>
+</section>
+
+<section class="journey" id="journey" aria-labelledby="journey-h">
+  <header class="sec rv"><p class="sec-n">Notebook</p><h2 id="journey-h">From servos to data platforms</h2><p class="sec-dek">Years are when the code was published on GitHub, which can be later than when it was built.</p></header>
+  <ol class="scrapbook"><li class="page rv"><p class="j-year">2023</p><div class="j-body"><h3>First models</h3><p>A random-forest model for insurance charges, and a shopping cart in plain JavaScript.</p><details class="j-more"><summary>More</summary><p>Small, but the first time I split data, trained something and checked it on rows it hadn’t seen.</p></details><p class="j-links"><a class="ln" href="https://github.com/MohammedZaidO/ml_dev" target="_blank" rel="noopener">ml_dev<span class="sr-only"> (opens in new tab)</span></a> <a class="ln" href="https://github.com/MohammedZaidO/shoppingcart" target="_blank" rel="noopener">shoppingcart<span class="sr-only"> (opens in new tab)</span></a></p></div><div class="stack" data-stack><figure class="stack-card stack-note" data-cap="Insurance charges · scikit-learn"><p class="mono">ml_dev · random forest</p><p>Insurance charges · scikit-learn</p></figure><figure class="stack-card stack-note" data-cap="Vanilla JS cart"><p class="mono">shoppingcart</p><p>Vanilla JS cart</p></figure><p class="stack-cap" aria-live="polite"></p><button class="stack-next" type="button"><span aria-hidden="true">↻</span></button></div></li><li class="page rv"><p class="j-year">2024</p><div class="j-body"><h3>A voice-controlled arm</h3><p>Speech recognition in Python sending single bytes over serial to an Arduino Uno that moves servos.</p><details class="j-more"><summary>More</summary><p>The repo also holds STL files for 3D-printed hand parts. Serial at 9600 baud; the same COM port number turned up again two years later.</p></details><p class="j-links"><a class="ln" href="https://github.com/MohammedZaidO/Hackthon-Arm" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in new tab)</span></a> <a class="ln" href="https://www.youtube.com/watch?v=hM3ShGS7Ib4" target="_blank" rel="noopener">Video<span class="sr-only"> (opens in new tab)</span></a></p></div><div class="stack" data-stack><figure class="stack-card stack-code" data-cap="Excerpt from voice assistant.py"><figcaption class="mono">voice assistant.py</figcaption><pre><code>port = serial.Serial(&quot;COM6&quot;, 9600)
+print(&quot;Physical body, connected.&quot;)
+...
+voice_data = r.recognize_google(audio)
+...
+port.write(b&#x27;p&#x27;)</code></pre></figure><p class="stack-cap" aria-live="polite"></p><button class="stack-next" type="button" hidden></button></div></li><li class="page rv"><p class="j-year">2025</p><div class="j-body"><h3>Ambulances first</h3><p>Two YOLOv8 models at a junction: one counts vehicles, one looks for ambulances and holds the green for six seconds.</p><details class="j-more"><summary>More</summary><p>Vision stopped being a demo and started making a decision.</p></details><p class="j-links"><a class="ln" href="https://github.com/MohammedZaidO/Smart_traffic_system" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in new tab)</span></a></p></div><div class="stack" data-stack><figure class="stack-card stack-code" data-cap="Excerpt from main.py"><figcaption class="mono">main.py</figcaption><pre><code>ambulance_model = YOLO(&quot;runs/detect/train4/weights/best.pt&quot;)
+vehicle_model = YOLO(&quot;yolov8n.pt&quot;)
+AMBULANCE_HOLD = 6  # keep ambulance active for N seconds</code></pre></figure><p class="stack-cap" aria-live="polite"></p><button class="stack-next" type="button" hidden></button></div></li><li class="page rv"><p class="j-year">2026</p><div class="j-body"><h3>Tatweer Hackathon, Edition 2</h3><p>Two tracks with team The Elites: field sensing for TerraNexus AI, procurement optimisation for LiwaLink Nexus.</p><details class="j-more"><summary>More</summary><p>The Arduino came back, this time with sequence numbers, a recorded session and an honest UNCALIBRATED label.</p></details><p class="j-links"><a class="ln" href="../../projects/terranexus-ai/">TerraNexus AI</a> <a class="ln" href="../../projects/liwalink-nexus/">LiwaLink Nexus</a></p></div><div class="stack" data-stack><figure class="stack-card stack-img" data-cap="TerraNexus hardware screen, recorded COM6 session"><img class="" src="../../assets/shots/terra-hardware-1440.webp" srcset="../../assets/shots/terra-hardware-800.webp 800w, ../../assets/shots/terra-hardware-1440.webp 1440w" sizes="(max-width: 700px) 90vw, 340px" width="1440" height="900" alt="TerraNexus hardware screen, recorded COM6 session" loading="lazy" decoding="async"></figure><figure class="stack-card stack-img" data-cap="LiwaLink Regional Command Center with synthetic data"><img class="" src="../../assets/shots/liwa-command-1440.webp" srcset="../../assets/shots/liwa-command-800.webp 800w, ../../assets/shots/liwa-command-1440.webp 1440w" sizes="(max-width: 700px) 90vw, 340px" width="1440" height="900" alt="LiwaLink Regional Command Center with synthetic data" loading="lazy" decoding="async"></figure><p class="stack-cap" aria-live="polite"></p><button class="stack-next" type="button"><span aria-hidden="true">↻</span></button></div></li><li class="page rv"><p class="j-year">2026</p><div class="j-body"><h3>TalentGraph v2.2 and APEX Engine</h3><p>A data platform that explains every batch, and a charting SDK whose core never touches the DOM.</p><details class="j-more"><summary>More</summary><p>Both ship their benchmarks and their limitations next to the code.</p></details><p class="j-links"><a class="ln" href="../../projects/talentgraph/">TalentGraph</a> <a class="ln" href="../../projects/apex-engine/">APEX Engine</a></p></div><div class="stack" data-stack><figure class="stack-card stack-img" data-cap="TalentGraph lineage and recovery view"><img class="" src="../../assets/shots/tg22-lineage-1440.webp" srcset="../../assets/shots/tg22-lineage-800.webp 800w, ../../assets/shots/tg22-lineage-1440.webp 1440w" sizes="(max-width: 700px) 90vw, 340px" width="1440" height="900" alt="TalentGraph lineage and recovery view" loading="lazy" decoding="async"></figure><figure class="stack-card stack-img" data-cap="APEX Engine data-integrity panel on simulated data"><img class="" src="../../assets/shots/apex-integrity-1440.webp" srcset="../../assets/shots/apex-integrity-800.webp 800w, ../../assets/shots/apex-integrity-1440.webp 1440w" sizes="(max-width: 700px) 90vw, 340px" width="1440" height="900" alt="APEX Engine data-integrity panel on simulated data" loading="lazy" decoding="async"></figure><p class="stack-cap" aria-live="polite"></p><button class="stack-next" type="button"><span aria-hidden="true">↻</span></button></div></li><li class="page rv"><p class="j-year">Now</p><div class="j-body"><h3>MSc Data Science &amp; AI</h3><p>Middlesex University Dubai, after a B.Tech in AI &amp; Data Science.</p><details class="j-more"><summary>More</summary><p>Open to AI &amp; data engineering opportunities, research and meaningful collaborations in the UAE.</p></details></div></li></ol>
+</section>
+
+<section class="caps" id="capabilities" aria-labelledby="caps-h">
+  <header class="sec rv"><p class="sec-n">Index</p><h2 id="caps-h">How the work connects</h2><p class="sec-dek">Pick an area to see the tools and the projects where they show up.</p></header>
+  <div class="capmap capmap-c1 rv" data-graph>
+  <script type="application/json">{"domains": [{"id": "data", "t": "Data engineering", "skills": ["Python", "SQL", "PostgreSQL", "Prefect", "Docker"], "projects": ["tg"], "note": "Contracts, quarantine, lineage and deliberate replay in TalentGraph."}, {"id": "ai", "t": "Applied AI", "skills": ["scikit-learn", "ONNX vision", "YOLOv8", "Forecasting"], "projects": ["terra", "liwa", "traffic"], "note": "Field-transfer evaluation with abstention, forecasting baselines and YOLOv8 lane priority."}, {"id": "bi", "t": "Business analytics", "skills": ["Power BI", "Pandas", "KPIs", "HHI and Gini"], "projects": ["liwa", "tg"], "note": "KPIs, supplier concentration and fairness metrics, and the dashboards that show them."}, {"id": "auto", "t": "Intelligent automation", "skills": ["OR-Tools MILP", "SciPy HiGHS LP", "Tool-calling agent"], "projects": ["liwa", "terra"], "note": "A procurement optimiser, an irrigation planner behind human approval and a deterministic bilingual agent."}, {"id": "sw", "t": "Software engineering", "skills": ["TypeScript", "FastAPI", "Next.js", "Canvas 2D", "GitHub Actions"], "projects": ["apex", "liwa", "terra", "tg"], "note": "A zero-DOM charting SDK, typed APIs, web apps and CI."}, {"id": "robo", "t": "Robotics", "skills": ["Arduino", "Serial telemetry", "Sensors", "Servos"], "projects": ["terra", "arm"], "note": "Firmware, serial protocols and sensors: where it started."}], "projects": [{"id": "tg", "t": "TalentGraph", "href": "../../projects/talentgraph/"}, {"id": "apex", "t": "APEX Engine", "href": "../../projects/apex-engine/"}, {"id": "terra", "t": "TerraNexus AI", "href": "../../projects/terranexus-ai/"}, {"id": "liwa", "t": "LiwaLink Nexus", "href": "../../projects/liwalink-nexus/"}, {"id": "traffic", "t": "Traffic signal", "href": "https://github.com/MohammedZaidO/Smart_traffic_system"}, {"id": "arm", "t": "Robotic arm", "href": "https://github.com/MohammedZaidO/Hackthon-Arm"}]}</script>
+  <div class="cap-stage"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+  <div class="cap-panel" aria-live="polite"></div>
+  <details class="cap-list"><summary>Read it as a table</summary><div class="cap-table"><table><caption class="sr-only">Capabilities by area</caption><thead><tr><th scope="col">Area</th><th scope="col">Tools</th><th scope="col">Where it shows</th></tr></thead><tbody><tr><th scope="row">Data engineering</th><td>Python, SQL, PostgreSQL, Prefect, Docker</td><td>TalentGraph</td></tr><tr><th scope="row">Applied AI</th><td>scikit-learn, ONNX vision, YOLOv8, Forecasting</td><td>TerraNexus AI, LiwaLink Nexus, Traffic signal</td></tr><tr><th scope="row">Business analytics</th><td>Power BI, Pandas, KPIs, HHI and Gini</td><td>TalentGraph, LiwaLink Nexus</td></tr><tr><th scope="row">Intelligent automation</th><td>OR-Tools MILP, SciPy HiGHS LP, Tool-calling agent</td><td>TerraNexus AI, LiwaLink Nexus</td></tr><tr><th scope="row">Software engineering</th><td>TypeScript, FastAPI, Next.js, Canvas 2D, GitHub Actions</td><td>TalentGraph, APEX Engine, TerraNexus AI, LiwaLink Nexus</td></tr><tr><th scope="row">Robotics</th><td>Arduino, Serial telemetry, Sensors, Servos</td><td>TerraNexus AI, Robotic arm</td></tr></tbody></table></div></details>
+</div>
+</section>
+
+<section class="closing" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="closing-h rv">Write to me<i>.</i></h2>
+  <p class="closing-text rv">If you’re working on data that has to be right, decisions that need their trade-offs visible, or hardware that has to talk to software, I’d like to hear about it.</p>
+  <p class="closing-actions rv"><a class="btn" href="https://www.linkedin.com/in/mohammedzaidmz/" target="_blank" rel="noopener">Message me on LinkedIn<span class="sr-only"> (opens in new tab)</span></a><a class="ln" href="https://github.com/MohammedZaidO" target="_blank" rel="noopener">See my GitHub<span class="sr-only"> (opens in new tab)</span></a></p>
+  <div class="colophon rv"><p><b>Colophon</b> Set in Instrument Serif, Manrope and IBM Plex Mono. Hand-written HTML, CSS and a little JavaScript. No trackers, no frameworks.</p><p>Mohammed Zaid · Dubai · 2026</p></div>
+</section>
+</main>
+<script src="../shared/concept.js" defer></script>
+<script src="../shared/previews.js" defer></script>
+</body>
+</html>
