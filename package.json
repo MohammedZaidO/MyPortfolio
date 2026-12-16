@@ -1,0 +1,20 @@
+{
+  "name": "mohammed-zaid-portfolio",
+  "private": true,
+  "description": "Quality tooling for the static engineering portfolio in docs/. The site itself has no build step.",
+  "type": "module",
+  "scripts": {
+    "serve": "node tests/serve.mjs",
+    "check": "node tests/static-check.mjs",
+    "test:e2e": "playwright test",
+    "lighthouse": "node tests/lighthouse.mjs",
+    "screenshots": "node tests/capture-screens.mjs",
+    "og": "node tests/build-og.mjs",
+    "icons": "node tests/build-icons.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.1",
+    "lighthouse": "^12.3.0"
+  }
+}
