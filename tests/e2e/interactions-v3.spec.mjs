@@ -66,7 +66,10 @@ test.describe("project index", () => {
     await page.goto("./#work");
     const row = page.locator("#project-grid .row").nth(1);
     await row.scrollIntoViewIfNeeded();
-    await row.hover({ position: { x: 300, y: 30 } });
+    await page.evaluate(() => document.fonts.ready);
+    const rb = await row.boundingBox();
+    await page.mouse.move(rb.x + 300, rb.y + 30);
+    await page.mouse.move(rb.x + 304, rb.y + 32, { steps: 2 });
     const pv = page.locator(".index-preview");
     await expect(pv).toHaveClass(/show/);
     await expect(pv.locator("img")).toHaveAttribute("src", /apex-terminal-800\.webp$/);
@@ -143,8 +146,9 @@ test.describe("stories, nav and motion", () => {
     await page.locator(".hero-intro").evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished))); // entrance reveal settled
     await page.evaluate(() => document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))); // web fonts swapped, layout stable
     const box = await cta.boundingBox();
-    await cta.hover({ position: { x: box.width - 14, y: box.height / 2 } });
-    await cta.hover({ position: { x: box.width - 10, y: box.height / 2 + 4 } });
+    // raw mouse moves: locator.hover() re-scrolls a moving (magnetic) target, which made this flaky on slow runners
+    await page.mouse.move(box.x + box.width - 14, box.y + box.height / 2);
+    await page.mouse.move(box.x + box.width - 10, box.y + box.height / 2 + 4, { steps: 2 });
     await expect.poll(() => cta.evaluate(el => el.style.transform)).toMatch(/translate\(/);
     await page.mouse.move(5, 5);
     await expect.poll(() => cta.evaluate(el => el.style.transform)).toBe("");

@@ -13,6 +13,7 @@
   const wide = matchMedia("(min-width: 901px)");
   const motionOK = () => !reduceMotion.matches;
   const hasIO = "IntersectionObserver" in window;
+  const idle = cb => ("requestIdleCallback" in window ? requestIdleCallback(cb, { timeout: 1200 }) : setTimeout(cb, 200));
   doc.classList.add("js");
   requestAnimationFrame(() => requestAnimationFrame(() => doc.classList.add("loaded")));
 
@@ -208,7 +209,7 @@
     };
     addEventListener("scroll", () => { if (!jq) { jq = true; requestAnimationFrame(jprog); } }, { passive: true });
     addEventListener("resize", jprog);
-    jprog();
+    idle(jprog);
   }
 
   /* index: search + filters ---------------------------------------------- */
@@ -384,7 +385,7 @@
       $$(".seg button", card).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.series === key)));
     };
     $$(".seg button", card).forEach(b => b.addEventListener("click", () => render(b.dataset.series)));
-    render(data.initial || Object.keys(data.series)[0]);
+    idle(() => render(data.initial || Object.keys(data.series)[0]));
   });
   if (chartCards.length && hasIO && motionOK()) {
     doc.classList.add("charts-armed");

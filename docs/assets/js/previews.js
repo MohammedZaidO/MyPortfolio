@@ -151,7 +151,7 @@
     };
     btns.forEach(b => { b.addEventListener("click", () => pick(b.dataset.k)); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(b.dataset.k); } }); b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pick(b.dataset.k); }); });
     const grid = $(".pv-boxes", root);
-    if (grid) { for (let i = 0; i < 40; i++) { const d = document.createElement("i"); d.style.setProperty("--g", Math.floor(i / 8)); grid.append(d); } }
+    if (grid && !grid.children.length) { for (let i = 0; i < 40; i++) { const d = document.createElement("i"); d.style.setProperty("--g", Math.floor(i / 8)); grid.append(d); } }
     const tabs = $$(".pv-method", root), stats = $(".pv-stats", root);
     const M = { lpf: { s: "1", sm: "0%", hhi: "1.000", cost: "AED 7,395.00" }, milp: { s: "5", sm: "100%", hhi: "0.202", cost: "AED 9,247.22" } };
     const method = m => {
