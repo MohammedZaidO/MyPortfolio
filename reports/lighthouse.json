@@ -3,11 +3,11 @@
     "categories": {
       "page": "/",
       "formFactor": "mobile",
-      "performance": 99,
+      "performance": 98,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
+      "lcp": "2.3 s",
       "cls": "0",
       "tbt": "0 ms",
       "fcp": "1.7 s"
@@ -18,14 +18,14 @@
     "categories": {
       "page": "/projects/talentgraph/",
       "formFactor": "mobile",
-      "performance": 99,
+      "performance": 97,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
-      "cls": "0.009",
+      "lcp": "2.3 s",
+      "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.7 s"
+      "fcp": "2.1 s"
     },
     "failing": []
   },
@@ -48,11 +48,11 @@
     "categories": {
       "page": "/projects/terranexus-ai/",
       "formFactor": "mobile",
-      "performance": 99,
+      "performance": 98,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
+      "lcp": "2.1 s",
       "cls": "0.005",
       "tbt": "0 ms",
       "fcp": "1.7 s"
@@ -63,14 +63,14 @@
     "categories": {
       "page": "/projects/liwalink-nexus/",
       "formFactor": "mobile",
-      "performance": 99,
+      "performance": 97,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.1 s",
+      "lcp": "2.3 s",
       "cls": "0.018",
       "tbt": "0 ms",
-      "fcp": "1.5 s"
+      "fcp": "1.8 s"
     },
     "failing": []
   },
@@ -82,7 +82,7 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "0.4 s",
+      "lcp": "0.5 s",
       "cls": "0",
       "tbt": "0 ms",
       "fcp": "0.4 s"

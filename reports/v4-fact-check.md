@@ -1,36 +1,56 @@
-# Content changes that need your verification
+# Fact check — MyPortfolio 4.0 (final refinement)
 
-Everything below is new or reworded in 4.0. Items marked **verify** rely on a source I could read but cannot confirm is how you want it described.
+Every public claim was checked against the repository that produced it, the profile README or explicit confirmation. Anything that could not be confirmed was **removed from the public site** rather than softened. GitHub repository creation dates are not treated as build dates.
 
-| # | Where | Text on the site | Source | Status |
-|---|---|---|---|---|
-| 1 | Home hero | "I started with servos and serial monitors. These days I build data pipelines, models and the software around them." | Hackthon-Arm, TerraNexus firmware, project repos | verify wording |
-| 2 | Home hero | "I’m studying for an MSc in Data Science & AI at Middlesex University Dubai." | Profile README | verified source |
-| 3 | Home hero — Currently | Improving TalentGraph data quality / lineage / recoverable ingestion; measuring TerraNexus soil-sensor calibration and controlled irrigation | Profile README "Currently working on" | verify still current |
-| 4 | Journey 2023 | First ML project: scikit-learn random forest predicting insurance charges; vanilla JS shopping cart | `ml_dev`, `shoppingcart` READMEs | verify you want learning projects shown |
-| 5 | Journey Jan 2024 | First site listed face-recognition attendance (OpenCV), a face-unlock smart lock and a Bluetooth Arduino Uno car | Legacy `index.html` (commit `1d40caa`) | **verify** these were your builds (no repos) |
-| 6 | Journey May 2024 | VishwaBot: built for a hackathon; Python speech recognition → serial (9600 baud) → Arduino Uno moving head and arm servos with an ultrasonic sensor; 3D-printed hand parts from STL files | `Hackthon-Arm` code + README; YouTube demo (channel "Mohd Kaif") | **verify** hackathon name/team; whether you designed the STL parts |
-| 7 | Journey Dec 2024 – Feb 2025 | Eight-week remote data-science internship with CodTech IT Solutions; task notebooks public | `CODTECH-Task1/2` READMEs | **verify** you want this listed |
-| 8 | Journey Sep 2025 | YOLOv8 ambulance detector + YOLOv8n vehicle counts; busier lane gets green; ambulance holds green 6 s | `Smart_traffic_system/main.py` | verified from code |
-| 9 | Journey Apr 2026 | Flutter Android default-dialer app silencing non-priority calls in class; restaurant receptionist demo routing Hindi, Telugu and English | `BI`, `aivaiter` READMEs | **verify** you want both listed |
-| 10 | Journey "Now" | MSc in Dubai after a B.Tech in AI & Data Science; "most of what follows was built alongside the course" | Profile README | **verify** the second sentence |
-| 11 | Journey dates | Dates are GitHub publication dates (repo creation) | GitHub metadata | verify; real build dates may differ |
-| 12 | Home | Section titles and decks rewritten (Projects, A closer look, Notes to self, What I work with, Measurements, Things I’ve tested, Education & leadership); contact text | — | verify voice |
-| 13 | Home — research | "Interested in AI engineering · data & analytics engineering · intelligent automation · applied research" | Profile README | verified source |
-| 14 | TalentGraph — Schema | 10 tables, 5 views, column lists, purpose notes | `schema.sql`, `docs/data_quality.md`, study guide | verified from code |
-| 15 | TalentGraph — run log | Stage order and figures (137,019 / 1 / 2 / 137,016, WARN, 16.664 s, 8,222.6 ev/s, 5.37 MB) | `benchmarks/RESULTS.md` §3 | figures verified; stage order is a reconstruction (labelled) |
-| 16 | APEX — ticker | 30.73 ms, 45.14 ms, 388 ms, 0.30 / 13.80 ms, 21.08 kB, 17.89 kB, 0 px, 0 deps | Same figures already on the 3.0 page | verified in 3.0 release check |
-| 17 | APEX — lab | Receipt statuses, gap classes and reason strings | `src/core/contracts/*.ts`, `series-store.ts` | statuses verified; sequence is illustrative (labelled) |
-| 18 | APEX — layers | Module lists per layer, gateway responsibilities | `src/` tree, README architecture | verified from code |
-| 19 | TerraNexus — field label | terranode-uno-01, ATmega328P, 15 Dec 2026, COM6 115200, Zone B — Tomatoes · plant T-01 | Evidence JSON, firmware | verified source |
-| 20 | TerraNexus — bench | Pin map A0/D2/D5–D7/D8 (relay disabled)/A1, A2 not wired; 8-sample ADC; 2.5 s sampling; 30 s relay cap | `TerraNode_UNO.ino` | verified from code |
-| 21 | TerraNexus — trace | Session B 15 frames, Session A 5 observations | Evidence JSON | verified source |
-| 22 | LiwaLink — masthead | Arabic name "ليوا لينك نكسس" | Not in i18n file (brand is Latin there) | **verify** Arabic rendering of the name |
-| 23 | LiwaLink — masthead | Tagline EN/AR, navigation and prototype-notice strings | `frontend/src/lib/i18n.tsx` | verified source |
-| 24 | LiwaLink — findings / scenarios | All S1–S5 figures for four methods | `OPTIMIZATION_BENCHMARK_REPORT.md` | verified source |
-| 25 | LiwaLink — region | Eight settlements, coordinates, Arabic names; distances computed in the browser | `backend/app/seed.py` | verified source |
-| 26 | LiwaLink — forecast | WAPE for 8 products × 3 models; "I kept the boosted model … for its P10/P90 bands" | `FORECAST_EVALUATION_REPORT.md` | figures verified; **verify** first-person rationale |
+## 1. Verified and published
 
-## Deliberately not published
+| # | Where | Claim | Source |
+|---|---|---|---|
+| 1 | Home hero, glance | MSc Data Science & AI, Middlesex University Dubai; B.Tech in AI & Data Science | Profile README |
+| 2 | Home glance | Python, SQL, PostgreSQL, Power BI, scikit-learn, OR-Tools, FastAPI, TypeScript | Profile README; project repos |
+| 3 | Home availability line | "Open to AI & Data Engineering opportunities, research and meaningful collaborations · UAE" | Owner-approved wording (3.0 release) |
+| 4 | Home "Currently" | TalentGraph data quality & lineage; TerraNexus soil-sensor calibration | Profile README "Currently working on" |
+| 5 | Home research | AI engineering, data & analytics engineering, intelligent automation, applied research | Profile README |
+| 6 | Journey 2023 | First ML project (random-forest insurance charges) and a vanilla-JS cart | `ml_dev`, `shoppingcart` READMEs; year = GitHub publication |
+| 7 | Journey 2024 | Voice-controlled robotic arm: speech recognition → serial (9600 baud) → Arduino Uno servos + ultrasonic sensor; STL hand parts in repo | `Hackthon-Arm` code + README; year = GitHub publication |
+| 8 | Journey 2025 | YOLOv8 ambulance priority traffic signal | `Smart_traffic_system/main.py`; year = GitHub publication |
+| 9 | Journey 2026 | Tatweer Hackathon Edition 2, team The Elites — TerraNexus AI (Environment) and LiwaLink Nexus (Community) | Both project READMEs |
+| 10 | TalentGraph | v2.2.0 release; schema (10 tables, 5 views); COPY + set-based merge; contracts, quarantine, lineage, `replay_batch`, Prefect 3, `/metrics` | Release tag, `schema.sql`, README, `recovery.py`, `orchestration.py` |
+| 11 | TalentGraph | **Synthetic** `bench_*` namespaces: 2.17–2.18× vs v2.1 row-by-row | `benchmarks/RESULTS.md` §1–2 |
+| 12 | TalentGraph | **Real** GH Archive hour 2026-01-01-0: 137,019 received / 137,016 inserted / 1 duplicate / 2 quarantined, 16.664 s, 8,222.6 events/s, 5.37 MB heap, WARN | `benchmarks/RESULTS.md` §3 |
+| 13 | APEX Engine | Zero-DOM TypeScript core, Canvas 2D, zero runtime dependencies, receipt statuses, gateway | `src/`, `tsconfig.core.json`, README |
+| 14 | APEX Engine | Core benchmark: 100k bars load 30.73 ms median | `docs/BENCHMARKS.md` §1 |
+| 15 | APEX Engine | **Live, local, authenticated** Twelve Data session: 615.8 s; paint p50/p95/p99 0.50/1.80/3.20 ms; interactions pass | `docs/BENCHMARKS.md` §5 |
+| 16 | APEX Engine | **Public demo is simulated/replay**: FCP 388 ms, paint p50/p95 0.30/13.80 ms | `docs/BENCHMARKS.md` §2 |
+| 17 | TerraNexus AI | Arduino Uno `terranode-uno-01`, COM6 @ 115200, 34 packets, 0 duplicates, 0 parse errors; raw uncalibrated ADC | Evidence JSON, firmware |
+| 18 | TerraNexus AI | Lab classifier 99.00% (200 PlantVillage images); deployed screener answers on 30.34% of field images | Validation report |
+| 19 | TerraNexus AI | **Simulated** irrigation scenario: LP 4.2–11.0% lower stress score than equal split within budget; no water savings claimed | Validation report §6 |
+| 20 | LiwaLink Nexus | S1–S5 scenario figures, AED 9,247.22 vs 7,395.00, HHI 0.202, 451/900 filled, WAPE results | Optimisation and forecast reports |
+| 21 | LiwaLink Nexus | Synthetic data (seed = 42), chronological 80/20 split, eight settlements and coordinates | `seed.py`, reports |
+| 22 | LiwaLink Nexus | Arabic name ليوا لينك نكسس | Confirmed by the owner |
 
-Phone number, birthday(s), Hyderabad location, old email and social handles, CTO/COO titles, revenue/team-size/client claims, testimonials, GRE/IELTS/Oracle claims, school details, prosthetic arm, flood-rescue drone, YODDHA sumo robot, pet monitor, AI hologram teacher, FlowRescue and SIGHTLINE. Send evidence for any of them and they can be added.
+## 2. Published, wording to confirm
+
+These are accurate to the repositories but describe the owner's role or voice.
+
+| # | Where | Text |
+|---|---|---|
+| 23 | TalentGraph, APEX briefs | "Independent project … built with AI-assisted tools I directed and reviewed." |
+| 24 | TerraNexus, LiwaLink briefs | "Team project with The Elites … I own and maintain the public repository." (individual split of team work not stated) |
+| 25 | All briefs | "What I learned" lines and the home hero/lead (first person) |
+
+## 3. Removed from the public site
+
+Items that could not be confirmed from an authoritative current source were taken off the site. The details are kept in a private checklist outside this repository.
+
+- Three early projects listed on the 2024 legacy site (no source repositories).
+- Event details for the robotic-arm project.
+- An internship entry.
+- Two 2026 app entries.
+- The sentence linking the projects to the MSc course.
+- Month-level journey dates (replaced with publication years).
+- Dataiku (no evidence found) and any CV link (no authorised current CV).
+
+## 4. Never published
+
+Phone numbers, birthdays, old locations, old email and social handles, old job titles, revenue/client/team-size claims, testimonials, test scores and certifications from the 2022 template site, current application status, and the private FlowRescue AI and SIGHTLINE projects.

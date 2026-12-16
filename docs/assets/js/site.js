@@ -567,14 +567,39 @@
   /* screenshot lightbox ------------------------------------------------- */
   const lb = $("dialog.lightbox");
   if (lb && typeof lb.showModal === "function") {
-    const img = $("img", lb), cap = $(".lightbox-caption", lb);
-    $$("[data-lightbox]").forEach(btn => btn.addEventListener("click", () => {
+    const img = $("img", lb), cap = $(".lightbox-caption", lb), shots = $$("[data-lightbox]");
+    let cur = 0;
+    const count = document.createElement("span");
+    count.className = "lightbox-count";
+    count.setAttribute("aria-live", "polite");
+    const show = i => {
+      cur = (i + shots.length) % shots.length;
+      const btn = shots[cur];
       img.src = btn.dataset.lightbox; img.alt = btn.querySelector("img")?.alt || "";
       const w = btn.dataset.w, h = btn.dataset.h;
       if (w && h) { img.width = +w; img.height = +h; } else { img.width = 1440; img.height = 900; }
       cap.textContent = btn.dataset.caption || img.alt;
-      lb.showModal();
-    }));
+      count.textContent = `${cur + 1} / ${shots.length}`;
+      if (lb.open && motionOK()) img.animate([{ opacity: .35, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.7,.2,1)" });
+    };
+    if (shots.length > 1) {
+      const nav = document.createElement("div");
+      nav.className = "lightbox-nav";
+      const mk = (cls, label, d, step) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "icon-btn " + cls; b.setAttribute("aria-label", label);
+        b.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>`;
+        b.addEventListener("click", () => show(cur + step));
+        return b;
+      };
+      nav.append(mk("lightbox-prev", "Previous screenshot", "M10 3 5 8l5 5", -1), count, mk("lightbox-next", "Next screenshot", "m6 3 5 5-5 5", 1));
+      $(".lightbox-bar", lb).insertBefore(nav, $(".lightbox-close", lb));
+      lb.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      });
+    }
+    shots.forEach((btn, i) => btn.addEventListener("click", () => { show(i); lb.showModal(); }));
     lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
     $(".lightbox-close", lb)?.addEventListener("click", () => lb.close());
   }

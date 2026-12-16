@@ -37,7 +37,7 @@ test.describe("journey", () => {
   test("threads highlight entries, announce the result and keep everything readable", async ({ page }) => {
     await page.goto("./#journey");
     const entries = page.locator(".journal .entry");
-    expect(await entries.count()).toBeGreaterThanOrEqual(8);
+    expect(await entries.count()).toBeGreaterThanOrEqual(5);
     await page.locator('.thread[data-thread="hardware"]').click();
     await expect(page.locator('.thread[data-thread="hardware"]')).toHaveAttribute("aria-pressed", "true");
     const n = await page.locator(".entry.match").count();
