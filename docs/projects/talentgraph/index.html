@@ -26,6 +26,7 @@
 <link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="stylesheet" href="../../assets/css/cs-notebook.css">
@@ -51,7 +52,7 @@
 <main id="main" tabindex="-1">
   <div class="wrap">
     <nav aria-label="Breadcrumb" class="cs-crumbs"><ol class="crumbs"><li><a href="../../">Home</a></li><li><a href="../../#work">Projects</a></li><li aria-current="page">TalentGraph</li></ol></nav>
-    <header class="cs-hero">
+    <header class="cs-hero" data-light>
       <p class="cs-issue"><span>Case study № 01 / 04 · engineering notebook</span><span class="status"><span class="dot"></span>Data engineering · release v2.2.0</span></p>
       <h1><span style="view-transition-name:title-tg">TalentGraph</span></h1>
       <p class="lead">An auditable ingestion platform for public GitHub activity. Version 2.2 turned a row-by-row pipeline into a set-based one — with schema contracts, quarantine, lineage and controlled replay — and measured the difference.</p>
@@ -122,7 +123,7 @@ docker compose exec -T app python benchmarks/run_benchmarks.py --fresh-public</c
       <li><a href="https://github.com/MohammedZaidO/MyPortfolio" target="_blank" rel="noopener">Site source</a></li>
       <li><a href="https://github.com/MohammedZaidO/MyPortfolio/tree/main" target="_blank" rel="noopener">Original portfolio (legacy)</a></li>
     </ul>
-    <p class="colophon">© <span id="year">2026</span> Mohammed Zaid. Hand-written HTML, CSS and JavaScript — no framework, no tracking. Set in Instrument Serif, Instrument Sans and JetBrains Mono. Designed and built with AI-assisted engineering tools under my direction; every figure links to the report it came from.</p>
+    <p class="colophon">© <span id="year">2026</span> Mohammed Zaid. Hand-written HTML, CSS and JavaScript — no framework, no tracking. Set in Instrument Serif, Manrope and IBM Plex Mono. Designed and built with AI-assisted engineering tools under my direction; every figure links to the report it came from.</p>
   </div>
 </footer>
 <dialog class="palette" id="palette" aria-label="Jump to a section or project">

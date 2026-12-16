@@ -77,7 +77,7 @@
     const vb = view.filter(s => s.type === "bar");
     const hi = Math.max(...vb.map(b => b.h), 101), lo = Math.min(...vb.map(b => b.l), 99);
     const y = v => pad.t + (hi - v) / (hi - lo || 1) * (H - pad.t - pad.b);
-    ctx.strokeStyle = "rgba(220,240,180,.08)"; ctx.lineWidth = 1; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.fillStyle = "#97a083";
+    ctx.strokeStyle = "rgba(220,240,180,.08)"; ctx.lineWidth = 1; ctx.font = "10px 'IBM Plex Mono',monospace"; ctx.fillStyle = "#97a083";
     for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, yy = Math.round(y(v)) + .5; ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(W - pad.r, yy); ctx.stroke(); ctx.fillText(v.toFixed(2), W - pad.r + 8, yy + 3); }
     let x = pad.l;
     view.forEach((s, idx) => {

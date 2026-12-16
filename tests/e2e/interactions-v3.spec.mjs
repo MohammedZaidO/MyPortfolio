@@ -141,6 +141,7 @@ test.describe("stories, nav and motion", () => {
     const cta = page.locator(".hero-ctas .btn-primary");
     await expect(page.locator(".hero-intro")).toHaveClass(/\bin\b/);
     await page.locator(".hero-intro").evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished))); // entrance reveal settled
+    await page.evaluate(() => document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))); // web fonts swapped, layout stable
     const box = await cta.boundingBox();
     await cta.hover({ position: { x: box.width - 14, y: box.height / 2 } });
     await cta.hover({ position: { x: box.width - 10, y: box.height / 2 + 4 } });

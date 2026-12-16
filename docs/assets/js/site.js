@@ -1,4 +1,4 @@
-/* Mohammed Zaid — Portfolio rev 4.0. Progressive enhancement only:
+/* Mohammed Zaid — Portfolio rev 5.0. Progressive enhancement only:
    every section is readable without JavaScript, and all motion respects
    prefers-reduced-motion. No dependencies. */
 (() => {
@@ -666,5 +666,58 @@
   }
   const year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
+  /* rev 5.0 — pointer light + tilt (rAF-batched), hero previews, artefact stacks,
+     and animation lifecycle (SVG packets pause off-screen or in a hidden tab) */
+  if (finePointer.matches) {
+    let pending = null, rafL = 0;
+    const flush = () => {
+      rafL = 0; if (!pending) return;
+      const { el, x, y } = pending; pending = null;
+      const r = el.getBoundingClientRect(), fx = (x - r.left) / r.width, fy = (y - r.top) / r.height;
+      el.style.setProperty("--mx", (fx * 100).toFixed(1) + "%"); el.style.setProperty("--my", (fy * 100).toFixed(1) + "%");
+      if (el.dataset.tilt && motionOK()) {
+        const max = +el.dataset.tilt;
+        el.style.setProperty("--ry", ((fx - 0.5) * max).toFixed(2) + "deg"); el.style.setProperty("--rx", ((0.5 - fy) * max).toFixed(2) + "deg");
+      }
+    };
+    $$("[data-light]").forEach(el => {
+      el.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; pending = { el, x: e.clientX, y: e.clientY }; if (!rafL) rafL = requestAnimationFrame(flush); }, { passive: true });
+      el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+    });
+  }
+
+  const peekWrap = $(".hero-peeks");
+  if (peekWrap && schematic) {
+    const peeks = $$(".hero-peek", peekWrap);
+    const load = () => peeks.forEach(p => { const i = $("img", p); if (i && !i.getAttribute("src")) i.src = i.dataset.src; });
+    const show = key => peeks.forEach(p => p.classList.toggle("on", p.dataset.peek === key));
+    schematic.addEventListener("pointerenter", load, { once: true });
+    schematic.addEventListener("focusin", load, { once: true });
+    $$(".legend button", schematic).forEach(b => {
+      b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { load(); show(b.dataset.path); } });
+      b.addEventListener("focus", () => { load(); show(b.dataset.path); });
+      let wasOn = false;
+      b.addEventListener("pointerdown", () => { wasOn = !!peeks.find(p => p.dataset.peek === b.dataset.path)?.classList.contains("on"); });
+      b.addEventListener("click", () => { load(); show(wasOn && !finePointer.matches ? null : b.dataset.path); wasOn = false; });
+    });
+    schematic.addEventListener("pointerleave", () => show(null));
+    schematic.addEventListener("focusout", e => { if (!schematic.contains(e.relatedTarget)) show(null); });
+  }
+
+  $$(".art-stack-wrap").forEach(w => {
+    const imgs = $$(".art-stack img", w), cap = $("figcaption", w), btn = $(".art-next", w);
+    let i = 0;
+    btn?.addEventListener("click", () => { imgs[i].classList.remove("on"); i = (i + 1) % imgs.length; imgs[i].classList.add("on"); if (cap) cap.textContent = imgs[i].dataset.cap; });
+  });
+
+  const schemSvg = $(".schematic svg");
+  if (schemSvg && typeof schemSvg.pauseAnimations === "function") {
+    let visible = true;
+    const sync = () => { if (visible && !document.hidden && motionOK()) schemSvg.unpauseAnimations(); else schemSvg.pauseAnimations(); };
+    if (hasIO) new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }).observe(schemSvg);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+  }
+
   onScroll();
 })();
