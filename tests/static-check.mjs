@@ -32,7 +32,8 @@ for (const p of pages) {
   const rel = path.relative(docs, p);
   const dup = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]).filter((v, i, a) => a.indexOf(v) !== i);
   if (dup.length) fail(`${rel}: duplicate ids ${[...new Set(dup)].join(", ")}`);
-  for (const need of ["<title>", 'name="description"', 'rel="canonical"', 'property="og:image"', 'name="twitter:card"', '<html lang="en"', 'name="viewport"']) if (!html.includes(need)) fail(`${rel}: missing ${need}`);
+  const proto = rel.startsWith("concepts/"); // noindex review prototypes: no canonical or social cards
+  for (const need of ["<title>", 'name="description"', 'rel="canonical"', 'property="og:image"', 'name="twitter:card"', '<html lang="en"', 'name="viewport"'].filter(n => !proto || !/canonical|og:image|twitter/.test(n))) if (!html.includes(need)) fail(`${rel}: missing ${need}`);
   if (!/<h1[\s>]/.test(html)) fail(`${rel}: missing <h1>`);
   if (!html.includes('<main id="main"')) fail(`${rel}: missing <main id="main">`);
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) { if (!/\salt="/.test(m[0])) fail(`${rel}: <img> without alt`); if (!/\swidth="/.test(m[0]) || !/\sheight="/.test(m[0])) fail(`${rel}: <img> without width/height`); }
@@ -67,7 +68,7 @@ for (const p of pages) {
 const sitemap = await readFile(path.join(docs, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 for (const loc of locs) if (!loc.startsWith(BASE) || !await exists(path.join(docs, loc.slice(BASE.length), "index.html"))) fail(`sitemap: ${loc} has no page`);
-for (const p of pages) { const rel = path.relative(docs, p).replace(/index\.html$/, ""); if (!rel.endsWith("404.html") && !locs.includes(BASE + rel)) fail(`sitemap: missing ${rel || "/"}`); }
+for (const p of pages) { const rel = path.relative(docs, p).replace(/index\.html$/, ""); if (!rel.endsWith("404.html") && !rel.startsWith("concepts/") && !locs.includes(BASE + rel)) fail(`sitemap: missing ${rel || "/"}`); }
 if (!(await readFile(path.join(docs, "robots.txt"), "utf8")).includes(`Sitemap: ${BASE}sitemap.xml`)) fail("robots.txt: missing sitemap line");
 for (const legacy of ["index.html", "style.css"]) if (!await exists(path.join(root, legacy))) fail(`legacy site file missing: ${legacy}`);
 
