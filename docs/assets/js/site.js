@@ -1,4 +1,4 @@
-/* Mohammed Zaid — Portfolio rev 3.0. Progressive enhancement only:
+/* Mohammed Zaid — Portfolio rev 4.0. Progressive enhancement only:
    every section is readable without JavaScript, and all motion respects
    prefers-reduced-motion. No dependencies. */
 (() => {
@@ -185,6 +185,30 @@
     });
     if (btns[0]) select(btns[0].dataset.path);
     if (motionOK()) schematic.classList.add("live");
+  }
+
+  /* journey: highlight one thread + pen line that follows reading ---------- */
+  const journal = $(".journal");
+  if (journal) {
+    const threadBtns = $$(".thread"), entries = $$(".entry", journal), tStatus = $("#thread-status");
+    threadBtns.forEach(b => b.addEventListener("click", () => {
+      const t = b.dataset.thread;
+      threadBtns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      let n = 0;
+      entries.forEach(e => { const m = t === "all" || e.dataset.threads.split(" ").includes(t); e.classList.toggle("match", m && t !== "all"); if (m) n++; });
+      journal.classList.toggle("filtering", t !== "all");
+      if (tStatus) tStatus.textContent = t === "all" ? `Showing all ${entries.length} entries` : `${n} of ${entries.length} entries highlighted: ${b.textContent.trim()}`;
+    }));
+    let jq = false;
+    const jprog = () => {
+      jq = false;
+      const r = journal.getBoundingClientRect(), mark = innerHeight * 0.62;
+      journal.style.setProperty("--jp", Math.min(1, Math.max(0, (mark - r.top) / r.height)).toFixed(3));
+      entries.forEach(e => e.classList.toggle("lit", e.getBoundingClientRect().top + 30 < mark));
+    };
+    addEventListener("scroll", () => { if (!jq) { jq = true; requestAnimationFrame(jprog); } }, { passive: true });
+    addEventListener("resize", jprog);
+    jprog();
   }
 
   /* index: search + filters ---------------------------------------------- */

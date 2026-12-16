@@ -53,8 +53,8 @@ test.describe("command palette", () => {
     for (const c of CASES) {
       await page.goto(`projects/${c}/`);
       await page.keyboard.press("Control+k");
-      await page.locator("dialog.palette input").fill("index");
-      await expect(page.locator("dialog.palette [role=option]").first()).toContainText("Index");
+      await page.locator("dialog.palette input").fill("projects");
+      await expect(page.locator("dialog.palette [role=option]").first()).toContainText("Projects");
       await page.keyboard.press("Escape");
     }
   });
@@ -153,7 +153,7 @@ test.describe("stories, nav and motion", () => {
     const title = page.locator("#work-title");
     await title.scrollIntoViewIfNeeded();
     await expect(title).toHaveClass(/in/);
-    await expect(title).toHaveText("Index");
+    await expect(title).toHaveText("Projects");
     const t = page.locator(".theme-toggle");
     const label = await t.getAttribute("aria-label");
     await t.click();

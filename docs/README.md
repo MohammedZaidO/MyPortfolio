@@ -1,4 +1,4 @@
-# Engineering Portfolio — rev 3.0 (`docs/`)
+# Engineering Portfolio — rev 4.0 (`docs/`)
 
 Static, framework-free portfolio for Mohammed Zaid. The original site at the repository root (`index.html`, `style.css`, images) is untouched and remains the rollback option.
 
@@ -6,11 +6,16 @@ Static, framework-free portfolio for Mohammed Zaid. The original site at the rep
 
 ```
 docs/
-  index.html                    home: typographic hero + Fig. 1 schematic, project index (search/filter, screenshot previews),
-                                sticky system stories, principles, capabilities, evidence charts, research, background, contact
+  index.html                    home ("personal engineering journal"): hero + Fig. 1 schematic, dated journey with thread filters,
+                                project index (search/filter, screenshot previews), sticky stories, notes, capabilities,
+                                measurements, research, education & leadership, contact
   projects/<slug>/index.html    case studies: talentgraph, apex-engine, terranexus-ai, liwalink-nexus
-  assets/css/site.css           design tokens (dark/light), layout, components, motion
-  assets/js/site.js             progressive enhancement (no dependencies): theme + view transitions, nav indicator, command palette (Ctrl/⌘K),
+  assets/css/site.css           design tokens (dark/light), margin-column journal layout, components, motion
+  assets/css/cs-*.css           per-case-study art direction: cs-notebook (TalentGraph), cs-terminal (APEX),
+                                cs-field (TerraNexus), cs-report (LiwaLink); loaded only on that page
+  assets/js/cs-*.js             per-case-study modules: ER diagram + run log, streaming lab + SDK layers,
+                                wiring sheet + sensor trace, settlement map + scenario tabs
+  assets/js/site.js             progressive enhancement (no dependencies): theme + view transitions, nav indicator, command palette (Ctrl/⌘K), journey threads,
                                 search/filter, index previews, sticky stories, tabs, charts, architecture diagrams, lightbox,
                                 cursor ring / magnetic CTAs / parallax (fine pointer + motion allowed only)
   assets/shots/                 real screenshots of the public demos / local runs (WebP, 800 + 1440 w)
