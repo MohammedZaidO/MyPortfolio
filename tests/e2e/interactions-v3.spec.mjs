@@ -139,10 +139,11 @@ test.describe("stories, nav and motion", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("./");
     const cta = page.locator(".hero-ctas .btn-primary");
-    await page.waitForTimeout(1300); // let the entrance reveal settle
+    await expect(page.locator(".hero-intro")).toHaveClass(/\bin\b/);
+    await page.locator(".hero-intro").evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished))); // entrance reveal settled
     const box = await cta.boundingBox();
-    await cta.hover({ position: { x: box.width - 8, y: box.height - 8 } });
-    await cta.hover({ position: { x: box.width - 4, y: box.height - 4 } });
+    await cta.hover({ position: { x: box.width - 14, y: box.height / 2 } });
+    await cta.hover({ position: { x: box.width - 10, y: box.height / 2 + 4 } });
     await expect.poll(() => cta.evaluate(el => el.style.transform)).toMatch(/translate\(/);
     await page.mouse.move(5, 5);
     await expect.poll(() => cta.evaluate(el => el.style.transform)).toBe("");
