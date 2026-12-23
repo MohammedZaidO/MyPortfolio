@@ -1,23 +1,47 @@
-# Mohammed Zaid — Portfolio Website (Legacy)
+# Mohammed Zaid — Engineering Portfolio
 
-An early static personal portfolio built with HTML, CSS and images. This repository is preserved as a record of earlier front-end development.
+**Live:** https://mohammedzaido.github.io/MyPortfolio/ · **60-second brief:** [/brief/](https://mohammedzaido.github.io/MyPortfolio/brief/)
 
-## What is in this repository?
+A personal engineering journal: from robotics and embedded systems to AI, data engineering and intelligent software. Static HTML, CSS and JavaScript served by GitHub Pages from `docs/`, with no framework and no third-party scripts.
 
-- `index.html` — original single-page portfolio, including About, Projects and Contact sections.
-- `style.css` — layout, typography and responsive styling.
-- Image assets — background artwork and examples of earlier computer-vision / Arduino projects.
+## What is on the site
 
-## Open locally
+| Section | What it shows |
+|---|---|
+| Hero + flagship reel | TalentGraph, VERIDIAN, FlowRescue AI and APEX Engine, poster-first (films load only after clearance) |
+| Project explorer | 11 projects with area filters, search and a List / Atlas (skills map) view; filters are shareable URLs |
+| Capabilities & lab | A small data-integrity lab: send normal, duplicate, gap, late and corrected ticks and read the receipt |
+| Archive | The robotics and embedded work the journey started from |
+| Case studies | Four public projects plus sanitised VERIDIAN and FlowRescue pages (private repositories, synthetic data) |
 
-Clone the repository and open `index.html` in a browser. No Node.js build is required.
+Every result is labelled **measured**, **recorded**, **synthetic**, **simulated** or **planned**.
 
-## Current status
+## Content that follows GitHub
 
-**Legacy portfolio.** The existing site includes older content and placeholder-style links. The current professional project index is the [GitHub profile](https://github.com/MohammedZaidO), including active work such as [TalentGraph](https://github.com/MohammedZaidO/TalentGraph), [APEX Engine](https://github.com/MohammedZaidO/apex-engine), [TerraNexus AI](https://github.com/MohammedZaidO/TerraNexus-AI), and [LiwaLink Nexus](https://github.com/MohammedZaidO/LiwaLink-Nexus).
+- `content/projects.json` — curated project text, tiers and provenance. Never overwritten by automation.
+- `content/github-allowlist.json` — the only public repositories that are read.
+- `tools/sync-github.mjs` — reads release metadata for the allowlist, validates and sanitises it, keeps the last valid entry if a request fails, and reports stable releases separately from pre-releases.
+- `tools/build.mjs` — renders the generated blocks in `docs/` from the two sources above.
+- `.github/workflows/github-sync.yml` — weekly and manual **dry run** with read-only permissions. It uploads a report and the proposed snapshot; it does not commit, deploy or edit the profile README.
 
-### Planned modernization
+## Develop
 
-Create an isolated redesign branch with evidence-backed case studies, accessible responsive design, project screenshots from running applications, technical architecture explanations and working links. Preserve the historical site until the replacement has been reviewed and tested.
+```bash
+npm ci
+npm run serve                 # http://localhost:4173/MyPortfolio/
+node tools/build.mjs          # re-render generated blocks
+npm run sync:dry              # dry-run GitHub sync → reports/github-sync/
+npm run check                 # links, assets, metadata, sitemap
+npm run test:unit             # sync fixtures (node --test)
+npm run test:e2e              # Playwright: interactions, axe, overflow at 320–1920 px
+npm run lighthouse            # LH_VIEWPORTS=1 for the 7 review viewports
+```
 
-**No production deployment, performance score or additional experience claim is made by this README.**
+## Repository layout
+
+- `docs/` — the published site (GitHub Pages source).
+- `content/`, `tools/` — content data and build scripts.
+- `tests/` — Playwright, unit and Lighthouse scripts.
+- `index.html`, `style.css` and images at the root — the original legacy portfolio, preserved unchanged.
+
+Fonts are bundled under their own licences in `docs/assets/fonts/`.

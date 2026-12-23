@@ -1,0 +1,593 @@
+{
+  "$comment": "Hand-curated project facts. The GitHub sync never edits this file; it only fills the release/updated fields from docs/data/github.json for entries with github.sync = true.",
+  "filters": [
+    {
+      "id": "data-eng",
+      "label": "Data Engineering"
+    },
+    {
+      "id": "applied-ai",
+      "label": "Applied AI"
+    },
+    {
+      "id": "agentic-ai",
+      "label": "Agentic AI"
+    },
+    {
+      "id": "analytics",
+      "label": "Business Analytics"
+    },
+    {
+      "id": "robotics",
+      "label": "Robotics"
+    },
+    {
+      "id": "research",
+      "label": "Research"
+    },
+    {
+      "id": "sustainability",
+      "label": "Sustainability"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "talentgraph",
+      "name": "TalentGraph",
+      "tier": "flagship",
+      "weight": 1,
+      "accent": "tg",
+      "visibility": "public",
+      "github": {
+        "sync": true,
+        "repo": "TalentGraph"
+      },
+      "links": {
+        "case": "projects/talentgraph/",
+        "code": "https://github.com/MohammedZaidO/TalentGraph"
+      },
+      "year": "2026",
+      "context": "Independent project",
+      "discipline": "Data engineering",
+      "filters": [
+        "data-eng",
+        "analytics",
+        "research"
+      ],
+      "oneLine": "An ingestion platform for public GitHub activity that can explain every batch: what arrived, what was stored, what was rejected and why.",
+      "stack": [
+        "Python 3.12",
+        "PostgreSQL 16",
+        "FastAPI",
+        "Prefect 3",
+        "Docker"
+      ],
+      "status": "Release · runs locally in Docker",
+      "evidence": [
+        {
+          "v": "137,016 / 137,019",
+          "l": "rows inserted from one real GH Archive hour (1 duplicate, 2 quarantined)",
+          "k": "recorded"
+        },
+        {
+          "v": "2.17–2.18×",
+          "l": "faster than v2.1 row-by-row inserts",
+          "k": "synthetic"
+        },
+        {
+          "v": "16.664 s",
+          "l": "end to end for that hour, single run, one Docker host",
+          "k": "measured"
+        }
+      ],
+      "poster": {
+        "src": "assets/shots/tg22-lineage-1440.webp",
+        "srcSmall": "assets/shots/tg22-lineage-800.webp",
+        "alt": "TalentGraph 2.2 lineage view: batch manifests, contract hash and replay ancestry",
+        "w": 1440,
+        "h": 1100,
+        "kind": "Screenshot · lineage view, local run"
+      },
+      "film": {
+        "id": "talentgraph",
+        "status": "pending-clearance"
+      }
+    },
+    {
+      "slug": "veridian",
+      "name": "VERIDIAN",
+      "tier": "flagship",
+      "weight": 2,
+      "accent": "vd",
+      "visibility": "private",
+      "github": {
+        "sync": false
+      },
+      "links": {
+        "case": "projects/veridian/"
+      },
+      "year": "2026",
+      "context": "Independent prototype · private repository",
+      "discipline": "Agent governance",
+      "filters": [
+        "agentic-ai",
+        "applied-ai",
+        "research"
+      ],
+      "oneLine": "A gateway that sits between tool-using AI agents and business APIs: default-deny policy, approvals bound to the exact payload, signed execution and a verifiable audit chain.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite WAL",
+        "RS256 JWT",
+        "Ed25519",
+        "OpenTelemetry"
+      ],
+      "status": "Frozen local release candidate v0.2.0",
+      "evidence": [
+        {
+          "v": "34 / 34",
+          "l": "unauthorised or unapproved held-out synthetic actions blocked, 0% false denials",
+          "k": "synthetic"
+        },
+        {
+          "v": "58 / 60",
+          "l": "adversarial challenge cases passed; the 2 failures are kept and explained",
+          "k": "synthetic"
+        },
+        {
+          "v": "0.045 ms",
+          "l": "median in-process policy evaluation (47.67 ms full HTTP path)",
+          "k": "measured"
+        }
+      ],
+      "poster": {
+        "src": "assets/shots/veridian-gateway-1440.webp",
+        "srcSmall": "assets/shots/veridian-gateway-800.webp",
+        "alt": "VERIDIAN governance workspace with a blocked tainted purchase order, approval queue and audit chain, all synthetic",
+        "w": 1440,
+        "h": 1052,
+        "kind": "Synthetic procurement data"
+      },
+      "film": {
+        "id": "veridian",
+        "status": "pending-clearance"
+      }
+    },
+    {
+      "slug": "flowrescue-ai",
+      "name": "FlowRescue AI",
+      "tier": "flagship",
+      "weight": 3,
+      "accent": "fr",
+      "visibility": "private",
+      "github": {
+        "sync": false
+      },
+      "links": {
+        "case": "projects/flowrescue-ai/"
+      },
+      "year": "2026",
+      "context": "Private research prototype",
+      "discipline": "Scheduling optimisation",
+      "filters": [
+        "research",
+        "analytics",
+        "applied-ai"
+      ],
+      "oneLine": "Recovery plans for clinical schedules that break: solver-generated options to compare, human approval that cannot race, and rollback. Synthetic data only.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL 16",
+        "HiGHS",
+        "OR-Tools CP-SAT",
+        "FHIR R4B",
+        "React"
+      ],
+      "status": "Feature-frozen research release candidate",
+      "evidence": [
+        {
+          "v": "1 × 200, 3 × 409",
+          "l": "four concurrent approvals against PostgreSQL FOR UPDATE: exactly one wins",
+          "k": "measured"
+        },
+        {
+          "v": "38 / 38",
+          "l": "backend tests passing on PostgreSQL 16",
+          "k": "measured"
+        },
+        {
+          "v": "0 egress",
+          "l": "air-gapped Docker Compose cold boot",
+          "k": "measured"
+        }
+      ],
+      "poster": null,
+      "film": null
+    },
+    {
+      "slug": "apex-engine",
+      "name": "APEX Engine",
+      "tier": "flagship",
+      "weight": 4,
+      "accent": "apex",
+      "visibility": "public",
+      "github": {
+        "sync": true,
+        "repo": "apex-engine"
+      },
+      "links": {
+        "case": "projects/apex-engine/",
+        "demo": "https://apex-engine-ie3a.vercel.app/",
+        "code": "https://github.com/MohammedZaidO/apex-engine"
+      },
+      "year": "2026",
+      "context": "Independent project",
+      "discipline": "Fintech SDK",
+      "filters": [
+        "data-eng",
+        "analytics"
+      ],
+      "oneLine": "A charting SDK in TypeScript and Canvas 2D whose core never touches the DOM and returns an integrity receipt for every market update.",
+      "stack": [
+        "TypeScript",
+        "Canvas 2D",
+        "Node",
+        "Vite"
+      ],
+      "status": "Public demo (simulated feed)",
+      "evidence": [
+        {
+          "v": "30.73 ms",
+          "l": "median load of 100,000 bars",
+          "k": "measured"
+        },
+        {
+          "v": "615.8 s",
+          "l": "authenticated live session, canvas paint p95 1.80 ms (local)",
+          "k": "recorded"
+        },
+        {
+          "v": "0",
+          "l": "runtime dependencies; 21.08 kB gzip ESM bundle",
+          "k": "measured"
+        }
+      ],
+      "poster": {
+        "src": "assets/shots/apex-terminal-1440.webp",
+        "srcSmall": "assets/shots/apex-terminal-800.webp",
+        "alt": "APEX Engine reference terminal running the labelled simulated stream",
+        "w": 1440,
+        "h": 900,
+        "kind": "Simulated feed · public demo"
+      },
+      "film": null
+    },
+    {
+      "slug": "terranexus-ai",
+      "name": "TerraNexus AI",
+      "tier": "featured",
+      "accent": "terra",
+      "visibility": "public",
+      "github": {
+        "sync": true,
+        "repo": "TerraNexus-AI"
+      },
+      "links": {
+        "case": "projects/terranexus-ai/",
+        "demo": "https://terra-nexus-ai.vercel.app/",
+        "code": "https://github.com/MohammedZaidO/TerraNexus-AI"
+      },
+      "year": "2026",
+      "context": "Tatweer Hackathon Ed. 2 · team The Elites",
+      "discipline": "Applied AI · IoT",
+      "filters": [
+        "applied-ai",
+        "robotics",
+        "sustainability",
+        "research"
+      ],
+      "oneLine": "Arid-zone farm decision support: an Arduino sensor node, leaf screening that abstains when unsure, and an irrigation plan that waits for a person.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "ONNX",
+        "SciPy",
+        "Next.js",
+        "Arduino"
+      ],
+      "status": "Public demo with recorded hardware replay",
+      "evidence": [
+        {
+          "v": "34 packets",
+          "l": "recorded COM6 hardware session, 0 duplicates, 0 parse errors",
+          "k": "recorded"
+        },
+        {
+          "v": "30.34%",
+          "l": "field images the screener answers on; it abstains on the rest",
+          "k": "measured"
+        }
+      ],
+      "poster": {
+        "src": "assets/shots/terra-hardware-1440.webp",
+        "srcSmall": "assets/shots/terra-hardware-800.webp",
+        "alt": "TerraNexus hardware screen replaying the recorded Arduino session",
+        "w": 1440,
+        "h": 810,
+        "kind": "Recorded hardware replay"
+      },
+      "film": null
+    },
+    {
+      "slug": "liwalink-nexus",
+      "name": "LiwaLink Nexus",
+      "tier": "featured",
+      "accent": "liwa",
+      "visibility": "public",
+      "github": {
+        "sync": true,
+        "repo": "LiwaLink-Nexus"
+      },
+      "links": {
+        "case": "projects/liwalink-nexus/",
+        "demo": "https://liwa-link-nexus.vercel.app/",
+        "code": "https://github.com/MohammedZaidO/LiwaLink-Nexus"
+      },
+      "year": "2026",
+      "context": "Tatweer Hackathon Ed. 2 · team The Elites",
+      "discipline": "Operations research",
+      "filters": [
+        "analytics",
+        "research"
+      ],
+      "oneLine": "Cooperative procurement for Al Dhafra producers: a MILP that prices fairness and resilience in dirhams, on synthetic data.",
+      "stack": [
+        "Next.js 15",
+        "FastAPI",
+        "OR-Tools",
+        "scikit-learn",
+        "MapLibre"
+      ],
+      "status": "Public demo (synthetic data, seed 42)",
+      "evidence": [
+        {
+          "v": "AED 9,247 vs 7,395",
+          "l": "five small producers included vs lowest-price-first (S1)",
+          "k": "synthetic"
+        }
+      ],
+      "poster": {
+        "src": "assets/shots/liwa-command-1440.webp",
+        "srcSmall": "assets/shots/liwa-command-800.webp",
+        "alt": "LiwaLink Nexus regional command centre with fictional synthetic producers",
+        "w": 1440,
+        "h": 900,
+        "kind": "Synthetic data · seed 42"
+      },
+      "film": null
+    },
+    {
+      "slug": "mos-control-plane",
+      "name": "MOS Control Plane",
+      "tier": "explorer",
+      "visibility": "private",
+      "github": {
+        "sync": false
+      },
+      "links": {},
+      "year": "2026",
+      "context": "Private repository",
+      "discipline": "Enterprise automation",
+      "filters": [
+        "data-eng",
+        "analytics"
+      ],
+      "oneLine": "A local-first marketing-operations control plane with transactional SQLite WAL idempotency and self-approval prevention.",
+      "stack": [
+        "SQLite WAL"
+      ],
+      "status": "Private · details on request"
+    },
+    {
+      "slug": "ava",
+      "name": "Ava",
+      "tier": "explorer",
+      "visibility": "private",
+      "github": {
+        "sync": false
+      },
+      "links": {},
+      "year": "2026",
+      "context": "Concept demo · private repository",
+      "discipline": "Conversational AI",
+      "filters": [
+        "applied-ai"
+      ],
+      "oneLine": "A browser-based 3D receptionist for education expos: voice and text questions answered from a local knowledge base, with lip-synced speech.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Three.js",
+        "MediaPipe"
+      ],
+      "status": "Private · concept demo"
+    },
+    {
+      "slug": "aivaiter",
+      "name": "AIVaiter",
+      "tier": "explorer",
+      "visibility": "public",
+      "github": {
+        "sync": true,
+        "repo": "aivaiter"
+      },
+      "links": {
+        "code": "https://github.com/MohammedZaidO/aivaiter"
+      },
+      "year": "2026",
+      "context": "Prototype",
+      "discipline": "Conversational AI",
+      "filters": [
+        "applied-ai"
+      ],
+      "oneLine": "A restaurant receptionist demo: multilingual chat routing (Hindi, Telugu, Roman-Hindi, English), browser speech in and out, and a booking flow that asks only for missing details.",
+      "stack": [
+        "TypeScript",
+        "Next.js"
+      ],
+      "status": "Prototype"
+    },
+    {
+      "slug": "smart-traffic",
+      "name": "Smart traffic light",
+      "tier": "explorer",
+      "visibility": "public",
+      "github": {
+        "sync": true,
+        "repo": "Smart_traffic_system"
+      },
+      "links": {
+        "code": "https://github.com/MohammedZaidO/Smart_traffic_system"
+      },
+      "year": "2025",
+      "context": "Experiment",
+      "discipline": "Computer vision",
+      "filters": [
+        "applied-ai"
+      ],
+      "oneLine": "A webcam experiment where a custom YOLOv8 ambulance detector and YOLOv8n vehicle counts decide which lane gets green.",
+      "stack": [
+        "Python",
+        "YOLOv8"
+      ],
+      "status": "Experiment"
+    },
+    {
+      "slug": "robotic-arm",
+      "name": "Voice-controlled robotic arm",
+      "tier": "explorer",
+      "visibility": "public",
+      "github": {
+        "sync": true,
+        "repo": "Hackthon-Arm"
+      },
+      "links": {
+        "code": "https://github.com/MohammedZaidO/Hackthon-Arm"
+      },
+      "year": "2024",
+      "context": "Hackathon prototype",
+      "discipline": "Robotics",
+      "filters": [
+        "robotics",
+        "applied-ai"
+      ],
+      "oneLine": "Python speech recognition sends a command byte over serial; an Arduino Uno drives head and arm servos and reads an ultrasonic sensor.",
+      "stack": [
+        "Python",
+        "C++",
+        "Arduino"
+      ],
+      "status": "Prototype"
+    }
+  ],
+  "archive": [
+    {
+      "id": "ml-basics",
+      "year": "2023",
+      "title": "Learning the basics",
+      "kind": "Data & ML",
+      "text": "A scikit-learn random forest that predicts medical insurance charges, and a vanilla JavaScript shopping cart.",
+      "links": [
+        {
+          "l": "ml_dev",
+          "h": "https://github.com/MohammedZaidO/ml_dev"
+        },
+        {
+          "l": "shoppingcart",
+          "h": "https://github.com/MohammedZaidO/shoppingcart"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "robotic-arm",
+      "year": "2024",
+      "title": "A voice-controlled robotic arm",
+      "kind": "Robotics",
+      "text": "Spoken command → serial byte → Arduino Uno → three servos and a sonar. The repo also holds STL files for 3D-printed hand parts.",
+      "code": "port = serial.Serial(\"COM6\", 9600)\nport.write(b'p')",
+      "links": [
+        {
+          "l": "Hackthon-Arm",
+          "h": "https://github.com/MohammedZaidO/Hackthon-Arm"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "smart-traffic",
+      "year": "2025",
+      "title": "A traffic light that makes way for ambulances",
+      "kind": "Computer vision",
+      "text": "Two YOLO models on one webcam frame; the busier lane gets green and an ambulance holds it for six seconds.",
+      "code": "AMBULANCE_HOLD = 6  # seconds",
+      "links": [
+        {
+          "l": "Smart_traffic_system",
+          "h": "https://github.com/MohammedZaidO/Smart_traffic_system"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "tatweer",
+      "year": "2026",
+      "title": "Tatweer Hackathon, Edition 2",
+      "kind": "Team · The Elites",
+      "text": "Two tracks, two projects: TerraNexus AI brought the Arduino back for the Environment track; LiwaLink Nexus priced fairness for the Community track.",
+      "links": [
+        {
+          "l": "TerraNexus AI",
+          "h": "projects/terranexus-ai/"
+        },
+        {
+          "l": "LiwaLink Nexus",
+          "h": "projects/liwalink-nexus/"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "smartlimb",
+      "year": null,
+      "title": "SmartLimb",
+      "kind": "Robotics",
+      "text": null,
+      "links": [],
+      "published": false,
+      "needs": "photos, dates, team credits and your individual contribution"
+    },
+    {
+      "id": "uav-rescue",
+      "year": null,
+      "title": "AI-powered UAV search and rescue",
+      "kind": "Robotics",
+      "text": null,
+      "links": [],
+      "published": false,
+      "needs": "photos, dates, team credits, competition result evidence"
+    },
+    {
+      "id": "awards",
+      "year": null,
+      "title": "Robotics competition awards",
+      "kind": "Achievement",
+      "text": null,
+      "links": [],
+      "published": false,
+      "needs": "certificate or official result page for each award"
+    }
+  ]
+}

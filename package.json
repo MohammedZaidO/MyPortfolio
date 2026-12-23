@@ -10,7 +10,9 @@
     "lighthouse": "node tests/lighthouse.mjs",
     "screenshots": "node tests/capture-screens.mjs",
     "og": "node tests/build-og.mjs",
-    "icons": "node tests/build-icons.mjs"
+    "icons": "node tests/build-icons.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "sync:dry": "node tools/sync-github.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
