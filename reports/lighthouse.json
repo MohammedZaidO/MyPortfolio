@@ -3,18 +3,31 @@
     "categories": {
       "page": "/",
       "formFactor": "mobile",
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
-      "cls": "0.001",
-      "tbt": "30 ms",
+      "lcp": "1.7 s",
+      "cls": "0",
+      "tbt": "0 ms",
       "fcp": "1.4 s"
     },
-    "failing": [
-      "aria-allowed-role"
-    ]
+    "failing": []
+  },
+  "mobile brief/": {
+    "categories": {
+      "page": "/brief/",
+      "formFactor": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.7 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.4 s"
+    },
+    "failing": []
   },
   "mobile projects/talentgraph/": {
     "categories": {
@@ -25,9 +38,39 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "2.0 s",
-      "cls": "0.012",
-      "tbt": "0 ms",
+      "cls": "0.005",
+      "tbt": "10 ms",
       "fcp": "1.5 s"
+    },
+    "failing": []
+  },
+  "mobile projects/veridian/": {
+    "categories": {
+      "page": "/projects/veridian/",
+      "formFactor": "mobile",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "2.0 s",
+      "cls": "0.005",
+      "tbt": "0 ms",
+      "fcp": "1.2 s"
+    },
+    "failing": []
+  },
+  "mobile projects/flowrescue-ai/": {
+    "categories": {
+      "page": "/projects/flowrescue-ai/",
+      "formFactor": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.7 s",
+      "cls": "0.005",
+      "tbt": "0 ms",
+      "fcp": "1.2 s"
     },
     "failing": []
   },
@@ -39,10 +82,10 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.8 s",
-      "cls": "0.011",
-      "tbt": "0 ms",
-      "fcp": "1.5 s"
+      "lcp": "1.7 s",
+      "cls": "0.004",
+      "tbt": "70 ms",
+      "fcp": "1.2 s"
     },
     "failing": []
   },
@@ -54,9 +97,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
-      "cls": "0.012",
-      "tbt": "80 ms",
+      "lcp": "1.8 s",
+      "cls": "0.005",
+      "tbt": "0 ms",
       "fcp": "1.4 s"
     },
     "failing": []
@@ -69,10 +112,10 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.1 s",
-      "cls": "0.011",
+      "lcp": "1.8 s",
+      "cls": "0.004",
       "tbt": "0 ms",
-      "fcp": "1.5 s"
+      "fcp": "1.4 s"
     },
     "failing": []
   },
@@ -85,12 +128,28 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.4 s",
-      "cls": "0",
-      "tbt": "10 ms",
-      "fcp": "0.4 s"
+      "cls": "0.003",
+      "tbt": "0 ms",
+      "fcp": "0.3 s"
     },
     "failing": [
-      "aria-allowed-role",
+      "label-content-name-mismatch"
+    ]
+  },
+  "desktop brief/": {
+    "categories": {
+      "page": "/brief/",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.4 s",
+      "cls": "0.007",
+      "tbt": "0 ms",
+      "fcp": "0.3 s"
+    },
+    "failing": [
       "label-content-name-mismatch"
     ]
   },
@@ -103,9 +162,43 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.5 s",
-      "cls": "0.006",
+      "cls": "0.001",
       "tbt": "0 ms",
       "fcp": "0.4 s"
+    },
+    "failing": [
+      "label-content-name-mismatch"
+    ]
+  },
+  "desktop projects/veridian/": {
+    "categories": {
+      "page": "/projects/veridian/",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.5 s",
+      "cls": "0.001",
+      "tbt": "0 ms",
+      "fcp": "0.3 s"
+    },
+    "failing": [
+      "label-content-name-mismatch"
+    ]
+  },
+  "desktop projects/flowrescue-ai/": {
+    "categories": {
+      "page": "/projects/flowrescue-ai/",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.4 s",
+      "cls": "0.001",
+      "tbt": "0 ms",
+      "fcp": "0.3 s"
     },
     "failing": [
       "label-content-name-mismatch"
@@ -120,9 +213,9 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.4 s",
-      "cls": "0.005",
+      "cls": "0.001",
       "tbt": "0 ms",
-      "fcp": "0.4 s"
+      "fcp": "0.3 s"
     },
     "failing": [
       "label-content-name-mismatch"
@@ -137,7 +230,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.5 s",
-      "cls": "0.002",
+      "cls": "0.001",
       "tbt": "0 ms",
       "fcp": "0.3 s"
     },
