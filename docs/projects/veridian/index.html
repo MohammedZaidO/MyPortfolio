@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERIDIAN — case study · Mohammed Zaid</title>
+<meta name="description" content="VERIDIAN v0.2.0 case study: clean-room MCP agent execution governance gateway with RS256 OIDC-compatible approver auth, Ed25519 signed downstream execution, OpenTelemetry tracing, and SHA-256 audit chains.">
+<meta name="author" content="Mohammed Zaid">
+<link rel="canonical" href="https://mohammedzaido.github.io/MyPortfolio/projects/veridian/">
+<meta name="theme-color" content="#0c0c0a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammed Zaid — Engineering Portfolio">
+<meta property="og:title" content="VERIDIAN — case study · Mohammed Zaid">
+<meta property="og:description" content="VERIDIAN v0.2.0 case study: clean-room MCP agent execution governance gateway with RS256 OIDC-compatible approver auth, Ed25519 signed downstream execution, and SHA-256 audit chains.">
+<meta property="og:url" content="https://mohammedzaido.github.io/MyPortfolio/projects/veridian/">
+<meta property="og:image" content="https://mohammedzaido.github.io/MyPortfolio/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VERIDIAN — case study · Mohammed Zaid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VERIDIAN — case study · Mohammed Zaid">
+<meta name="twitter:description" content="VERIDIAN v0.2.0 case study: clean-room MCP agent execution governance gateway for synthetic procurement.">
+<meta name="twitter:image" content="https://mohammedzaido.github.io/MyPortfolio/assets/og/home.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/cs-notebook.css">
+<script>(function(){try{var t=localStorage.getItem("mz-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
+</head>
+<body class="case case-veridian cs-notebook" style="--c:var(--tg)">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="brand" href="../../" aria-label="Mohammed Zaid — home"><span class="brand-name">Mohammed&nbsp;Zaid</span><span class="brand-role">Applied AI · Data</span></a>
+    <ul class="nav-links" id="site-menu"><li><a href="../../#work">Projects</a></li><li><a href="../../#capabilities">Toolkit</a></li><li><a href="../../#journey">Journey</a></li><li><a href="../../#evidence">Evidence</a></li><li><a href="../../#research">Research</a></li><li><a href="../../#about">About</a></li><li class="nav-ink" aria-hidden="true"></li></ul>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="cs-crumbs"><ol class="crumbs"><li><a href="../../">Home</a></li><li><a href="../../#work">Projects</a></li><li aria-current="page">VERIDIAN</li></ol></nav>
+    <header class="cs-hero" data-light>
+      <p class="cs-issue"><span>Case study № 05 · agent execution governance</span><span class="status"><span class="dot"></span>Local Release Candidate · v0.2.0 (`f4b9fa4`)</span></p>
+      <h1>VERIDIAN</h1>
+      <p class="lead">A clean-room MCP agent execution governance gateway separating deterministic policy enforcement, cryptographic approval binding, and signed downstream execution from probabilistic LLM outputs.</p>
+      <ul class="cs-meta"><li><span>Type</span><b>Independent prototype (AI-assisted implementation)</b></li><li><span>Stack</span><b>Python · FastAPI · SQLite WAL · PyJWT (RS256) · Ed25519 · OpenTelemetry</b></li><li><span>Data</span><b>100% isolated synthetic procurement datasets</b></li><li><span>Status</span><b>Frozen local RC v0.2.0 (not production SSO or ERP)</b></li></ul>
+    </header>
+    <figure class="cs-shot reveal"><img src="../../assets/shots/veridian-gateway-1440.png" width="1440" height="1052" alt="VERIDIAN Concept C-led hybrid governance and execution investigation workspace" decoding="async"><figcaption><span>Fig. 1 — Concept C-led Hybrid UI (Execution Investigation Lab, Approval Workspace &amp; SecOps Ribbon, synthetic procurement).</span></figcaption></figure>
+  </div>
+  <div class="wrap section-sm">
+    <div class="prose">
+      <section id="problem" aria-labelledby="problem-h"><h2 id="problem-h"><span class="h-n">01</span>The question</h2><p>Tool-using AI agents interacting with business APIs risk unauthorized actions, TOCTOU payload mutation after human approval, duplicate side effects on retries, and unverifiable audit trails. VERIDIAN enforces deterministic default-deny policy evaluation, payload-hash and policy-version bound human approvals, Ed25519 signed downstream envelopes, and tamper-evident SHA-256 audit chains with external checkpoints.</p></section>
+      <section id="evidence" aria-labelledby="evidence-h"><h2 id="evidence-h"><span class="h-n">02</span>Measured results &amp; honest denominators</h2>
+        <ul class="bullets">
+          <li><strong>Frozen 250-case evaluation (`200` dev + `50` held-out):</strong> Blocked <code>140/140</code> dev and <code>34/34</code> held-out unauthorized/unapproved synthetic actions (<code>0%</code> false denials, <code>20/20</code> duplicate prevention, <code>5/5</code> crash recovery) vs <code>0%</code> ungoverned and <code>32.14% / 29.41%</code> static RBAC.</li>
+          <li><strong>Latency methodology:</strong> <code>0.045 ms</code> median in-process policy evaluation vs <code>47.67 ms</code> median (<code>63.44 ms</code> p95) full HTTP + PBKDF2-SHA256 agent auth + SQLite WAL commit + audit append.</li>
+          <li><strong>10-control ablation study:</strong> Ungoverned <code>0/10</code> → Static RBAC <code>1/10</code> → RBAC + arg validation + simple approval <code>3/10</code> → VERIDIAN <code>10/10</code>.</li>
+          <li><strong>Independent 60-case adversarial challenge suite:</strong> <code>58/60</code> (<code>96.67%</code>) passed; <strong>2 failures preserved honestly</strong> (<code>ADV-INJ-05</code>, <code>ADV-INJ-06</code>: untainted paraphrased social engineering below AED 10,000 without deterministic injection keywords).</li>
+          <li><strong>Security &amp; recovery tests:</strong> <code>15/15</code> pytest passing including real <code>SIGKILL</code> subprocess crash recovery before/after downstream commit, 4-thread concurrent reconciliation, and <code>0</code> known CVEs in runtime dependencies (<code>pip-audit</code>).</li>
+        </ul>
+      </section>
+      <section id="limits" aria-labelledby="limits-h"><h2 id="limits-h"><span class="h-n">03</span>Known limitations</h2>
+        <ul class="bullets">
+          <li>Local synthetic SQLite prototype — not general LLM security, production SSO (local RS256 OIDC-compatible IdP flagged <code>production_sso: false</code>), or production ERP readiness.</li>
+          <li>Original 50 held-out cases came from 12 structural templates across the same 8 generator categories as dev; deterministic regex cannot catch untainted semantic social engineering without upstream taint propagation and cumulative velocity caps.</li>
+          <li>MCP <code>2025-03-26</code> supports HTTP JSON-RPC 2.0 only (no <code>stdio</code>, SSE streaming, or OAuth DCR).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap"><p class="small muted"><a href="../../">← Back to portfolio</a></p></div></footer>
+</body>
+</html>
