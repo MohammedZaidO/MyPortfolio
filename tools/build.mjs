@@ -179,6 +179,8 @@ function briefProjects(c, data) {
 function career(c, data, k) {
   if (!k) return "";
   const pub = a => (a || []).filter(x => x.published);
+  const cv = k.resume?.published && /^assets\/[\w./-]+\.pdf$/.test(k.resume.href || "") ? k.resume.href : null;
+  const email = k.email?.published && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(k.email.address || "") ? k.email.address : null;
   const row = (dt, items) => items.length ? `<div><dt class="mono">${dt}</dt>${items.join("")}</div>` : "";
   return [
     row("Education", pub(k.education).map(e => `<dd><b>${esc(e.title)}</b>${e.org ? ` — ${esc(e.org)}` : ""} <span class="muted">(${esc(e.status)})</span></dd>`)),
@@ -186,7 +188,10 @@ function career(c, data, k) {
     row("Teamwork", pub(k.teamwork).map(e => `<dd><b>${esc(e.title)}</b> — ${esc(e.org)}. ${esc(e.text)}</dd>`)),
     row("Open to", [`<dd>${k.openTo.map(esc).join(" · ")}</dd>`]),
     row("Based in", [`<dd>${esc(k.location)} · <time id="dubai-time">GMT+4</time></dd>`]),
-    row("Resume", [k.resume?.href ? `<dd><a href="./${esc(k.resume.href)}" download>Download CV (PDF)</a></dd>` : `<dd><a href="./brief/">60-second brief</a> <span class="muted">· full CV on request</span></dd>`]),
+    row("Email", email ? [`<dd><a href="mailto:${esc(email)}">${esc(email)}</a></dd>`] : []),
+    row("Resume", [cv
+      ? `<dd><a href="./brief/">60-second brief</a> · <a class="cv-download" href="./${esc(cv)}" download>${esc(k.resume.label || "Download CV (PDF)")}</a></dd>`
+      : `<dd><a href="./brief/">60-second brief</a> <span class="muted">· full CV on request</span></dd>`]),
   ].filter(Boolean).join("\n");
 }
 
