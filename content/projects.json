@@ -97,6 +97,12 @@
         "chip": "1 duplicate · 2 quarantined",
         "key": 0,
         "unit": "rows from one real GH Archive hour"
+      },
+      "home": {
+        "order": 1,
+        "layout": "oversized",
+        "pitch": "Ingests public GitHub activity and explains every batch: what arrived, what was stored, what was rejected and why.",
+        "result": 0
       }
     },
     {
@@ -164,6 +170,12 @@
         "chip": "policy · default deny",
         "key": 0,
         "unit": "unauthorised synthetic actions blocked"
+      },
+      "home": {
+        "order": 2,
+        "layout": "split",
+        "pitch": "A gateway between tool-using AI agents and business APIs, with default-deny policy and a verifiable audit chain.",
+        "result": 0
       }
     },
     {
@@ -222,6 +234,12 @@
         "chip": "PostgreSQL · FOR UPDATE",
         "key": 0,
         "unit": "four concurrent approvals, one winner"
+      },
+      "home": {
+        "order": 3,
+        "layout": "chart",
+        "pitch": "Recovery plans for broken clinical schedules, with human approval that cannot race. Synthetic data, not clinically validated.",
+        "result": 0
       }
     },
     {
@@ -286,6 +304,12 @@
         "chip": "receipt · accepted · gap · merged",
         "key": 0,
         "unit": "median load of 100,000 bars"
+      },
+      "home": {
+        "order": 4,
+        "layout": "lab",
+        "pitch": "A TypeScript and Canvas 2D charting SDK that returns an integrity receipt for every market update.",
+        "result": 0
       }
     },
     {
@@ -342,7 +366,13 @@
         "h": 810,
         "kind": "Recorded hardware replay"
       },
-      "film": null
+      "film": null,
+      "home": {
+        "order": 5,
+        "layout": "stack",
+        "pitch": "Arid-farm decision support: a sensor node, leaf screening that abstains when unsure, irrigation that waits for a person.",
+        "result": 0
+      }
     },
     {
       "slug": "liwalink-nexus",
@@ -390,7 +420,13 @@
         "h": 900,
         "kind": "Synthetic data · seed 42"
       },
-      "film": null
+      "film": null,
+      "home": {
+        "order": 6,
+        "layout": "panorama",
+        "pitch": "Cooperative procurement for Al Dhafra producers: a MILP that prices fairness and resilience in dirhams.",
+        "result": 0
+      }
     },
     {
       "slug": "mos-control-plane",
@@ -436,7 +472,13 @@
         "Three.js",
         "MediaPipe"
       ],
-      "status": "Private · concept demo"
+      "status": "Private · concept demo",
+      "home": {
+        "order": 7,
+        "layout": "sketch",
+        "pitch": "A browser-based 3D receptionist for education expos.",
+        "fact": "Voice and text questions answered from a local knowledge base, with lip-synced speech."
+      }
     },
     {
       "slug": "aivaiter",
@@ -461,7 +503,13 @@
         "TypeScript",
         "Next.js"
       ],
-      "status": "Prototype"
+      "status": "Prototype",
+      "home": {
+        "order": 8,
+        "layout": "sketch",
+        "pitch": "A restaurant receptionist demo that books a table by asking only for the missing details.",
+        "fact": "Chat routing in Hindi, Telugu, Roman-Hindi and English, with browser speech in and out."
+      }
     },
     {
       "slug": "smart-traffic",
