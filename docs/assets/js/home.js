@@ -36,7 +36,7 @@
     const light = n => { lin.classList.toggle("focus", n >= 0); stages.forEach((g, i) => g.classList.toggle("on", i === n)); };
     if (fine.matches) {
       svg.addEventListener("pointermove", e => {
-        const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1200;
+        const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
         let n = 0; xs.forEach((v, i) => { if (x >= v) n = i; }); light(n);
       }, { passive: true });
       svg.addEventListener("pointerleave", () => light(-1));

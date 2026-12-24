@@ -101,7 +101,7 @@
 .labx-log{font:400 .74rem/1.4 var(--mono);display:grid;gap:4px;min-height:5.2em}
 .labx-log li{display:flex;gap:8px}.labx-log b{color:var(--citron-ink);font-weight:500}
 .labx figcaption{margin-top:8px;font-size:.8rem;color:var(--ink-2)}
-.ex-list>.ex-stack,.ex-list>.ex-panorama{grid-column:auto;grid-template-columns:1fr;align-items:start;align-content:start;gap:20px;--shot-h:300px}
+.ex-list>.ex-stack,.ex-list>.ex-panorama{grid-column:auto;grid-template-columns:1fr;align-items:start;align-content:start;gap:20px;--shot-h:420px}
 .ex-stack .ex-vis,.ex-panorama .ex-vis{grid-column:1/-1}
 .ex-list>.ex-panorama{margin-top:clamp(52px,8vh,92px)}
 .ex-stack .ex-float{right:-4%;bottom:-10%;width:40%;rotate:2deg}
@@ -171,3 +171,4 @@
 @media (prefers-reduced-motion:reduce){.hero-light{display:none}}
 
 html:not(.js) .ex-open{display:none}.ex-zoom:disabled{cursor:default}.anchor{display:block;height:0}
+@media (max-width:599px){.lineage .lbl{display:none}.lineage #lineage-cap{position:static!important;width:auto;height:auto;margin:10px 0 0;overflow:visible;clip:auto;white-space:normal;font-size:.8125rem;line-height:1.5;color:var(--ink-2)}}
