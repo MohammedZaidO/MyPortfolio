@@ -68,9 +68,9 @@ test("mobile menu opens, traps nothing, and closes on link click", async ({ page
   await expect(toggle).toBeVisible();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await page.locator('#site-menu a[href="#explore"]').click();
+  await page.locator('#site-menu a[href="#about"]').click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("#explore")).toBeInViewport({ ratio: 0.05 });
+  await expect(page.locator("#about")).toBeInViewport({ ratio: 0.05 });
   await toggle.click();
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");

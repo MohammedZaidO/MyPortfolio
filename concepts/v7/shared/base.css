@@ -1,0 +1,36 @@
+/* MyPortfolio 7.0 exploration — shared base (fonts, reset, a11y, motion primitives) */
+@font-face{font-family:"Manrope";src:url(../../../docs/assets/fonts/Manrope-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../../../docs/assets/fonts/InstrumentSans-Variable.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../../../docs/assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(../../../docs/assets/fonts/InstrumentSerif-Italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../../../docs/assets/fonts/JetBrainsMono-Variable.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--t-fast:160ms;--t-ui:240ms;--t-reveal:600ms;--gut:clamp(16px,4vw,64px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus,currentColor);outline-offset:3px;border-radius:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 14px;background:var(--ink);color:var(--bg);border-radius:6px;text-decoration:none;transition:top var(--t-ui) var(--ease-out)}
+.skip:focus{top:12px}
+.num{font-variant-numeric:tabular-nums}
+/* one quiet entrance: opacity + 14px, once */
+.rv{opacity:0;transform:translateY(14px);transition:opacity var(--t-reveal) var(--ease-out),transform var(--t-reveal) var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+.press{transition:transform var(--t-fast) var(--ease-out)}
+.press:active{transform:scale(.97)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:var(--ease-io)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+.vt-theme::view-transition-new(root){animation:mp7-wipe .5s var(--ease-io) both}
+.vt-theme::view-transition-old(root){animation:none}
+@keyframes mp7-wipe{from{clip-path:circle(0 at var(--vt-x,50%) var(--vt-y,0))}to{clip-path:circle(150vmax at var(--vt-x,50%) var(--vt-y,0))}}

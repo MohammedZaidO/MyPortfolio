@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-concept="c" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammed Zaid — AI &amp; Data Engineering · Concept C, Personal Technology Studio</title>
+<meta name="description" content="Mohammed Zaid, AI and data engineer in Dubai. Building intelligent systems that can be trusted.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F1F2F4">
+<link rel="icon" href="../../../docs/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../docs/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio">
+<header class="id" id="top">
+  <div class="id-top">
+    <h1>Mohammed Zaid.</h1>
+    <p class="role">AI &amp; Data Engineering.</p>
+    <p class="line">Building intelligent systems that can be trusted.</p>
+    <p class="where">Dubai, UAE · MSc Data Science &amp; AI</p>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#now">Now</a><a href="#work">Work</a><a href="#bench">Workbench</a><a href="#path">Path</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="id-foot">
+    <a href="https://www.linkedin.com/in/mohammedzaidmz/">LinkedIn</a><a href="https://github.com/MohammedZaidO">GitHub</a><a href="../../../docs/brief/">Brief</a>
+    <button class="tgl press" type="button" data-theme-toggle aria-pressed="false"><span class="vh">Switch to </span><span data-theme-label>Dark</span><span class="vh"> theme</span></button>
+  </div>
+</header>
+
+<main id="main">
+<section id="now" class="now" aria-labelledby="h-now">
+  <h2 id="h-now" class="vh">Now</h2>
+  <div class="wallpin" aria-hidden="true">
+    <img class="pin p1" src="../../../docs/assets/shots/talentgraph-dashboard-800.webp" width="1440" height="900" alt="" fetchpriority="high">
+    <img class="pin p2" src="../../../docs/assets/shots/apex-terminal-800.webp" width="1440" height="900" alt="">
+    <img class="pin p3" src="../../../docs/assets/shots/terra-hardware-800.webp" width="1440" height="810" alt="">
+  </div>
+  <p class="lede rv">I study data science and AI at Middlesex University Dubai and build systems that show their working: lineage for pipelines, receipts for market data, audit chains for AI agents.</p>
+  <p class="lede-2 rv">Before that, I made servos move on a spoken command.</p>
+</section>
+
+<section id="work" class="work" aria-labelledby="h-work">
+  <h2 id="h-work" class="sh rv">Selected work</h2>
+  <ol class="index">
+    <li class="row rv" data-img="tg22-lineage">
+      <div class="r-main"><h3><a href="../../../docs/projects/talentgraph/">TalentGraph</a></h3><p>Ingests public GitHub activity and explains every batch.</p></div>
+      <p class="r-cat">Data engineering</p>
+      <p class="r-res"><strong class="num">137,016 / 137,019</strong> rows stored from one real hour</p>
+      <button class="more press" type="button" aria-expanded="false" aria-controls="d-tg"><span class="vh">TalentGraph </span>Details</button>
+      <div class="drawer" id="d-tg"><div><img src="../../../docs/assets/shots/tg22-lineage-800.webp" width="800" height="611" alt="TalentGraph lineage view tracing one batch to stored, duplicate and quarantined rows." loading="lazy"><ul><li><b class="num">2.17–2.18×</b> faster than row-by-row inserts (synthetic)</li><li><b class="num">16.664 s</b> end to end for the hour, single run (measured)</li><li>Python · PostgreSQL 16 · FastAPI · Prefect 3 · Docker</li></ul><p class="acts"><a href="../../../docs/projects/talentgraph/">Explore TalentGraph</a><a href="https://github.com/MohammedZaidO/TalentGraph">Code</a></p></div></div>
+    </li>
+    <li class="row rv" data-img="veridian-gateway">
+      <div class="r-main"><h3><a href="../../../docs/projects/veridian/">VERIDIAN</a></h3><p>Governs what tool-using AI agents may do to business APIs.</p></div>
+      <p class="r-cat">Agent governance</p>
+      <p class="r-res"><strong class="num">34 / 34</strong> unauthorised synthetic actions blocked</p>
+      <button class="more press" type="button" aria-expanded="false" aria-controls="d-vd"><span class="vh">VERIDIAN </span>Details</button>
+      <div class="drawer" id="d-vd"><div><img src="../../../docs/assets/shots/veridian-gateway-800.webp" width="800" height="584" alt="VERIDIAN gateway console with policy decisions and audit chain." loading="lazy"><ul><li><b class="num">58 / 60</b> adversarial cases passed; 2 failures kept and explained</li><li><b class="num">0.045 ms</b> median policy evaluation (measured)</li><li>Frozen local release candidate; synthetic scope, not production SSO or ERP</li></ul><p class="acts"><a href="../../../docs/projects/veridian/">Explore VERIDIAN</a><span class="muted">Private repository</span></p></div></div>
+    </li>
+    <li class="row rv">
+      <div class="r-main"><h3><a href="../../../docs/projects/flowrescue-ai/">FlowRescue AI</a></h3><p>Recovers broken clinical schedules with approval that cannot race.</p></div>
+      <p class="r-cat">Scheduling optimisation</p>
+      <p class="r-res">4 concurrent approvals, <strong>exactly 1 wins</strong></p>
+      <button class="more press" type="button" aria-expanded="false" aria-controls="d-fr"><span class="vh">FlowRescue AI </span>Details</button>
+      <div class="drawer" id="d-fr"><div><ul><li><b class="num">38 / 38</b> backend tests on PostgreSQL 16</li><li><b>0 egress</b> on an air-gapped cold boot</li><li>Synthetic scheduling data only; not clinically validated</li></ul><p class="acts"><a href="../../../docs/projects/flowrescue-ai/">Explore FlowRescue AI</a><span class="muted">Private repository</span></p></div></div>
+    </li>
+    <li class="row rv" data-img="apex-terminal">
+      <div class="r-main"><h3><a href="../../../docs/projects/apex-engine/">APEX Engine</a></h3><p>A charting SDK that returns an integrity receipt for every update.</p></div>
+      <p class="r-cat">Fintech SDK</p>
+      <p class="r-res"><strong class="num">30.73 ms</strong> to load 100,000 bars</p>
+      <button class="more press" type="button" aria-expanded="false" aria-controls="d-ax"><span class="vh">APEX Engine </span>Details</button>
+      <div class="drawer" id="d-ax"><div><img src="../../../docs/assets/shots/apex-terminal-800.webp" width="800" height="500" alt="APEX Engine terminal demo with chart and integrity receipts." loading="lazy"><ul><li>0 runtime dependencies; <b class="num">21.08 kB</b> gzip</li><li>Canvas paint p95 <b class="num">1.80 ms</b> over a 615.8 s session (local)</li></ul><p class="acts"><a href="../../../docs/projects/apex-engine/">Explore APEX Engine</a><a href="https://apex-engine-ie3a.vercel.app/">Live demo</a></p></div></div>
+    </li>
+    <li class="row rv">
+      <div class="r-main"><h3>Ava AI</h3><p>A browser-based 3D receptionist for education expos.</p></div>
+      <p class="r-cat">Conversational AI</p>
+      <p class="r-res">Voice and text answers from a local knowledge base</p>
+      <button class="more press" type="button" aria-expanded="false" aria-controls="d-ava"><span class="vh">Ava AI </span>Details</button>
+      <div class="drawer" id="d-ava"><div><ul><li>Lip-synced speech</li><li>React · TypeScript · Three.js · MediaPipe</li></ul><p class="acts"><span class="muted">Private concept demo · details on request</span></p></div></div>
+    </li>
+    <li class="row rv">
+      <div class="r-main"><h3><a href="https://github.com/MohammedZaidO/aivaiter">AIVaiter</a></h3><p>Books a restaurant table by asking only for missing details.</p></div>
+      <p class="r-cat">Conversational AI</p>
+      <p class="r-res">Chat routing in 4 languages</p>
+      <button class="more press" type="button" aria-expanded="false" aria-controls="d-aiv"><span class="vh">AIVaiter </span>Details</button>
+      <div class="drawer" id="d-aiv"><div><ul><li>Hindi, Telugu, Roman-Hindi and English</li><li>Browser speech in and out · TypeScript · Next.js</li></ul><p class="acts"><a href="https://github.com/MohammedZaidO/aivaiter">Explore AIVaiter on GitHub</a></p></div></div>
+    </li>
+    <li class="row rv" data-img="terra-hardware">
+      <div class="r-main"><h3><a href="../../../docs/projects/terranexus-ai/">TerraNexus AI</a></h3><p>Farm decisions from a sensor node and a leaf screener that abstains.</p></div>
+      <p class="r-cat">Applied AI · IoT</p>
+      <p class="r-res"><strong class="num">34</strong> hardware packets, 0 parse errors</p>
+      <button class="more press" type="button" aria-expanded="false" aria-controls="d-tn"><span class="vh">TerraNexus AI </span>Details</button>
+      <div class="drawer" id="d-tn"><div><img src="../../../docs/assets/shots/terra-hardware-800.webp" width="800" height="450" alt="TerraNexus AI hardware replay view." loading="lazy"><ul><li>Screener answers on <b class="num">30.34%</b> of field images and abstains on the rest</li><li>Tatweer Hackathon, Environment track</li></ul><p class="acts"><a href="../../../docs/projects/terranexus-ai/">Explore TerraNexus AI</a><a href="https://terra-nexus-ai.vercel.app/">Live demo</a></p></div></div>
+    </li>
+    <li class="row rv" data-img="liwa-discover">
+      <div class="r-main"><h3><a href="../../../docs/projects/liwalink-nexus/">LiwaLink Nexus</a></h3><p>Prices fairness to small Al Dhafra producers in dirhams.</p></div>
+      <p class="r-cat">Operations research</p>
+      <p class="r-res"><strong class="num">AED 9,247</strong> vs 7,395 lowest-price-first</p>
+      <button class="more press" type="button" aria-expanded="false" aria-controls="d-ln"><span class="vh">LiwaLink Nexus </span>Details</button>
+      <div class="drawer" id="d-ln"><div><img src="../../../docs/assets/shots/liwa-discover-800.webp" width="800" height="500" alt="LiwaLink Nexus producer map." loading="lazy"><ul><li>MILP over synthetic data (seed 42); five small producers included</li><li>Tatweer Hackathon, Community track</li></ul><p class="acts"><a href="../../../docs/projects/liwalink-nexus/">Explore LiwaLink Nexus</a><a href="https://liwa-link-nexus.vercel.app/">Live demo</a></p></div></div>
+    </li>
+  </ol>
+  <img class="peek" alt="" aria-hidden="true" width="1440" height="900">
+</section>
+
+<section id="bench" class="bench" aria-labelledby="h-bench">
+  <h2 id="h-bench" class="sh rv">Workbench</h2>
+  <p class="rv sub">Smaller builds and the hardware I started with.</p>
+  <div class="tbl rv" role="region" aria-label="Workbench builds, scrollable table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Year</th><th scope="col">Build</th><th scope="col">Parts</th><th scope="col"><span class="vh">Link</span></th></tr></thead>
+    <tbody>
+      <tr><td class="num">2026</td><th scope="row">MOS Control Plane</th><td>Local-first operations tool, SQLite WAL idempotency</td><td class="muted">Private</td></tr>
+      <tr><td class="num">2025</td><th scope="row">Smart traffic light</th><td>Webcam, YOLOv8 ambulance detector, lane counts</td><td><a href="https://github.com/MohammedZaidO/Smart_traffic_system">Code</a></td></tr>
+      <tr><td class="num">2024</td><th scope="row">Voice-controlled robotic arm</th><td>Arduino Uno, three servos, sonar, 3D-printed hand</td><td><a href="https://github.com/MohammedZaidO/Hackthon-Arm">Code</a></td></tr>
+      <tr><td class="num">2023</td><th scope="row">Learning the basics</th><td>scikit-learn random forest, vanilla JavaScript</td><td><a href="https://github.com/MohammedZaidO/ml_dev">Code</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="path" class="path" aria-labelledby="h-path">
+  <h2 id="h-path" class="sh rv">From servo to schema</h2>
+  <ol class="trail">
+    <li class="rv"><h3>Robotics</h3><p>Speech to serial to servos. Learned that hardware only behaves when you can see what it received.</p></li>
+    <li class="rv"><h3>Vision</h3><p>YOLOv8 at a traffic light. B.Tech in Artificial Intelligence &amp; Data Science.</p></li>
+    <li class="rv"><h3>Data &amp; AI systems</h3><p>Pipelines with lineage, gateways with audit chains, solvers with safe approval. MSc at Middlesex University Dubai, in progress.</p></li>
+    <li class="rv"><h3>Team</h3><p>Tatweer Hackathon, Edition 2, with team The Elites: TerraNexus AI and LiwaLink Nexus.</p></li>
+  </ol>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="h-c">
+  <h2 id="h-c" class="rv">Let’s talk about AI, data and analytics engineering roles in the UAE.</h2>
+  <ul class="links rv"><li><a class="press" href="https://www.linkedin.com/in/mohammedzaidmz/">Message on LinkedIn</a></li><li><a class="press" href="https://github.com/MohammedZaidO">GitHub</a></li><li><a class="press" href="../../../docs/brief/">60-second brief</a></li></ul>
+  <p class="muted rv">Full CV on request · Also open to intelligent automation and applied research.</p>
+  <p class="foot">Concept C · Personal Technology Studio · local prototype, not published</p>
+</section>
+</main>
+</div>
+<script type="module" src="studio.js"></script>
+</body>
+</html>

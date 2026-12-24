@@ -154,9 +154,9 @@ function latest(c, data) {
 
 function palette(c) {
   const items = [
-    { g: "Sections", t: "Flagship projects", h: "#work" }, { g: "Sections", t: "Project cinema", h: "#cinema" },
-    { g: "Sections", t: "Project explorer", h: "#explore" }, { g: "Sections", t: "Engineering journey", h: "#journey" },
-    { g: "Sections", t: "Integrity lab", h: "#lab" }, { g: "Sections", t: "Contact & brief", h: "#contact" }, { g: "Sections", t: "60-second brief", s: "for recruiters", h: "brief/" },
+    { g: "Sections", t: "Home", h: "#top" }, { g: "Sections", t: "Selected work", h: "#work" },
+    { g: "Sections", t: "About · journey", h: "#about" },
+    { g: "Sections", t: "Integrity lab", s: "APEX Engine", h: "#p-apex-engine" }, { g: "Sections", t: "Contact", h: "#contact" }, { g: "Sections", t: "60-second brief", s: "for recruiters", h: "brief/" },
     ...c.projects.filter(p => p.links.case).map(p => ({ g: "Case studies", t: p.name, s: p.discipline, h: p.links.case, k: "case" })),
     ...c.projects.filter(p => p.links.demo).map(p => ({ g: "Live demos", t: p.name + " demo", h: p.links.demo, x: 1 })),
     ...c.projects.filter(p => p.links.code).map(p => ({ g: "Source code", t: p.name, s: "GitHub", h: p.links.code, x: 1 })),
@@ -195,7 +195,51 @@ function career(c, data, k) {
   ].filter(Boolean).join("\n");
 }
 
-const BLOCKS = { flagships: flagshipRows, reel: (c) => reelSlides(c), "reel-tabs": (c) => reelTabs(c), explorer: explorerRows, chips: (c) => filterChips(c), archive: (c) => archive(c), latest, palette: (c) => palette(c), "brief-projects": briefProjects, career };
+
+/* ---- 7.0 home: exhibition rows, each with its own composition ---- */
+const DIM = { "tg22-lineage": [1440, 1100], "tg22-overview": [1440, 1100], "veridian-gateway": [1440, 1052], "apex-terminal": [1440, 900], "terra-hardware": [1440, 810], "terra-vision": [1440, 810], "liwa-discover": [1440, 900] };
+const HI = new Set(["terra-hardware", "terra-vision"]);
+const pic = (name, alt, sizes, eager) => { const [w, h] = DIM[name]; return `<img src="./assets/shots/${name}-1440.webp" srcset="./assets/shots/${name}-800.webp 800w, ./assets/shots/${name}-1440.webp 1440w${HI.has(name) ? `, ./assets/shots/${name}-1920.webp 1920w` : ""}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`; };
+const zoom = (p, inner) => `<button type="button" class="ex-zoom" disabled data-open="d-${p.slug}" aria-haspopup="dialog" aria-label="Expand ${esc(p.name)} details">${inner}</button>`;
+const VD_SVG = `<svg class="ex-draw" viewBox="0 0 520 300" role="img" aria-label="Request path: an agent's tool call passes policy, payload-bound approval and a signature before reaching the business API; every step is appended to an audit chain."><g class="dl" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="12" y="118" width="88" height="56" rx="8"/><path pathLength="1" d="M100 146h40"/><rect pathLength="1" x="140" y="96" width="250" height="100" rx="10"/><path pathLength="1" d="M168 146h44m40 0h44"/><circle pathLength="1" cx="232" cy="146" r="20"/><circle pathLength="1" cx="316" cy="146" r="20"/><path pathLength="1" d="M390 146h40"/><rect pathLength="1" x="430" y="118" width="78" height="56" rx="8"/><path pathLength="1" d="M180 236h180M200 228v16M240 228v16M280 228v16M320 228v16"/></g><g class="dt"><text x="56" y="150">agent</text><text x="190" y="88">default deny</text><text x="232" y="150">policy</text><text x="316" y="150">approve</text><text x="469" y="150">API</text><text x="270" y="268">audit chain</text></g></svg>`;
+const SKETCH = {
+  ava: `<svg class="ex-draw" viewBox="0 0 360 200" role="img" aria-label="Diagram: a visitor's voice or text question goes to a local knowledge base, and the answer returns as lip-synced speech."><g class="dl" fill="none" stroke-linecap="round"><circle pathLength="1" cx="60" cy="100" r="48"/><path pathLength="1" d="M108 100h46"/><rect pathLength="1" x="154" y="70" width="90" height="60" rx="8"/><path pathLength="1" d="M244 100h50"/><path pathLength="1" d="M300 80q14 20 0 40M314 70q24 30 0 60"/></g><g class="dt"><text x="60" y="104">voice / text</text><text x="199" y="104">local KB</text><text x="300" y="160">speech</text></g></svg>`,
+  aivaiter: `<svg class="ex-draw" viewBox="0 0 360 200" role="img" aria-label="Diagram: chat in four languages is routed to one booking flow that asks only for the missing details."><g class="dl" fill="none" stroke-linecap="round"><path pathLength="1" d="M20 40h70M20 80h70M20 120h70M20 160h70"/><path pathLength="1" d="M90 40c40 0 40 60 80 60M90 80c40 0 40 20 80 20M90 120c40 0 40-20 80-20M90 160c40 0 40-60 80-60"/><rect pathLength="1" x="170" y="70" width="170" height="60" rx="8"/></g><g class="dt dt-start"><text x="20" y="32">Hindi</text><text x="20" y="72">Telugu</text><text x="20" y="112">Roman-Hindi</text><text x="20" y="152">English</text></g><g class="dt"><text x="255" y="104">booking flow</text></g></svg>`,
+};
+const LAB = `<figure class="labx" id="integrity-lab"><div class="labx-stage"><canvas class="labx-canvas" width="640" height="220" role="img" aria-label="Candlestick chart of a simulated price feed. Use the buttons to send faulty updates and read the receipts in the log."></canvas></div><div class="labx-btns js-only" role="group" aria-label="Send an update to the feed"><button type="button" class="chip" data-send="ok">Normal tick</button><button type="button" class="chip" data-send="dup">Duplicate</button><button type="button" class="chip" data-send="gap">Skip an interval</button><button type="button" class="chip" data-send="late">Out of order</button><button type="button" class="chip" data-send="fix">Correction</button></div><ol class="labx-log" aria-live="polite" aria-label="Receipts"></ol><figcaption><span class="prov" data-k="simulated">Simulated in your browser</span> Each update returns a receipt instead of being drawn blindly.</figcaption></figure>`;
+function visual(p, i) {
+  const L = p.home.layout, a = p.poster?.alt || p.name;
+  if (L === "oversized") return zoom(p, pic("tg22-lineage", a, "(min-width:900px) 66vw, 92vw")) + `<div class="ex-float" aria-hidden="true">${pic("tg22-overview", "", "(min-width:900px) 30vw, 50vw")}</div>`;
+  if (L === "split") return VD_SVG + zoom(p, pic("veridian-gateway", a, "(min-width:900px) 46vw, 92vw"));
+  if (L === "chart") return zoom(p, RACE);
+  if (L === "lab") return zoom(p, pic("apex-terminal", a, "(min-width:900px) 40vw, 92vw")) + LAB;
+  if (L === "stack") return zoom(p, pic("terra-hardware", a, "(min-width:900px) 40vw, 92vw")) + `<div class="ex-float" aria-hidden="true">${pic("terra-vision", "", "(min-width:900px) 26vw, 50vw")}</div>`;
+  if (L === "panorama") return zoom(p, pic("liwa-discover", "LiwaLink Nexus map of fictional Al Dhafra producers with procurement options, synthetic data", "100vw"));
+  return zoom(p, SKETCH[p.slug] || "") + `<p class="ex-note">Diagram of the described flow, not a screenshot.</p>`;
+}
+function room(p, data) {
+  const info = gh(p, data), l = p.links;
+  const ev = (p.evidence || []).map(e => `<li><b>${esc(e.v)}</b> ${esc(e.l)} ${prov(e.k)}</li>`).join("");
+  const acts = [l.case && `<a class="btn btn-primary" href="./${l.case}">Read the case study</a>`, l.demo && `<a class="btn" href="${esc(l.demo)}" target="_blank" rel="noopener">Live demo<span class="sr-only"> (opens in new tab)</span></a>`, l.code && `<a class="btn" href="${esc(l.code)}" target="_blank" rel="noopener">Source on GitHub<span class="sr-only"> (opens in new tab)</span></a>`].filter(Boolean).join("");
+  return `<dialog class="room" id="d-${p.slug}" aria-labelledby="dt-${p.slug}"><div class="room-in"><div class="room-art"></div><div class="room-txt"><p class="ex-cat">${esc(p.discipline)} · ${esc(p.context)}</p><h3 id="dt-${p.slug}">${esc(p.name)}</h3><p>${esc(p.oneLine)}</p>${ev ? `<ul class="room-ev">${ev}</ul>` : ""}<p class="room-meta"><span>${esc(p.status)}</span>${info ? ` · ${ghSpan(p, info)}` : ""}</p><p class="room-stack">${p.stack.map(esc).join(" · ")}</p><div class="room-acts">${acts}${p.visibility === "private" ? '<span class="muted">Private repository · no code link</span>' : ""}</div></div><button type="button" class="icon-btn room-close" aria-label="Close ${esc(p.name)} details"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div></dialog>`;
+}
+function exhibits(c, data) {
+  return c.projects.filter(p => p.home).sort((a, b) => a.home.order - b.home.order).map((p, i) => {
+    const h = p.home, e = h.result != null ? p.evidence[h.result] : null, l = p.links;
+    const proof = e ? `<p class="ex-proof"><strong>${esc(e.v)}</strong> <span>${esc(e.l)}</span> ${prov(e.k)}</p>` : `<p class="ex-proof"><span>${esc(h.fact)}</span></p>`;
+    const go = l.case ? `<a class="btn btn-primary ex-go" href="./${l.case}">Explore project ${ICON.right}</a>` : l.code ? `<a class="btn btn-primary ex-go" href="${esc(l.code)}" target="_blank" rel="noopener">Explore on GitHub ${ICON.ne}<span class="sr-only"> (opens in new tab)</span></a>` : "";
+    return `<article class="ex ex-${h.layout}" id="p-${p.slug}" data-slug="${p.slug}" style="--pa:var(--${p.accent || "citron"})" aria-labelledby="t-${p.slug}">${p.slug === "apex-engine" ? '<span id="lab" class="anchor"></span>' : ""}
+  <div class="ex-vis">${visual(p, i)}</div>
+  <div class="ex-txt"><p class="ex-cat">${esc(p.discipline)}${/Tatweer/.test(p.context) ? " · Tatweer Hackathon" : ""}</p><h3 id="t-${p.slug}">${esc(p.name)}</h3><p class="ex-pitch">${esc(h.pitch)}</p>${proof}<p class="ex-acts">${go}<button type="button" class="btn ex-open" disabled data-open="d-${p.slug}" aria-haspopup="dialog">Details</button>${p.visibility === "private" ? '<span class="ex-priv">Private repository</span>' : ""}</p></div>
+  ${room(p, data)}
+</article>`;
+  }).join("\n");
+}
+function journey(c) {
+  return c.archive.filter(a => a.published).map(a => `<li class="jy rv"><span class="jy-yr">${esc(a.year)}</span><p class="jy-kind">${esc(a.kind)}</p><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p><p class="jy-links">${a.links.map(l => `<a href="${rel("./", l.h)}"${ext(l.h)}>${esc(l.l)}${newTab(l.h)}</a>`).join("")}</p></li>`).join("\n");
+}
+
+const BLOCKS = { exhibits, journey: (c) => journey(c),  flagships: flagshipRows, reel: (c) => reelSlides(c), "reel-tabs": (c) => reelTabs(c), explorer: explorerRows, chips: (c) => filterChips(c), archive: (c) => archive(c), latest, palette: (c) => palette(c), "brief-projects": briefProjects, career };
 
 let CAREER = null;
 export function render(html, c, data, career = CAREER) {
