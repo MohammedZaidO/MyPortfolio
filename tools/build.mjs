@@ -208,7 +208,7 @@ const SKETCH = {
 const LAB = `<figure class="labx" id="integrity-lab"><div class="labx-stage"><canvas class="labx-canvas" width="640" height="220" role="img" aria-label="Candlestick chart of a simulated price feed. Use the buttons to send faulty updates and read the receipts in the log."></canvas></div><div class="labx-btns js-only" role="group" aria-label="Send an update to the feed"><button type="button" class="chip" data-send="ok">Normal tick</button><button type="button" class="chip" data-send="dup">Duplicate</button><button type="button" class="chip" data-send="gap">Skip an interval</button><button type="button" class="chip" data-send="late">Out of order</button><button type="button" class="chip" data-send="fix">Correction</button></div><ol class="labx-log" aria-live="polite" aria-label="Receipts"></ol><figcaption><span class="prov" data-k="simulated">Simulated in your browser</span> Each update returns a receipt instead of being drawn blindly.</figcaption></figure>`;
 function visual(p, i) {
   const L = p.home.layout, a = p.poster?.alt || p.name;
-  if (L === "oversized") return zoom(p, pic("tg22-lineage", a, "(min-width:900px) 66vw, 92vw", true)) + `<div class="ex-float" aria-hidden="true">${pic("tg22-overview", "", "(min-width:900px) 30vw, 50vw")}</div>`;
+  if (L === "oversized") return zoom(p, pic("tg22-lineage", a, "(min-width:900px) 66vw, 92vw")) + `<div class="ex-float" aria-hidden="true">${pic("tg22-overview", "", "(min-width:900px) 30vw, 50vw")}</div>`;
   if (L === "split") return VD_SVG + zoom(p, pic("veridian-gateway", a, "(min-width:900px) 46vw, 92vw"));
   if (L === "chart") return zoom(p, RACE);
   if (L === "lab") return zoom(p, pic("apex-terminal", a, "(min-width:900px) 40vw, 92vw")) + LAB;
