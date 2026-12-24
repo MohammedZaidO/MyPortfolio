@@ -86,6 +86,14 @@ if (process.argv.includes("--external")) {
   }));
 }
 
+// Restricted review media must never be tracked: no video/caption files and nothing under docs/media/.
+{
+  const { execFileSync } = await import("node:child_process");
+  let tracked = [];
+  try { tracked = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean); } catch {}
+  for (const f of tracked) if (/^docs\/media\//.test(f) || /\.(mp4|webm|mov|m4v|mkv|vtt|srt)$/i.test(f)) fail(`restricted media tracked in git: ${f}`);
+}
+
 console.log(`${pages.length} pages · ${linkCount} links · ${assetCount} local assets · ${external.size} external URLs · ${locs.length} sitemap entries`);
 if (errors.length) { console.error("FAIL\n- " + errors.join("\n- ")); process.exit(1); }
 console.log("PASS");

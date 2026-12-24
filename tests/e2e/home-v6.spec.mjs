@@ -319,3 +319,31 @@ test.describe("6.0 R chapters", () => {
   });
 });
 
+
+test.describe("mobile flagships", () => {
+  test("swipeable row with a picker keeps all four projects and their evidence", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("./");
+    const pick = page.locator(".fg-pick .chip");
+    await expect(pick).toHaveText(["TalentGraph", "VERIDIAN", "FlowRescue AI", "APEX Engine"]);
+    await expect(pick.first()).toHaveAttribute("aria-pressed", "true");
+    for (const c of await page.locator(".fg-card").all()) {
+      await expect(c.locator(".fg-name a")).toHaveCount(1);
+      await expect(c.locator(".fg-key b")).toHaveCount(1);
+    }
+    expect(await page.evaluate(() => document.getElementById("work").offsetHeight / innerHeight)).toBeLessThanOrEqual(1.4);
+    await pick.nth(2).click();
+    await expect(pick.nth(2)).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => page.evaluate(() => {
+      const r = document.querySelector(".fg-card.fg-fr").getBoundingClientRect();
+      return r.left >= 0 && r.right <= innerWidth;
+    })).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+  test("desktop keeps the gallery grid and hides the picker", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("./");
+    await expect(page.locator(".fg-pick")).toBeHidden();
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector(".fg")).display)).toBe("grid");
+  });
+});

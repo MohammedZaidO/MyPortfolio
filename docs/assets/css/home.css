@@ -556,3 +556,15 @@ html:not(.js) .jr-pane+.jr-pane{margin-top:22px}
   .xr-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .xr{padding:12px 14px 10px}
 }
+
+/* phones/tablets: flagships become one swipeable row with a project picker */
+.fg-pick{display:none}
+@media (max-width:999px){
+  .fg{flex-direction:row;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding:6px var(--gut) 8px;scroll-padding-inline:var(--gut)}
+  .fg::-webkit-scrollbar{display:none}
+  .fg-cell{flex:0 0 min(86%,440px);scroll-snap-align:start}
+  .fg-card{min-height:0;justify-content:flex-start}
+  .fg-card .fg-media{height:clamp(150px,40vw,220px)}
+  .fg-pick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut) * -1) 8px;padding:2px var(--gut);mask-image:linear-gradient(90deg,transparent,#000 var(--gut),#000 calc(100% - var(--gut)),transparent)}
+  .fg-pick .chip{flex:none}
+}

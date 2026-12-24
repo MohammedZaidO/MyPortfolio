@@ -506,6 +506,33 @@
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; still(); }).observe(heroEl);
     document.addEventListener("visibilitychange", still);
   }
+  /* flagships on small screens: swipeable row + picker that tracks the visible card */
+  const fgRow = $(".fg");
+  if (fgRow) {
+    const cells = $$(".fg-cell", fgRow), small = matchMedia("(max-width: 999px)");
+    const pick = document.createElement("div");
+    pick.className = "fg-pick";
+    pick.setAttribute("role", "group");
+    pick.setAttribute("aria-label", "Show a flagship project");
+    const btns = cells.map((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.textContent = $(".fg-name a", c).textContent;
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.addEventListener("click", () => fgRow.scrollTo({ left: c.offsetLeft - cells[0].offsetLeft, behavior: motionOK() ? "smooth" : "auto" }));
+      pick.append(b);
+      return b;
+    });
+    fgRow.before(pick);
+    let raf = 0;
+    fgRow.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0; if (!small.matches) return;
+      const x = fgRow.scrollLeft, end = fgRow.scrollWidth - fgRow.clientWidth - 2;
+      let k = x >= end ? cells.length - 1 : 0, best = Infinity;
+      if (x < end) cells.forEach((c, i) => { const d = Math.abs(c.offsetLeft - cells[0].offsetLeft - x); if (d < best) { best = d; k = i; } });
+      btns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+    }); }, { passive: true });
+  }
   const rvEls = $$(".band .sh, .fg-card, .hero-stack, .cinema .reel, .xr, .ar, .jr-panel, .contact-grid>*");
   if ("IntersectionObserver" in window && motionOK()) {
     html.classList.add("rv-on");
