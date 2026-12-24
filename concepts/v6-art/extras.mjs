@@ -1,0 +1,30 @@
+import { chromium } from "playwright";
+const BASE = "http://localhost:4174/concepts/v6-art", OUT = "/home/ubuntu/review/v6art/extra";
+import { mkdirSync } from "fs"; mkdirSync(OUT, { recursive: true });
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+for (const art of ["a", "b", "c", "r"]) for (const theme of ["dark", "light"]) {
+  let ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(t => localStorage.setItem("mz-theme", t), theme);
+  let p = await ctx.newPage();
+  await p.goto(`${BASE}/${art}/?clean`, { waitUntil: "networkidle" });
+  await p.evaluate(() => scrollTo(0, document.getElementById("work").offsetTop)); await p.waitForTimeout(1500);
+  const box = await p.locator(".fg-tg").boundingBox();
+  await p.mouse.move(box.x + box.width * .3, box.y + box.height * .5, { steps: 8 }); await p.waitForTimeout(900);
+  await p.screenshot({ path: `${OUT}/${art}-${theme}-hover-card.jpg`, type: "jpeg", quality: 85, clip: { x: box.x - 30, y: box.y - 30, width: box.width + 60, height: box.height + 60 } });
+  const nb = await p.locator(".site-header .nav").boundingBox();
+  await p.screenshot({ path: `${OUT}/${art}-${theme}-nav.png`, clip: { x: nb.x - 20, y: 0, width: nb.width + 40, height: nb.y + nb.height + 20 } });
+  await ctx.close();
+  ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(t => localStorage.setItem("mz-theme", t), theme);
+  p = await ctx.newPage(); await p.goto(`${BASE}/${art}/?clean`, { waitUntil: "networkidle" }); await p.waitForTimeout(1400);
+  await p.screenshot({ path: `${OUT}/${art}-${theme}-mobile-hero.jpg`, type: "jpeg", quality: 82 });
+  const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  await p.click(".menu-toggle"); await p.waitForTimeout(500);
+  await p.screenshot({ path: `${OUT}/${art}-${theme}-mobile-menu.jpg`, type: "jpeg", quality: 82 });
+  await p.click(".menu-toggle");
+  await p.evaluate(() => scrollTo(0, document.getElementById("work").offsetTop)); await p.waitForTimeout(1400);
+  await p.screenshot({ path: `${OUT}/${art}-${theme}-mobile-work.jpg`, type: "jpeg", quality: 82 });
+  console.log(art, theme, "mobile overflow", ov);
+  await ctx.close();
+}
+await b.close();
