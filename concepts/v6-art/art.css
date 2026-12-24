@@ -107,7 +107,8 @@ html{scroll-padding-top:92px}
 .site-header.compact .nav{height:50px;width:min(1040px,calc(100% - 28px))}
 .site-header.compact .brand-role{opacity:0;width:0;overflow:hidden}
 .brand-role{transition:opacity .3s}
-.brand-mark{background:var(--citron);color:var(--on-citron);border:0}
+.brand-mark{flex:none;background:var(--citron);color:var(--on-citron);border:0}
+.site-header .palette-btn,.site-header .palette-btn span{white-space:nowrap;flex:none}
 .nav-links{position:relative;gap:0;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .nav-links::before{content:"";position:absolute;top:4px;bottom:4px;left:0;width:var(--iw,0);translate:var(--ix,0) 0;border-radius:999px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2);transition:translate .45s var(--ease),width .45s var(--ease),opacity .3s;opacity:calc(min(1,var(--iw,0)/1px))}
 .nav-links a{position:relative;z-index:1;padding:7px 13px;font-size:.88rem}

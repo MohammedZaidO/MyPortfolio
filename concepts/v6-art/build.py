@@ -78,7 +78,7 @@ def build(key):
 <section class="band cinema" id="cinema" aria-labelledby="cinema-title">
   <div class="wrap">
     <div class="sh">
-      <span class="sh-n">03 — Project cinema</span><span class="sh-ruler" aria-hidden="true"></span>
+      <span class="sh-n">02 — Project cinema</span><span class="sh-ruler" aria-hidden="true"></span>
       <h2 id="cinema-title">Watch the systems <span class="serif">run</span>.</h2>
       <p class="sh-aside">Native 1920×1080 films are in final review. Until you clear each one, the stage shows its poster and nothing autoplays.</p>
     </div>
@@ -88,8 +88,8 @@ def build(key):
 '''
     w = h.index('id="work"'); we = h.index("</section>", w) + len("</section>")
     h = h[:we] + cinema + h[we:]
-    for a, b in [("02 — Explorer", "04 — Explorer"), ("03 — Capabilities &amp; lab", "05 — Journey &amp; capabilities"),
-                 ("04 — Workbench archive", "05 — Workbench archive"), ("05 — About &amp; contact", "06 — Contact &amp; brief")]:
+    for a, b in [("02 — Explorer", "03 — Explorer"), ("03 — Capabilities &amp; lab", "04 — Journey &amp; capabilities"),
+                 ("04 — Workbench archive", "04 · continued — Workbench archive"), ("05 — About &amp; contact", "05 — Contact &amp; brief")]:
         h = h.replace(a, b)
     links = '''<li><a href="#work">Work</a></li>
       <li><a href="#cinema">Cinema</a></li>
