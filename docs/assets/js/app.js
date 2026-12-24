@@ -15,7 +15,7 @@
   const syncTheme = () => {
     const dark = html.dataset.theme !== "light";
     themeBtn?.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    $('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0b0b0a" : "#f2ede2");
+    $('meta[name="theme-color"]')?.setAttribute("content", dark ? "#090F14" : "#F5F1E8");
   };
   const toggleTheme = () => {
     const next = html.dataset.theme === "light" ? "dark" : "light";
@@ -28,7 +28,11 @@
   /* header: border once scrolled, mobile menu, current section ------------- */
   const header = $(".site-header");
   let ticking = false;
-  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { header?.classList.toggle("scrolled", scrollY > 8); ticking = false; }); };
+  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    header?.classList.toggle("scrolled", scrollY > 8);
+    header?.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : "0");
+    ticking = false; }); };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   const menuBtn = $(".menu-toggle"), menu = $("#site-menu");
@@ -42,7 +46,7 @@
   menu?.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
   addEventListener("keydown", e => { if (e.key === "Escape" && menuBtn?.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); } });
 
-  const navLinks = $$('#site-menu a[href^="#"]');
+  const navLinks = $$('#site-menu a[href^="#"], .nav-cta[href^="#"]');
   if (navLinks.length && "IntersectionObserver" in window) {
     const map = new Map(navLinks.map(a => [a.getAttribute("href").slice(1), a]));
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -51,6 +55,21 @@
       map.get(e.target.id)?.setAttribute("aria-current", "true");
     }), { rootMargin: "-45% 0px -50% 0px" });
     map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    const top = $(".hero");
+    if (top) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.removeAttribute("aria-current")); }), { rootMargin: "-45% 0px -50% 0px" }).observe(top);
+  }
+  /* capsule indicator: slides to the current section's link; hidden when none */
+  if (menu) {
+    const place = () => {
+      const a = $('a[aria-current]', menu);
+      if (!a || !a.offsetParent || getComputedStyle(menu).flexDirection === "column") { menu.style.setProperty("--io", "0"); return; }
+      const lr = menu.getBoundingClientRect(), r = a.getBoundingClientRect();
+      menu.style.setProperty("--ix", `${r.left - lr.left}px`); menu.style.setProperty("--iw", `${r.width}px`); menu.style.setProperty("--io", "1");
+    };
+    new MutationObserver(place).observe(menu, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+    addEventListener("resize", place, { passive: true }); place();
+    const navEl = $(".nav", header);
+    if (navEl && fine.matches) navEl.addEventListener("pointermove", e => { const r = navEl.getBoundingClientRect(); navEl.style.setProperty("--nx", `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`); });
   }
 
   /* reel: flagship posters, synced with the index ------------------------- */
@@ -65,6 +84,7 @@
       slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.toggleAttribute("aria-hidden", k !== i); });
       tabs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i)));
       if (fromUser) stopAuto();
+      if (i !== cur) reel.dispatchEvent(new Event("reel:change"));
       cur = i;
       // restart the progress animation on the active tab
       const bar = $(".reel-bar", tabs[i]); if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
@@ -95,32 +115,82 @@
     // warm the remaining posters once the page is idle
     const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
     addEventListener("load", () => idle(() => slides.forEach(load)), { once: true });
-    // films: rendered only when a slide carries data-film (published, cleared films)
-    slides.filter(s => s.dataset.film).forEach(s => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "reel-play";
-      b.innerHTML = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.5.5 0 0 0 .76.43l7.7-4.8a.5.5 0 0 0 0-.86l-7.7-4.8A.5.5 0 0 0 5 3.2Z"/></svg>Play film';
-      b.setAttribute("aria-label", "Play the " + ($(".slate-name", s)?.textContent || "") + " film");
-      s.append(b);
-      b.addEventListener("click", () => {
-        stopAuto();
-        const v = document.createElement("video");
-        v.controls = true; v.playsInline = true; v.preload = "metadata";
-        const img = $("img", s); if (img) v.poster = img.currentSrc || img.src;
-        v.src = s.dataset.film;
-        if (s.dataset.captions) { const tr = document.createElement("track"); tr.kind = "captions"; tr.srclang = "en"; tr.label = "English"; tr.src = s.dataset.captions; tr.default = true; v.append(tr); }
-        img?.replaceWith(v); b.remove(); v.focus(); v.play().catch(() => {});
+    /* cinema: click-to-load films. Posters only until a film is cleared. A local
+       review manifest (docs/media/review.json, git-ignored) is read only with
+       ?media=review, so production never requests media before a click. */
+    const small = matchMedia("(max-width: 900px)");
+    let active = null;
+    const fmt = t => { t = Math.max(0, t | 0); return `${(t / 60) | 0}:${String(t % 60).padStart(2, "0")}`; };
+    const ICONS = {
+      play: '<path d="M5 3.2v9.6a.5.5 0 0 0 .76.43l7.7-4.8a.5.5 0 0 0 0-.86l-7.7-4.8A.5.5 0 0 0 5 3.2Z" fill="currentColor"/>',
+      pause: '<path d="M5 3h2v10H5zM9 3h2v10H9z" fill="currentColor"/>',
+      cc: '<rect x="1.5" y="3.5" width="13" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 7a1.6 1.6 0 1 0 0 2M11.5 7a1.6 1.6 0 1 0 0 2" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+      vol: '<path d="M2.5 6h2.5L8.5 3v10L5 10H2.5z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+      mute: '<path d="M2.5 6h2.5L8.5 3v10L5 10H2.5z" fill="currentColor"/><path d="m11 6 3 4m0-4-3 4" stroke="currentColor" stroke-width="1.3"/>',
+      full: '<path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+    };
+    const ico = (k) => `<svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[k]}</svg>`;
+    const close = () => { if (!active) return; const { v, wrap, img } = active; v.pause(); v.removeAttribute("src"); $$("source", v).forEach(x => x.remove()); v.load(); wrap.replaceWith(img); active.slide.classList.remove("playing"); active.btn.hidden = false; active = null; };
+    const open = (s, film, btn) => {
+      close(); stopAuto();
+      const name = $(".slate-name", s)?.textContent || "Project";
+      const img = $("img, .reel-diagram", s);
+      const wrap = document.createElement("div"); wrap.className = "player"; wrap.setAttribute("role", "region"); wrap.setAttribute("aria-label", `${name} film player`);
+      const v = document.createElement("video");
+      v.playsInline = true; v.preload = "metadata";
+      if (img?.tagName === "IMG") v.poster = img.currentSrc || img.src;
+      v.src = (small.matches && film.mobile) || film.desktop;
+      if (film.captions) { const tr = document.createElement("track"); tr.kind = "captions"; tr.srclang = "en"; tr.label = "English"; tr.src = film.captions; tr.default = true; v.append(tr); }
+      const bar = document.createElement("div"); bar.className = "pl-bar glass";
+      bar.innerHTML = `<button type="button" class="pl-btn" data-a="play" aria-label="Pause">${ico("pause")}</button><span class="pl-t mono" aria-hidden="true">0:00</span><input class="pl-seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="pl-d mono" aria-hidden="true">0:00</span>${film.captions ? `<button type="button" class="pl-btn" data-a="cc" aria-pressed="true" aria-label="Captions">${ico("cc")}</button>` : ""}<button type="button" class="pl-btn" data-a="mute" aria-pressed="false" aria-label="Mute">${ico("vol")}</button><button type="button" class="pl-btn" data-a="full" aria-label="Full screen">${ico("full")}</button>`;
+      wrap.append(v, bar); img.replaceWith(wrap); btn.hidden = true; s.classList.add("playing");
+      active = { v, wrap, img, slide: s, btn };
+      const playBtn = $('[data-a="play"]', bar), seek = $(".pl-seek", bar);
+      const sync = () => { const p = v.paused; playBtn.innerHTML = ico(p ? "play" : "pause"); playBtn.setAttribute("aria-label", p ? "Play" : "Pause"); wrap.classList.toggle("paused", p); };
+      const toggle = () => (v.paused ? v.play().catch(() => {}) : v.pause());
+      const act = {
+        play: toggle,
+        cc: b => { const t = v.textTracks[0]; if (!t) return; const on = t.mode !== "showing"; t.mode = on ? "showing" : "hidden"; b.setAttribute("aria-pressed", String(on)); },
+        mute: b => { v.muted = !v.muted; b.setAttribute("aria-pressed", String(v.muted)); b.innerHTML = ico(v.muted ? "mute" : "vol"); },
+        full: () => (document.fullscreenElement ? document.exitFullscreen() : wrap.requestFullscreen?.().catch(() => {})),
+      };
+      bar.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) act[b.dataset.a](b); });
+      seek.addEventListener("input", () => { if (v.duration) v.currentTime = seek.value / 1000 * v.duration; });
+      v.addEventListener("click", toggle);
+      v.addEventListener("play", sync); v.addEventListener("pause", sync);
+      v.addEventListener("loadedmetadata", () => { $(".pl-d", bar).textContent = fmt(v.duration); });
+      v.addEventListener("timeupdate", () => { $(".pl-t", bar).textContent = fmt(v.currentTime); if (v.duration) { seek.value = String(Math.round(v.currentTime / v.duration * 1000)); seek.setAttribute("aria-valuetext", `${fmt(v.currentTime)} of ${fmt(v.duration)}`); } });
+      wrap.addEventListener("keydown", e => {
+        if (e.target === seek && /Arrow/.test(e.key)) return;
+        const k = e.key.toLowerCase();
+        if (k === " " || k === "k") { if (e.target.closest("button") && k === " ") return; e.preventDefault(); toggle(); }
+        else if (k === "arrowleft" || k === "arrowright") { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime + (k === "arrowleft" ? -5 : 5)); }
+        else if (k === "m") act.mute($('[data-a="mute"]', bar)); else if (k === "f") act.full(); else if (k === "c" && film.captions) act.cc($('[data-a="cc"]', bar));
       });
-    });
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting && !document.fullscreenElement) v.pause(); }, { threshold: .2 }).observe(wrap);
+      sync(); v.play().catch(sync); playBtn.focus();
+    };
+    const attach = (s, film) => {
+      if (!film?.desktop || $(".reel-play", s)) return;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "reel-play glass";
+      b.innerHTML = `${ico("play")}<span>Play film</span>${film.duration ? `<span class="mono">${film.duration}</span>` : ""}`;
+      b.setAttribute("aria-label", `Play the ${$(".slate-name", s)?.textContent || ""} film${film.captions ? ", with captions" : ""}`);
+      s.append(b); s.classList.add("has-film");
+      b.addEventListener("click", () => open(s, film, b));
+    };
+    slides.filter(s => s.dataset.film).forEach(s => attach(s, { desktop: s.dataset.film, mobile: s.dataset.filmMobile, captions: s.dataset.captions }));
+    if (new URLSearchParams(location.search).get("media") === "review") {
+      const root = html.dataset.root || "./";
+      fetch(root + "media/review.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).then(m => {
+        if (!m?.films) return;
+        reel.classList.add("review-media");
+        slides.forEach(s => { const f = m.films[s.dataset.slug]; if (f) attach(s, { desktop: root + "media/" + f.desktop, mobile: f.mobile && root + "media/" + f.mobile, captions: f.captions && root + "media/" + f.captions, duration: f.duration }); });
+      }).catch(() => {});
+    }
+    reel.addEventListener("reel:change", close);
     return show;
   })() : null;
-
-  /* flagship index: opening or hovering a row cues its poster -------------- */
-  $$(".fx").forEach(li => {
-    const d = $("details", li), i = +li.dataset.slide;
-    d?.addEventListener("toggle", () => { if (d.open && setSlide) setSlide(i, true); });
-    li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && setSlide && reel && reel.getBoundingClientRect().bottom > 80) setSlide(i, true); });
-  });
 
   /* explorer: filters, search, list/atlas --------------------------------- */
   const xp = $("#explore");
@@ -373,6 +443,92 @@
     });
     pal.addEventListener("click", e => { if (e.target === pal) pal.close(); });
     $(".palette-close", pal)?.addEventListener("click", () => pal.close());
+  }
+
+  /* journey: capabilities / lab tabs; #lab in the URL opens the lab -------- */
+  const jt = $$('.jr-tabs [role="tab"]');
+  if (jt.length) {
+    const bar = jt[0].parentElement;
+    const sel = (t, focus) => {
+      jt.forEach(x => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; const pn = document.getElementById(x.getAttribute("aria-controls")); if (pn) pn.hidden = !on; });
+      bar.style.setProperty("--tx", `${t.offsetLeft}px`); bar.style.setProperty("--tw", `${t.offsetWidth}px`);
+      if (focus) t.focus();
+    };
+    jt.forEach((t, i) => {
+      t.addEventListener("click", () => sel(t));
+      t.addEventListener("keydown", e => {
+        const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: jt.length - 1 }[e.key];
+        if (k !== undefined) { e.preventDefault(); sel(jt[(k + jt.length) % jt.length], true); }
+      });
+    });
+    const fromHash = load => {
+      const t = location.hash === "#lab" ? $("#tab-lab") : location.hash === "#caps" ? $("#tab-caps") : null;
+      if (!t) return; sel(t);
+      if (load) requestAnimationFrame(() => document.getElementById(t.getAttribute("aria-controls"))?.scrollIntoView());
+    };
+    sel(jt[0]); fromHash(true);
+    addEventListener("hashchange", () => fromHash(true));
+    addEventListener("resize", () => { const t = jt.find(x => x.getAttribute("aria-selected") === "true"); if (t) { bar.style.setProperty("--tx", `${t.offsetLeft}px`); bar.style.setProperty("--tw", `${t.offsetWidth}px`); } }, { passive: true });
+  }
+
+  /* explorer: compact cards; "Details" opens an accessible drawer ---------- */
+  const xrs = $$(".xr");
+  if (xrs.length && typeof HTMLDialogElement === "function") {
+    const dlg = document.createElement("dialog");
+    dlg.className = "drawer"; dlg.setAttribute("aria-labelledby", "drawer-title");
+    dlg.innerHTML = '<div class="drawer-in"><button type="button" class="icon-btn drawer-x" aria-label="Close details"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button><div class="drawer-body"></div></div>';
+    document.body.append(dlg);
+    const body = $(".drawer-body", dlg); let opener = null;
+    xrs.forEach(li => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "xr-more mono"; b.setAttribute("aria-haspopup", "dialog");
+      b.innerHTML = `Details<span class="sr-only">: ${li.dataset.name}</span>`;
+      li.append(b);
+      b.addEventListener("click", () => {
+        opener = b; body.replaceChildren();
+        const c = li.cloneNode(true); $(".xr-more", c)?.remove();
+        const h = $(".xr-name", c); if (h) h.id = "drawer-title";
+        body.append(...c.childNodes); dlg.style.setProperty("--c", li.style.getPropertyValue("--c"));
+        dlg.showModal();
+      });
+    });
+    $(".drawer-x", dlg).addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => opener?.focus());
+  }
+
+  /* motion: aurora only while the hero is visible; one-time reveals; pointer
+     light, card depth and magnetic buttons for fine pointers only --------- */
+  const heroEl = $(".hero");
+  if (heroEl && "IntersectionObserver" in window) {
+    let vis = true;
+    const still = () => heroEl.classList.toggle("still", !vis || document.hidden);
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; still(); }).observe(heroEl);
+    document.addEventListener("visibilitychange", still);
+  }
+  const rvEls = $$(".band .sh, .fg-card, .hero-stack, .cinema .reel, .xr, .ar, .jr-panel, .contact-grid>*");
+  if ("IntersectionObserver" in window && motionOK()) {
+    html.classList.add("rv-on");
+    const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    rvEls.forEach((el, i) => { el.style.setProperty("--i", String(i % 6)); rio.observe(el); });
+  } else rvEls.forEach(el => el.classList.add("in"));
+  if (fine.matches && motionOK()) {
+    const track = (el, tilt) => {
+      let raf = 0, ev = null;
+      el.addEventListener("pointermove", e => { ev = e; if (!raf) raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`); el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        if (tilt) { el.style.setProperty("--rx", `${((.5 - y) * tilt).toFixed(2)}deg`); el.style.setProperty("--ry", `${((x - .5) * tilt).toFixed(2)}deg`); }
+        raf = 0; }); }, { passive: true });
+      el.addEventListener("pointerleave", () => { el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); });
+    };
+    $$(".fg-card").forEach(c => track(c, 3));
+    $$(".xr").forEach(c => track(c, 0));
+    if (heroEl) track(heroEl, 0);
+    $$(".btn-primary, .nav-cta").forEach(b => {
+      b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 6}px ${((e.clientY - r.top) / r.height - .5) * 6}px`; }, { passive: true });
+      b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+    });
   }
 
   /* local time in Dubai, year --------------------------------------------- */

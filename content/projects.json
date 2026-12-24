@@ -91,6 +91,12 @@
       "film": {
         "id": "talentgraph",
         "status": "pending-clearance"
+      },
+      "card": {
+        "media": "tg22-lineage",
+        "chip": "1 duplicate · 2 quarantined",
+        "key": 0,
+        "unit": "rows from one real GH Archive hour"
       }
     },
     {
@@ -152,6 +158,12 @@
       "film": {
         "id": "veridian",
         "status": "pending-clearance"
+      },
+      "card": {
+        "media": "veridian-gateway",
+        "chip": "policy · default deny",
+        "key": 0,
+        "unit": "unauthorised synthetic actions blocked"
       }
     },
     {
@@ -204,7 +216,13 @@
         }
       ],
       "poster": null,
-      "film": null
+      "film": null,
+      "card": {
+        "media": "race",
+        "chip": "PostgreSQL · FOR UPDATE",
+        "key": 0,
+        "unit": "four concurrent approvals, one winner"
+      }
     },
     {
       "slug": "apex-engine",
@@ -262,7 +280,13 @@
         "h": 900,
         "kind": "Simulated feed · public demo"
       },
-      "film": null
+      "film": null,
+      "card": {
+        "media": "apex-terminal",
+        "chip": "receipt · accepted · gap · merged",
+        "key": 0,
+        "unit": "median load of 100,000 bars"
+      }
     },
     {
       "slug": "terranexus-ai",

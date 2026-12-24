@@ -1,0 +1,20 @@
+{
+  "$comment": "Hand-curated career facts rendered into the home contact chapter and the brief by tools/build.mjs (gen:career). Add an entry only with evidence; entries with \"published\": false are kept for later and never rendered. Do not invent dates, employers or outcomes.",
+  "education": [
+    { "title": "MSc Data Science & Artificial Intelligence", "org": "Middlesex University Dubai", "status": "in progress", "published": true },
+    { "title": "B.Tech, Artificial Intelligence & Data Science", "org": "", "status": "completed", "published": true }
+  ],
+  "experience": [
+    { "title": "Internship", "org": "", "period": "", "text": "", "published": false, "$note": "Awaiting verified details from Mohammed (employer, dates, scope). Not shown until filled and confirmed." }
+  ],
+  "teamwork": [
+    { "title": "Tatweer Hackathon, Edition 2", "org": "team The Elites", "text": "Built TerraNexus AI for the Environment track and LiwaLink Nexus for the Community track.", "published": true }
+  ],
+  "openTo": ["AI engineering", "data & analytics engineering", "intelligent automation", "applied research"],
+  "location": "Dubai, UAE",
+  "resume": { "href": null, "$note": "No CV file is published yet. When one is supplied, set href (e.g. \"assets/Mohammed-Zaid-CV.pdf\") and the contact chapter shows a download link; until then the 60-second brief is the resume." },
+  "links": [
+    { "label": "LinkedIn", "kind": "Message", "href": "https://www.linkedin.com/in/mohammedzaidmz/" },
+    { "label": "GitHub", "kind": "Code", "href": "https://github.com/MohammedZaidO" }
+  ]
+}

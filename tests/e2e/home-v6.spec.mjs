@@ -22,11 +22,14 @@ test.describe("flagship reel and index", () => {
     await page.goto("./");
     const names = await page.locator(".reel-tab").allTextContents();
     expect(names.map(n => n.replace(/^\d+\s*/, "").trim())).toEqual(["TalentGraph", "VERIDIAN", "FlowRescue AI", "APEX Engine"]);
-    const fx = page.locator(".fx");
-    await expect(fx).toHaveCount(4);
-    for (const slug of ["talentgraph", "veridian", "flowrescue-ai", "apex-engine"]) await expect(page.locator(`.fx a[href$="projects/${slug}/"]`).first()).toHaveCount(1);
-    const w = await fx.evaluateAll(els => els.map(e => e.dataset.w));
-    expect(new Set(w).size).toBeGreaterThan(1);
+    const cards = page.locator(".fg-card");
+    await expect(cards).toHaveCount(4);
+    expect(await cards.evaluateAll(els => els.map(e => e.dataset.slug))).toEqual(["talentgraph", "veridian", "flowrescue-ai", "apex-engine"]);
+    for (const slug of ["talentgraph", "veridian", "flowrescue-ai", "apex-engine"]) await expect(page.locator(`.fg-card a[href$="projects/${slug}/"]`)).toHaveCount(1);
+    // each card has its own composition: four distinct sizes in the gallery grid
+    const sizes = await page.locator(".fg-cell").evaluateAll(els => els.map(e => `${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`));
+    expect(new Set(sizes).size).toBeGreaterThan(1);
+    for (const c of await cards.all()) await expect(c.locator(".prov")).toHaveCount(1);
   });
 
   test("reel tabs switch slides and pause stops autoplay", async ({ page }) => {
@@ -200,11 +203,21 @@ test.describe("recruiter brief and private case studies", () => {
 
 test.describe("budgets", () => {
   test("home page height stays near six screens", async ({ page }) => {
-    for (const [w, h, max] of [[1440, 900, 7], [1920, 1080, 6], [390, 844, 10]]) {
+    for (const [w, h, max] of [[1366, 768, 6.6], [1440, 900, 6.6], [1920, 1080, 6.6], [390, 844, 10]]) {
       await page.setViewportSize({ width: w, height: h });
       await page.goto("./");
       const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
       expect(screens, `${w}px`).toBeLessThanOrEqual(max);
+    }
+  });
+
+  test("each desktop chapter fills 95-105% of the viewport", async ({ page }) => {
+    for (const [w, h] of [[1366, 768], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto("./");
+      const r = await page.evaluate(() => [...document.querySelectorAll("main>section")].map(s => [s.id, s.offsetHeight / innerHeight]));
+      expect(r.map(x => x[0])).toEqual(["top", "work", "cinema", "explore", "journey", "contact"]);
+      for (const [id, v] of r) { expect(v, `${id} @${w}`).toBeGreaterThanOrEqual(0.95); expect(v, `${id} @${w}`).toBeLessThanOrEqual(1.05); }
     }
   });
 
@@ -218,3 +231,91 @@ test.describe("budgets", () => {
     expect(calls).toEqual([]);
   });
 });
+
+test.describe("6.0 R chapters", () => {
+  test("floating capsule keeps its size while scrolling and its indicator follows the chapter", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("./");
+    const box = () => page.locator(".nav").boundingBox();
+    const a = await box();
+    await page.locator("#explore").scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.getElementById("explore").scrollIntoView({ behavior: "instant" }));
+    await expect(page.locator('#site-menu a[href="#explore"]')).toHaveAttribute("aria-current", "true");
+    const b = await box();
+    expect(Math.abs(a.width - b.width) + Math.abs(a.height - b.height)).toBeLessThan(1);
+    const ind = await page.evaluate(() => { const m = document.getElementById("site-menu"), l = m.querySelector('a[href="#explore"]'); return [parseFloat(m.style.getPropertyValue("--ix")), l.offsetLeft, m.style.getPropertyValue("--io")]; });
+    expect(Math.abs(ind[0] - ind[1])).toBeLessThan(2);
+    expect(ind[2]).toBe("1");
+    await page.evaluate(() => document.getElementById("contact").scrollIntoView({ behavior: "instant" }));
+    await expect(page.locator(".nav-cta")).toHaveAttribute("aria-current", "true");
+  });
+
+  test("journey tabs follow the WAI-ARIA pattern and #lab opens the lab", async ({ page }) => {
+    await page.goto("./#journey");
+    const caps = page.locator("#tab-caps"), lab = page.locator("#tab-lab");
+    await expect(caps).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#lab")).toBeHidden();
+    await caps.focus(); await page.keyboard.press("ArrowRight");
+    await expect(lab).toBeFocused();
+    await expect(lab).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#lab")).toBeVisible();
+    await expect(page.locator("#caps")).toBeHidden();
+    await page.goto("./#archive");
+    await expect(page.locator("#archive .ar")).not.toHaveCount(0);
+    await expect(page.locator("#archive")).toContainText("robotic arm");
+  });
+
+  test("explorer cards open an accessible details drawer and return focus", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("./#explore");
+    const btn = page.locator('.xr[data-slug="terranexus-ai"] .xr-more');
+    await btn.click();
+    const d = page.getByRole("dialog", { name: "TerraNexus AI" });
+    await expect(d).toBeVisible();
+    await expect(d.getByRole("link", { name: /demo/i })).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(d).toBeHidden();
+    await expect(btn).toBeFocused();
+  });
+
+  test("production makes no media requests; only the poster shows", async ({ page }) => {
+    const media = [];
+    page.on("request", r => { if (/\.(mp4|webm|m3u8|vtt|srt)(\?|$)|\/media\//.test(r.url())) media.push(r.url()); });
+    await page.goto("./", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.getElementById("cinema").scrollIntoView({ behavior: "instant" }));
+    await page.waitForTimeout(400);
+    await expect(page.locator(".reel-play")).toHaveCount(0);
+    expect(media).toEqual([]);
+  });
+
+  test("review media: nothing loads before a click, then exactly one captioned video", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const videos = [];
+    await page.route("**/media/review.json", r => r.fulfill({ json: { status: "internal_review_only", films: { talentgraph: { desktop: "tg-1080.mp4", mobile: "tg-720.mp4", captions: "tg.vtt", duration: "1:30" }, veridian: { desktop: "vd-1080.mp4" } } } }));
+    await page.route("**/media/*.{mp4,vtt}", r => r.fulfill({ status: 200, contentType: r.request().url().endsWith(".vtt") ? "text/vtt" : "video/mp4", body: r.request().url().endsWith(".vtt") ? "WEBVTT\n" : "" }));
+    page.on("request", r => { if (/\.(mp4|vtt)$/.test(r.url())) videos.push(r.url().split("/").pop()); });
+    await page.goto("./?media=review#cinema", { waitUntil: "networkidle" });
+    const play = page.locator('.slide[data-slug="talentgraph"] .reel-play');
+    await expect(play).toBeVisible();
+    expect(videos).toEqual([]);
+    await play.click();
+    await expect(page.locator("video")).toHaveCount(1);
+    await expect(page.locator("video track[kind=captions]")).toHaveCount(1);
+    expect(videos).toContain("tg-1080.mp4");
+    expect(videos).not.toContain("tg-720.mp4");
+    await expect(page.getByRole("region", { name: "TalentGraph film player" }).getByRole("button", { name: /^(play|pause)$/i })).toBeFocused();
+    await page.locator(".reel-tab").nth(1).click();
+    await expect(page.locator("video")).toHaveCount(0);
+    await page.locator('.slide[data-slug="veridian"] .reel-play').click();
+    await expect(page.locator("video")).toHaveCount(1);
+  });
+
+  test("career data renders only published entries", async ({ page }) => {
+    await page.goto("./#contact");
+    const about = page.locator("#contact .about");
+    await expect(about).toContainText("Middlesex University Dubai");
+    await expect(about).not.toContainText("Internship");
+    await expect(about.getByRole("link", { name: "60-second brief" })).toHaveCount(1);
+  });
+});
+

@@ -49,35 +49,28 @@ const rel = (base, href) => /^https?:/.test(href) ? href : base + href;
 const ext = href => /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
 const newTab = href => /^https?:/.test(href) ? '<span class="sr-only"> (opens in new tab)</span>' : "";
 
+const shotImg = (name, eager) => `<img src="./assets/shots/${name}-1440.webp" srcset="./assets/shots/${name}-800.webp 800w, ./assets/shots/${name}-1440.webp 1440w" sizes="(min-width: 1000px) 50vw, 100vw" width="1440" height="1000" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+
+// FlowRescue's approval race replays its measured PostgreSQL test (1 × 200, 3 × 409); it is not live traffic.
+const RACE = `<div class="race">${[1.25, 0.9, 1.4, 1.1].map((d, i) => `<div class="lane${i === 1 ? " win" : ""}" style="--d:${d}s"><span class="mono">approve #${i + 1}</span><i></i><b class="mono">${i === 1 ? "200 OK" : "409"}</b></div>`).join("")}<p class="race-cap mono">Replay of a measured test</p></div>`;
+
+/** Flagship gallery: one card per flagship, each with its own media treatment. */
 function flagshipRows(c, data) {
   return c.projects.filter(p => p.tier === "flagship").sort((a, b) => a.weight - b.weight).map((p, i) => {
-    const info = gh(p, data), e = p.evidence[0];
-    const links = [
-      p.links.case && `<a class="btn btn-primary" href="./${p.links.case}">Read the case study ${ICON.right}</a>`,
-      p.links.demo && `<a class="link-arrow" href="${p.links.demo}"${ext(p.links.demo)}>Live demo${newTab(p.links.demo)} ${ICON.ne}</a>`,
-      p.links.code && `<a class="link-arrow" href="${p.links.code}"${ext(p.links.code)}>Source${newTab(p.links.code)} ${ICON.ne}</a>`,
-      p.visibility === "private" && `<span class="fx-priv mono">${ICON.lock} Private repository · sanitised case study</span>`,
-    ].filter(Boolean).join("\n      ");
-    return `<li class="fx" data-w="${p.weight}" data-slide="${i}" style="--c:var(--${p.accent})">
-  <details class="fx-d" name="flagship">
-    <summary class="fx-sum">
-      <span class="fx-n mono">${pad(i + 1)}</span>
-      <span class="fx-name">${esc(p.name)}</span>
-      <span class="fx-disc">${esc(p.discipline)}</span>
-      <span class="fx-key"><b>${esc(e.v)}</b>${prov(e.k)}</span>
-      <span class="fx-ver mono">${info ? ghSpan(p, info) : p.visibility === "private" ? "Private" : ""}</span>
-      <span class="fx-tog" aria-hidden="true"></span>
-    </summary>
-    <div class="fx-body">
-      <p class="fx-line">${esc(p.oneLine)}</p>
-      <dl class="fx-ev">${p.evidence.map(x => `<div><dt><b>${esc(x.v)}</b>${prov(x.k)}</dt><dd>${esc(x.l)}</dd></div>`).join("")}</dl>
-      <p class="fx-stack mono">${p.stack.map(esc).join(" · ")}</p>
-      <p class="fx-links">
-      ${links}
-      </p>
-    </div>
-  </details>
-</li>`;
+    const info = gh(p, data), cd = p.card || {}, e = p.evidence[cd.key || 0];
+    const media = cd.media === "race" ? RACE : shotImg(cd.media || p.slug, false);
+    const ver = info ? ghSpan(p, info) : p.visibility === "private" ? "Private" : esc(p.year);
+    const priv = p.visibility === "private" ? `<span class="fg-priv mono">${ICON.lock} Private repo · sanitised case study</span>` : "";
+    return `<div role="listitem" class="fg-cell"><article class="fg-card fg-${esc(p.accent)}" data-slug="${esc(p.slug)}" style="--c:var(--${esc(p.accent)})">
+  <div class="fg-media" aria-hidden="true">${media}<span class="fg-chip glass mono">${esc(cd.chip || p.discipline)}</span></div>
+  <div class="fg-info">
+    <p class="fg-meta mono"><span>${pad(i + 1)}</span><span>${esc(p.discipline)}</span><span>${ver}</span></p>
+    <h3 class="fg-name"><a href="./${p.links.case}">${esc(p.name)}</a>${ICON.right.replace('class="arrow"', 'class="fg-arrow"')}</h3>
+    <p class="fg-line">${esc(p.oneLine)}</p>
+    <p class="fg-key"><b>${esc(e.v)}</b><span>${esc(cd.unit || e.l)}</span>${prov(e.k)}</p>
+    ${priv}
+  </div>
+</article></div>`;
   }).join("\n");
 }
 
@@ -97,7 +90,7 @@ function reelSlides(c) {
       ? `<img ${i === 0 ? `src="./${p.poster.src}" srcset="./${p.poster.srcSmall} 800w, ./${p.poster.src} 1440w" fetchpriority="high"` : `data-src="./${p.poster.src}" data-srcset="./${p.poster.srcSmall} 800w, ./${p.poster.src} 1440w"`} sizes="(min-width: 1000px) 56vw, 100vw" width="${p.poster.w}" height="${p.poster.h}" alt="${esc(p.poster.alt)}" decoding="async">`
       : `<div class="reel-diagram" role="img" aria-label="${esc(p.name)} has no public screenshot. Diagram of its measured concurrency test: four approval requests race for one schedule lock; exactly one succeeds with 200 and three receive 409 Conflict.">${lockDiagram()}</div>`;
     const film = p.film && p.film.status === "published" && p.film.src ? ` data-film="${esc(p.film.src)}"${p.film.captions ? ` data-captions="${esc(p.film.captions)}"` : ""}` : "";
-    return `<figure class="slide${i === 0 ? " on" : ""}" data-slide="${i}" style="--c:var(--${p.accent})"${film}${i ? ' aria-hidden="true"' : ""}>
+    return `<figure class="slide${i === 0 ? " on" : ""}" data-slide="${i}" data-slug="${esc(p.slug)}" style="--c:var(--${p.accent})"${film}${i ? ' aria-hidden="true"' : ""}>
   ${media}
   <figcaption class="slate"><span class="mono">${pad(i + 1)} / 04</span><span class="slate-name">${esc(p.name)}</span><span class="mono slate-ctx">${esc(p.poster?.kind || "Diagram of a measured test · synthetic data")}</span></figcaption>
 </figure>`;
@@ -161,9 +154,9 @@ function latest(c, data) {
 
 function palette(c) {
   const items = [
-    { g: "Sections", t: "Selected work", h: "#work" }, { g: "Sections", t: "Project explorer", h: "#explore" },
-    { g: "Sections", t: "Capabilities & lab", h: "#lab" }, { g: "Sections", t: "Workbench archive", h: "#archive" },
-    { g: "Sections", t: "About & contact", h: "#contact" }, { g: "Sections", t: "60-second brief", s: "for recruiters", h: "brief/" },
+    { g: "Sections", t: "Flagship projects", h: "#work" }, { g: "Sections", t: "Project cinema", h: "#cinema" },
+    { g: "Sections", t: "Project explorer", h: "#explore" }, { g: "Sections", t: "Engineering journey", h: "#journey" },
+    { g: "Sections", t: "Integrity lab", h: "#lab" }, { g: "Sections", t: "Contact & brief", h: "#contact" }, { g: "Sections", t: "60-second brief", s: "for recruiters", h: "brief/" },
     ...c.projects.filter(p => p.links.case).map(p => ({ g: "Case studies", t: p.name, s: p.discipline, h: p.links.case, k: "case" })),
     ...c.projects.filter(p => p.links.demo).map(p => ({ g: "Live demos", t: p.name + " demo", h: p.links.demo, x: 1 })),
     ...c.projects.filter(p => p.links.code).map(p => ({ g: "Source code", t: p.name, s: "GitHub", h: p.links.code, x: 1 })),
@@ -181,13 +174,31 @@ function briefProjects(c, data) {
   }).join("\n");
 }
 
-const BLOCKS = { flagships: flagshipRows, reel: (c) => reelSlides(c), "reel-tabs": (c) => reelTabs(c), explorer: explorerRows, chips: (c) => filterChips(c), archive: (c) => archive(c), latest, palette: (c) => palette(c), "brief-projects": briefProjects };
 
-export function render(html, c, data) {
+/** Career facts for the contact chapter (content/career.json); unpublished entries never render. */
+function career(c, data, k) {
+  if (!k) return "";
+  const pub = a => (a || []).filter(x => x.published);
+  const row = (dt, items) => items.length ? `<div><dt class="mono">${dt}</dt>${items.join("")}</div>` : "";
+  return [
+    row("Education", pub(k.education).map(e => `<dd><b>${esc(e.title)}</b>${e.org ? ` — ${esc(e.org)}` : ""} <span class="muted">(${esc(e.status)})</span></dd>`)),
+    row("Experience", pub(k.experience).map(e => `<dd><b>${esc(e.title)}</b>${e.org ? ` — ${esc(e.org)}` : ""}${e.period ? ` <span class="muted">(${esc(e.period)})</span>` : ""}${e.text ? `. ${esc(e.text)}` : ""}</dd>`)),
+    row("Teamwork", pub(k.teamwork).map(e => `<dd><b>${esc(e.title)}</b> — ${esc(e.org)}. ${esc(e.text)}</dd>`)),
+    row("Open to", [`<dd>${k.openTo.map(esc).join(" · ")}</dd>`]),
+    row("Based in", [`<dd>${esc(k.location)} · <time id="dubai-time">GMT+4</time></dd>`]),
+    row("Resume", [k.resume?.href ? `<dd><a href="./${esc(k.resume.href)}" download>Download CV (PDF)</a></dd>` : `<dd><a href="./brief/">60-second brief</a> <span class="muted">· full CV on request</span></dd>`]),
+  ].filter(Boolean).join("\n");
+}
+
+const BLOCKS = { flagships: flagshipRows, reel: (c) => reelSlides(c), "reel-tabs": (c) => reelTabs(c), explorer: explorerRows, chips: (c) => filterChips(c), archive: (c) => archive(c), latest, palette: (c) => palette(c), "brief-projects": briefProjects, career };
+
+let CAREER = null;
+export function render(html, c, data, career = CAREER) {
+  CAREER = career;
   html = html.replace(/(<!-- gen:([a-z-]+) -->)[\s\S]*?(<!-- \/gen:\2 -->)/g, (m, open, name, close) => {
     const fn = BLOCKS[name];
     if (!fn) throw new Error("unknown block " + name);
-    return `${open}\n${fn(c, data)}\n${close}`;
+    return `${open}\n${fn(c, data, CAREER)}\n${close}`;
   });
   // standalone slots in case studies: <span data-gh="Repo" data-gh-field="label|when">…</span>
   return html.replace(/<span data-gh="([^"]+)" data-gh-field="(label|when|latest)"([^>]*)>[^<]*<\/span>/g, (m, repo, field, rest) => {
@@ -202,6 +213,7 @@ export function render(html, c, data) {
 
 async function main() {
   const c = JSON.parse(await readFile(resolve(root, "content/projects.json"), "utf8"));
+  CAREER = JSON.parse(await readFile(resolve(root, "content/career.json"), "utf8"));
   let data = { repos: {} };
   try { data = JSON.parse(await readFile(DATA, "utf8")); } catch { console.log("No GitHub snapshot found; rendering curated content only."); }
   const changed = [];
