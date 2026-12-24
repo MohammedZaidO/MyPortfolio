@@ -473,10 +473,23 @@
         "MediaPipe"
       ],
       "status": "Private · concept demo",
+      "evidence": [
+        {
+          "v": "19 / 20",
+          "l": "held-out synthetic visitor questions answered in the right mode or refused, controlled local run",
+          "k": "synthetic"
+        },
+        {
+          "v": "93 / 100",
+          "l": "development-set questions in the same controlled local run",
+          "k": "synthetic"
+        }
+      ],
       "home": {
         "order": 7,
         "layout": "sketch",
         "pitch": "A browser-based 3D receptionist for education expos.",
+        "result": 0,
         "fact": "Voice and text questions answered from a local knowledge base, with lip-synced speech."
       }
     },
