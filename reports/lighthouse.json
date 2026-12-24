@@ -10,9 +10,11 @@
       "lcp": "1.7 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.4 s"
+      "fcp": "1.2 s"
     },
-    "failing": []
+    "failing": [
+      "label-content-name-mismatch"
+    ]
   },
   "mobile brief/": {
     "categories": {
@@ -33,13 +35,13 @@
     "categories": {
       "page": "/projects/talentgraph/",
       "formFactor": "mobile",
-      "performance": 99,
+      "performance": 98,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
-      "cls": "0.005",
-      "tbt": "10 ms",
+      "lcp": "2.1 s",
+      "cls": "0.006",
+      "tbt": "90 ms",
       "fcp": "1.5 s"
     },
     "failing": []
@@ -53,9 +55,9 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "2.0 s",
-      "cls": "0.005",
+      "cls": "0.006",
       "tbt": "0 ms",
-      "fcp": "1.2 s"
+      "fcp": "1.4 s"
     },
     "failing": []
   },
@@ -68,9 +70,9 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "1.7 s",
-      "cls": "0.005",
+      "cls": "0.006",
       "tbt": "0 ms",
-      "fcp": "1.2 s"
+      "fcp": "1.4 s"
     },
     "failing": []
   },
@@ -82,10 +84,10 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.7 s",
-      "cls": "0.004",
-      "tbt": "70 ms",
-      "fcp": "1.2 s"
+      "lcp": "1.8 s",
+      "cls": "0",
+      "tbt": "60 ms",
+      "fcp": "1.4 s"
     },
     "failing": []
   },
@@ -97,9 +99,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.8 s",
-      "cls": "0.005",
-      "tbt": "0 ms",
+      "lcp": "2.0 s",
+      "cls": "0.006",
+      "tbt": "80 ms",
       "fcp": "1.4 s"
     },
     "failing": []
@@ -112,9 +114,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.8 s",
-      "cls": "0.004",
-      "tbt": "0 ms",
+      "lcp": "2.0 s",
+      "cls": "0.006",
+      "tbt": "80 ms",
       "fcp": "1.4 s"
     },
     "failing": []
@@ -128,7 +130,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.4 s",
-      "cls": "0.003",
+      "cls": "0",
       "tbt": "0 ms",
       "fcp": "0.3 s"
     },
@@ -145,7 +147,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.4 s",
-      "cls": "0.007",
+      "cls": "0.008",
       "tbt": "0 ms",
       "fcp": "0.3 s"
     },
@@ -161,7 +163,7 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "0.5 s",
+      "lcp": "0.6 s",
       "cls": "0.001",
       "tbt": "0 ms",
       "fcp": "0.4 s"
@@ -198,7 +200,7 @@
       "lcp": "0.4 s",
       "cls": "0.001",
       "tbt": "0 ms",
-      "fcp": "0.3 s"
+      "fcp": "0.4 s"
     },
     "failing": [
       "label-content-name-mismatch"
@@ -213,7 +215,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.4 s",
-      "cls": "0.001",
+      "cls": "0.002",
       "tbt": "0 ms",
       "fcp": "0.3 s"
     },
@@ -232,7 +234,7 @@
       "lcp": "0.5 s",
       "cls": "0.001",
       "tbt": "0 ms",
-      "fcp": "0.3 s"
+      "fcp": "0.4 s"
     },
     "failing": [
       "label-content-name-mismatch"
@@ -247,9 +249,9 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.5 s",
-      "cls": "0.009",
+      "cls": "0.011",
       "tbt": "0 ms",
-      "fcp": "0.4 s"
+      "fcp": "0.3 s"
     },
     "failing": [
       "label-content-name-mismatch"
