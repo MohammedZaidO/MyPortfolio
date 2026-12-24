@@ -87,7 +87,7 @@ function lockDiagram() {
 function reelSlides(c) {
   return c.projects.filter(p => p.tier === "flagship").sort((a, b) => a.weight - b.weight).map((p, i) => {
     const media = p.poster
-      ? `<img ${i === 0 ? `src="./${p.poster.src}" srcset="./${p.poster.srcSmall} 800w, ./${p.poster.src} 1440w" fetchpriority="high"` : `data-src="./${p.poster.src}" data-srcset="./${p.poster.srcSmall} 800w, ./${p.poster.src} 1440w"`} sizes="(min-width: 1000px) 56vw, 100vw" width="${p.poster.w}" height="${p.poster.h}" alt="${esc(p.poster.alt)}" decoding="async">`
+      ? `<img ${i === 0 ? `src="./${p.poster.src}" srcset="./${p.poster.srcSmall} 800w, ./${p.poster.src} 1440w" loading="lazy"` : `data-src="./${p.poster.src}" data-srcset="./${p.poster.srcSmall} 800w, ./${p.poster.src} 1440w"`} sizes="(min-width: 1000px) 56vw, 100vw" width="${p.poster.w}" height="${p.poster.h}" alt="${esc(p.poster.alt)}" decoding="async">`
       : `<div class="reel-diagram" role="img" aria-label="${esc(p.name)} has no public screenshot. Diagram of its measured concurrency test: four approval requests race for one schedule lock; exactly one succeeds with 200 and three receive 409 Conflict.">${lockDiagram()}</div>`;
     const film = p.film && p.film.status === "published" && p.film.src ? ` data-film="${esc(p.film.src)}"${p.film.captions ? ` data-captions="${esc(p.film.captions)}"` : ""}` : "";
     return `<figure class="slide${i === 0 ? " on" : ""}" data-slide="${i}" data-slug="${esc(p.slug)}" style="--c:var(--${p.accent})"${film}${i ? ' aria-hidden="true"' : ""}>

@@ -271,7 +271,8 @@ html:not(.js) .js-only{display:none!important}
 .hs-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--citron);box-shadow:0 0 0 4px color-mix(in srgb,var(--citron) 25%,transparent)}
 @media (prefers-reduced-motion:no-preference){
   .rv-on .hero-stack .hs{transition:transform 1.3s var(--ease),clip-path 1.3s var(--ease),opacity 1s}
-  .rv-on .hero-stack:not(.in) .hs{clip-path:inset(0 0 100% 0 round 14px);transform:translateY(40px)}
+  .rv-on .hero-stack:not(.in) .hs{transform:translateY(40px)}
+  .rv-on .hero-stack:not(.in) .hs-2,.rv-on .hero-stack:not(.in) .hs-3{clip-path:inset(0 0 100% 0 round 14px)}
   .rv-on .hero-stack .hs-2{transition-delay:.12s}.rv-on .hero-stack .hs-3{transition-delay:.24s}
   .hero:hover .hs-1{transform:rotateY(-4deg) rotateX(2deg) translateZ(20px)}
   .hero:hover .hs-2{transform:translate3d(10px,-8px,0)}
