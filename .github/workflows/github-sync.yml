@@ -1,0 +1,48 @@
+name: GitHub content sync (dry run)
+# Reads release metadata for the allowlisted public repositories in
+# content/github-allowlist.json and reports what would change on the site.
+# Review mode: it never commits, pushes, deploys or edits the profile README.
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "content/**"
+      - "tools/**"
+      - ".github/workflows/github-sync.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-sync
+  cancel-in-progress: true
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read allowlisted public repositories (dry run)
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/sync-github.mjs --out "$RUNNER_TEMP/github.json" --report "$RUNNER_TEMP/sync-report.md"
+      - name: Render pages from the proposed snapshot (dry run)
+        run: node tools/build.mjs --data "$RUNNER_TEMP/github.json" --dry-run | tee -a "$RUNNER_TEMP/sync-report.md"
+      - name: Job summary
+        if: always()
+        run: cat "$RUNNER_TEMP/sync-report.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: github-sync-dry-run
+          path: |
+            ${{ runner.temp }}/github.json
+            ${{ runner.temp }}/sync-report.md
+          retention-days: 14

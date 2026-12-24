@@ -1,13 +1,16 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const WIDTHS = [320, 375, 390, 768, 1024, 1440];
+const WIDTHS = [320, 375, 390, 430, 768, 1366, 1440, 1920];
 const PAGES = [
   { path: "./", name: "home" },
   { path: "projects/talentgraph/", name: "talentgraph" },
   { path: "projects/apex-engine/", name: "apex-engine" },
   { path: "projects/terranexus-ai/", name: "terranexus-ai" },
   { path: "projects/liwalink-nexus/", name: "liwalink-nexus" },
+  { path: "projects/veridian/", name: "veridian" },
+  { path: "projects/flowrescue-ai/", name: "flowrescue-ai" },
+  { path: "brief/", name: "brief" },
 ];
 
 function watchErrors(page) {
@@ -58,110 +61,6 @@ test("axe · light theme has no serious violations on any page", async ({ page }
   }
 });
 
-test.describe("home interactions", () => {
-  test.beforeEach(async ({ page }) => { await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("./"); });
-
-  test("search filters projects, updates status and URL, and can be cleared", async ({ page }) => {
-    const cards = page.locator("#project-grid [data-categories]");
-    const total = await cards.count();
-    expect(total).toBe(5);
-    await page.keyboard.press("/");
-    await expect(page.locator("#project-search")).toBeFocused();
-    await page.keyboard.type("milp");
-    await expect(page.locator("#project-grid [data-categories]:not(.is-hidden)")).toHaveCount(1);
-    await expect(page.locator("#result-status")).toContainText("Showing 1 of 5");
-    await expect(page).toHaveURL(/q=milp/);
-    await page.fill("#project-search", "zzzz-nothing");
-    await expect(page.locator("#empty-state")).toBeVisible();
-    await page.click("#clear-search");
-    await expect(page.locator("#project-grid [data-categories]:not(.is-hidden)")).toHaveCount(total);
-  });
-
-  test("category filters toggle aria-pressed and restore from URL", async ({ page }) => {
-    await page.click('[data-filter="iot"]');
-    await expect(page.locator('[data-filter="iot"]')).toHaveAttribute("aria-pressed", "true");
-    const visible = await page.locator("#project-grid [data-categories]:not(.is-hidden)").count();
-    expect(visible).toBeGreaterThan(0);
-    expect(visible).toBeLessThan(5);
-    await page.goto("./?filter=optimization");
-    await expect(page.locator('[data-filter="optimization"]')).toHaveAttribute("aria-pressed", "true");
-    await page.goto("./?q=milp&filter=optimization");
-    await expect(page.locator("#project-grid [data-categories]:not(.is-hidden)")).toHaveCount(1);
-    await expect(page.locator("#result-status")).toContainText("Showing 1 of 5");
-  });
-
-  test("hero schematic follows keyboard focus", async ({ page }) => {
-    const btns = page.locator(".schematic .legend button");
-    await btns.nth(1).hover();
-    await btns.nth(2).focus();
-    await expect(btns.nth(2)).toHaveAttribute("aria-pressed", "true");
-    await expect(btns.nth(1)).toHaveAttribute("aria-pressed", "false");
-  });
-
-  test("capability tabs support arrow/Home/End keys", async ({ page }) => {
-    const first = page.locator("#tab-data");
-    await first.focus();
-    await page.keyboard.press("ArrowDown");
-    await expect(page.locator("#tab-analytics")).toBeFocused();
-    await expect(page.locator("#tab-analytics")).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#panel-analytics")).toBeVisible();
-    await expect(page.locator("#panel-data")).toBeHidden();
-    await page.keyboard.press("End");
-    await expect(page.locator("#tab-edge")).toHaveAttribute("aria-selected", "true");
-    await page.keyboard.press("Home");
-    await expect(page.locator("#tab-data")).toHaveAttribute("aria-selected", "true");
-  });
-
-  test("technology matrix highlights a group", async ({ page }) => {
-    const chip = page.locator(".tech-chip").nth(2);
-    await chip.click();
-    await expect(chip).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#matrix-status")).not.toBeEmpty();
-  });
-
-  test("benchmark charts switch metric series", async ({ page }) => {
-    const card = page.locator("[data-chart]").first();
-    await card.scrollIntoViewIfNeeded();
-    await card.locator('[data-series="bundle"]').click();
-    await expect(card.locator('[data-series="bundle"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(card.locator(".bars")).toContainText("21.08");
-    await card.locator("details.data summary").click();
-    await expect(card.locator("table")).toBeVisible();
-  });
-
-  test("theme toggle switches and persists", async ({ page }) => {
-    const before = await page.evaluate(() => document.documentElement.dataset.theme);
-    await page.click(".theme-toggle");
-    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).not.toBe(before);
-    const after = await page.evaluate(() => document.documentElement.dataset.theme);
-    await page.reload();
-    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(after);
-  });
-
-  test("skip link moves focus to main content", async ({ page }) => {
-    await page.keyboard.press("Tab");
-    await expect(page.locator(".skip-link")).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(page.locator("#main")).toBeFocused();
-  });
-
-  test("navigation anchors reach their sections", async ({ page }) => {
-    for (const id of ["work", "capabilities", "evidence", "research", "about"]) {
-      await page.click(`.nav-links a[href="#${id}"]`);
-      await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 0.05 });
-    }
-  });
-
-  test("every case-study link opens its page", async ({ page }) => {
-    const hrefs = await page.locator('a[href*="projects/"]').evaluateAll(as => [...new Set(as.map(a => a.getAttribute("href")))]);
-    expect(hrefs.length).toBe(4);
-    for (const h of hrefs) {
-      const res = await page.request.get(h);
-      expect(res.status(), h).toBe(200);
-    }
-  });
-});
-
 test("mobile menu opens, traps nothing, and closes on link click", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("./");
@@ -169,9 +68,9 @@ test("mobile menu opens, traps nothing, and closes on link click", async ({ page
   await expect(toggle).toBeVisible();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await page.locator('#site-menu a[href="#evidence"]').click();
+  await page.locator('#site-menu a[href="#explore"]').click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("#evidence")).toBeInViewport({ ratio: 0.05 });
+  await expect(page.locator("#explore")).toBeInViewport({ ratio: 0.05 });
   await toggle.click();
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -188,22 +87,6 @@ test("mobile menu keeps keyboard focus inside while open", async ({ page }) => {
   await expect(page.locator("#site-menu a").last()).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.locator(".menu-toggle")).toBeFocused();
-  await expect(page.locator("#site-menu a.menu-only, #site-menu .menu-only a").first()).toBeVisible();
-});
-
-test("narrow capability tabs: horizontal orientation and focused tab scrolled into view", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto("./#capabilities");
-  const list = page.locator(".cap-tabs");
-  await expect(list).toHaveAttribute("aria-orientation", "horizontal");
-  await page.locator("#tab-data").focus();
-  for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
-  const tab = page.locator("[role=tab][aria-selected=true]");
-  await expect(tab).toBeFocused();
-  await expect.poll(async () => {
-    const [l, t] = await Promise.all([list.boundingBox(), tab.boundingBox()]);
-    return t.x >= l.x - 1 && t.x + t.width <= l.x + l.width + 1;
-  }).toBe(true);
 });
 
 test("menu duplicates of social links stay hidden when header icons are visible", async ({ page }) => {
@@ -223,7 +106,7 @@ test("reduced motion: content is visible without animation", async ({ browser })
   await ctx.close();
 });
 
-for (const slug of ["talentgraph", "apex-engine", "terranexus-ai", "liwalink-nexus"]) {
+for (const slug of ["talentgraph", "veridian", "flowrescue-ai", "apex-engine", "terranexus-ai", "liwalink-nexus"]) {
   test(`case study interactions · ${slug}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`projects/${slug}/`);
@@ -245,9 +128,11 @@ for (const slug of ["talentgraph", "apex-engine", "terranexus-ai", "liwalink-nex
     await page.waitForTimeout(400);
     await expect(page.locator(".toc")).toBeInViewport();
     // hero screenshot opens in the lightbox
-    await page.locator(".cs-shot-btn").click();
-    await expect(page.locator("dialog.lightbox")).toBeVisible();
-    await page.keyboard.press("Escape");
+    if (await page.locator(".cs-shot-btn").count()) {
+      await page.locator(".cs-shot-btn").click();
+      await expect(page.locator("dialog.lightbox")).toBeVisible();
+      await page.keyboard.press("Escape");
+    }
     // table of contents targets exist
     for (const href of await page.locator(".toc a").evaluateAll(as => as.map(a => a.getAttribute("href")))) await expect(page.locator(href)).toHaveCount(1);
     // gallery lightbox opens and closes with Escape

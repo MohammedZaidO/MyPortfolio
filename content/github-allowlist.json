@@ -1,0 +1,5 @@
+{
+  "$comment": "Only these public repositories are read by tools/sync-github.mjs. A repository that reports private, archived-unknown or 404 is skipped and its last valid entry is kept.",
+  "owner": "MohammedZaidO",
+  "repos": ["TalentGraph", "apex-engine", "TerraNexus-AI", "LiwaLink-Nexus", "aivaiter", "Smart_traffic_system", "Hackthon-Arm"]
+}

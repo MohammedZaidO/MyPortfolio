@@ -20,12 +20,14 @@ jobs:
           cache: npm
       - run: npm ci
       - name: JavaScript syntax
-        run: node --check docs/assets/js/site.js
+        run: for f in docs/assets/js/*.js tools/*.mjs; do node --check "$f"; done
+      - name: GitHub sync fixture tests
+        run: npm run test:unit
       - name: Static audit (anchors, assets, metadata, sitemap, legacy files)
         run: npm run check
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Browser + axe tests at 320/375/390/768/1024/1440 px
+      - name: Browser + axe tests at 320–1920 px
         run: npm run test:e2e
         env:
           CI: "true"
