@@ -156,7 +156,7 @@ function palette(c) {
   const items = [
     { g: "Sections", t: "Home", h: "#top" }, { g: "Sections", t: "Selected work", h: "#work" },
     { g: "Sections", t: "About · journey", h: "#about" },
-    { g: "Sections", t: "Integrity lab", s: "APEX Engine", h: "#integrity-lab" }, { g: "Sections", t: "Contact", h: "#contact" }, { g: "Sections", t: "60-second brief", s: "for recruiters", h: "brief/" },
+    { g: "Sections", t: "Integrity lab", s: "APEX Engine", h: "#p-apex-engine" }, { g: "Sections", t: "Contact", h: "#contact" }, { g: "Sections", t: "60-second brief", s: "for recruiters", h: "brief/" },
     ...c.projects.filter(p => p.links.case).map(p => ({ g: "Case studies", t: p.name, s: p.discipline, h: p.links.case, k: "case" })),
     ...c.projects.filter(p => p.links.demo).map(p => ({ g: "Live demos", t: p.name + " demo", h: p.links.demo, x: 1 })),
     ...c.projects.filter(p => p.links.code).map(p => ({ g: "Source code", t: p.name, s: "GitHub", h: p.links.code, x: 1 })),
@@ -200,7 +200,7 @@ function career(c, data, k) {
 const DIM = { "tg22-lineage": [1440, 1100], "tg22-overview": [1440, 1100], "veridian-gateway": [1440, 1052], "apex-terminal": [1440, 900], "terra-hardware": [1440, 810], "terra-vision": [1440, 810], "liwa-discover": [1440, 900] };
 const HI = new Set(["terra-hardware", "terra-vision"]);
 const pic = (name, alt, sizes, eager) => { const [w, h] = DIM[name]; return `<img src="./assets/shots/${name}-1440.webp" srcset="./assets/shots/${name}-800.webp 800w, ./assets/shots/${name}-1440.webp 1440w${HI.has(name) ? `, ./assets/shots/${name}-1920.webp 1920w` : ""}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`; };
-const zoom = (p, inner) => `<button type="button" class="ex-zoom" data-open="d-${p.slug}" aria-haspopup="dialog" aria-label="Expand ${esc(p.name)} details">${inner}</button>`;
+const zoom = (p, inner) => `<button type="button" class="ex-zoom" disabled data-open="d-${p.slug}" aria-haspopup="dialog" aria-label="Expand ${esc(p.name)} details">${inner}</button>`;
 const VD_SVG = `<svg class="ex-draw" viewBox="0 0 520 300" role="img" aria-label="Request path: an agent's tool call passes policy, payload-bound approval and a signature before reaching the business API; every step is appended to an audit chain."><g class="dl" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="12" y="118" width="88" height="56" rx="8"/><path pathLength="1" d="M100 146h40"/><rect pathLength="1" x="140" y="96" width="250" height="100" rx="10"/><path pathLength="1" d="M168 146h44m40 0h44"/><circle pathLength="1" cx="232" cy="146" r="20"/><circle pathLength="1" cx="316" cy="146" r="20"/><path pathLength="1" d="M390 146h40"/><rect pathLength="1" x="430" y="118" width="78" height="56" rx="8"/><path pathLength="1" d="M180 236h180M200 228v16M240 228v16M280 228v16M320 228v16"/></g><g class="dt"><text x="56" y="150">agent</text><text x="190" y="88">default deny</text><text x="232" y="150">policy</text><text x="316" y="150">approve</text><text x="469" y="150">API</text><text x="270" y="268">audit chain</text></g></svg>`;
 const SKETCH = {
   ava: `<svg class="ex-draw" viewBox="0 0 360 200" role="img" aria-label="Diagram: a visitor's voice or text question goes to a local knowledge base, and the answer returns as lip-synced speech."><g class="dl" fill="none" stroke-linecap="round"><circle pathLength="1" cx="60" cy="100" r="48"/><path pathLength="1" d="M108 100h46"/><rect pathLength="1" x="154" y="70" width="90" height="60" rx="8"/><path pathLength="1" d="M244 100h50"/><path pathLength="1" d="M300 80q14 20 0 40M314 70q24 30 0 60"/></g><g class="dt"><text x="60" y="104">voice / text</text><text x="199" y="104">local KB</text><text x="300" y="160">speech</text></g></svg>`,
@@ -228,9 +228,9 @@ function exhibits(c, data) {
     const h = p.home, e = h.result != null ? p.evidence[h.result] : null, l = p.links;
     const proof = e ? `<p class="ex-proof"><strong>${esc(e.v)}</strong> <span>${esc(e.l)}</span> ${prov(e.k)}</p>` : `<p class="ex-proof"><span>${esc(h.fact)}</span></p>`;
     const go = l.case ? `<a class="btn btn-primary ex-go" href="./${l.case}">Explore project ${ICON.right}</a>` : l.code ? `<a class="btn btn-primary ex-go" href="${esc(l.code)}" target="_blank" rel="noopener">Explore on GitHub ${ICON.ne}<span class="sr-only"> (opens in new tab)</span></a>` : "";
-    return `<article class="ex ex-${h.layout}" id="p-${p.slug}" data-slug="${p.slug}" style="--pa:var(--${p.accent || "citron"})" aria-labelledby="t-${p.slug}">
+    return `<article class="ex ex-${h.layout}" id="p-${p.slug}" data-slug="${p.slug}" style="--pa:var(--${p.accent || "citron"})" aria-labelledby="t-${p.slug}">${p.slug === "apex-engine" ? '<span id="lab" class="anchor"></span>' : ""}
   <div class="ex-vis">${visual(p, i)}</div>
-  <div class="ex-txt"><p class="ex-cat">${esc(p.discipline)}${/Tatweer/.test(p.context) ? " · Tatweer Hackathon" : ""}</p><h3 id="t-${p.slug}">${esc(p.name)}</h3><p class="ex-pitch">${esc(h.pitch)}</p>${proof}<p class="ex-acts">${go}<button type="button" class="btn ex-open" data-open="d-${p.slug}" aria-haspopup="dialog">Details</button>${p.visibility === "private" ? '<span class="ex-priv">Private repository</span>' : ""}</p></div>
+  <div class="ex-txt"><p class="ex-cat">${esc(p.discipline)}${/Tatweer/.test(p.context) ? " · Tatweer Hackathon" : ""}</p><h3 id="t-${p.slug}">${esc(p.name)}</h3><p class="ex-pitch">${esc(h.pitch)}</p>${proof}<p class="ex-acts">${go}<button type="button" class="btn ex-open" disabled data-open="d-${p.slug}" aria-haspopup="dialog">Details</button>${p.visibility === "private" ? '<span class="ex-priv">Private repository</span>' : ""}</p></div>
   ${room(p, data)}
 </article>`;
   }).join("\n");

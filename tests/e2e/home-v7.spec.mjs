@@ -50,6 +50,15 @@ test.describe("selected work", () => {
     await expect(page.locator("#p-ava .ex-go")).toHaveCount(0);
     await expect(page.locator("#p-aivaiter .ex-go")).toHaveAttribute("href", "https://github.com/MohammedZaidO/aivaiter");
   });
+  test("6R anchors still land and controls stay inert without JavaScript", async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto("./");
+    for (const id of ["explore", "cinema", "lab", "journey", "archive"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await expect(page.locator(".ex-open").first()).toBeHidden();
+    await expect(page.locator(".ex-vis .ex-zoom").first()).toBeDisabled();
+    await ctx.close();
+  });
   test("results on the page match the project data", async ({ page, request }) => {
     await page.goto("./");
     await expect(page.locator("#p-talentgraph .ex-proof strong")).toHaveText("137,016 / 137,019");

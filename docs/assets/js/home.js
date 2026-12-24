@@ -78,7 +78,7 @@
     vt(() => { dlg.close(); back?.focus({ preventScroll: true }); }, $(".room-art .ex-zoom", dlg), () => $(".ex-vis .ex-zoom", ex));
     requestAnimationFrame(() => { if (!dlg.open && document.activeElement === document.body) back?.focus({ preventScroll: true }); });
   };
-  $$("[data-open]").forEach(b => b.addEventListener("click", () => openRoom(b)));
+  $$("[data-open]").forEach(b => { b.disabled = false; b.addEventListener("click", () => openRoom(b)); });
   $$(".room").forEach(d => {
     d.addEventListener("cancel", e => { e.preventDefault(); closeRoom(d); });
     d.addEventListener("click", e => { if (e.target === d) closeRoom(d); });

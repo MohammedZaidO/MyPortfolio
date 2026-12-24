@@ -167,3 +167,5 @@
   .room-in{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.hero-light{display:none}}
+
+html:not(.js) .ex-open{display:none}.ex-zoom:disabled{cursor:default}.anchor{display:block;height:0}
