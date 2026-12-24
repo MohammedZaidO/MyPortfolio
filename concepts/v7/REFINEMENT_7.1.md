@@ -19,15 +19,15 @@ Branch `feature/portfolio-7.1-refinement` from `7d7834c` (`v7.0.0`). Local only;
 ## Rollback
 Nothing is deployed. To discard: `git checkout main && git branch -D feature/portfolio-7.1-refinement`. Live 7.0 stays at `v7.0.0` / `7d7834c`. After a future 7.1 merge, revert that merge commit through a PR (see `ROLLBACK.md`).
 
-# 7.1 computed typography (px, font-size / measured in Chromium)
+# 7.1 computed typography (Chromium, font-size in CSS px)
 
 | Element | Width | 7.0 | 7.1 | Target |
 |---|---|---:|---:|---|
-| Hero name | 1366 | 153.0 px | 86.1 px | 76–92 @1440, ≤104; mobile 36–44 |
-| Hero name | 1440 | 161.3 px | 90.2 px | 76–92 @1440, ≤104; mobile 36–44 |
-| Hero name | 1920 | 215.0 px | 104.0 px | 76–92 @1440, ≤104; mobile 36–44 |
-| Hero name | 390 | 60.8 px | 39.0 px | 76–92 @1440, ≤104; mobile 36–44 |
-| Hero name | 320 | 49.9 px | 36.0 px | 76–92 @1440, ≤104; mobile 36–44 |
+| Hero name | 1366 | 153.0 px | 86.1 px | 76–92 @1440, ≤104; phones 36–44 |
+| Hero name | 1440 | 161.3 px | 90.2 px | 76–92 @1440, ≤104; phones 36–44 |
+| Hero name | 1920 | 215.0 px | 104.0 px | 76–92 @1440, ≤104; phones 36–44 |
+| Hero name | 390 | 60.8 px | 39.0 px | 76–92 @1440, ≤104; phones 36–44 |
+| Hero name | 320 | 49.9 px | 36.0 px | 76–92 @1440, ≤104; phones 36–44 |
 | Section heading | 1440 | 88.0 px | 40.7 px | 36–46 desktop |
 | Section heading | 1920 | 89.6 px | 45.6 px | 36–46 desktop |
 | Section heading | 390 | 38.4 px | 29.6 px | 36–46 desktop |
@@ -48,11 +48,11 @@ Nothing is deployed. To discard: `git checkout main && git branch -D feature/por
 | Case-study title (liwalink-nexus) | 1440 | 97.3 px | 54.4 px | 44–56 |
 | Brief title | 1440 | 66.9 px | 48.0 px | — |
 
-# Page height (screens = scrollHeight / viewport height)
+# Page height (screens = page height / viewport height)
 
 | Page | Width | 7.0 | 7.1 |
 |---|---|---:|---:|
-| / | 320 | 6.51 | 5.7 |
+| / | 320 | 6.51 | 5.77 |
 | /projects/talentgraph/ | 320 | 21.16 | 20.92 |
 | /projects/veridian/ | 320 | 11.19 | 10.93 |
 | /projects/flowrescue-ai/ | 320 | 9.98 | 9.8 |
@@ -60,7 +60,7 @@ Nothing is deployed. To discard: `git checkout main && git branch -D feature/por
 | /projects/terranexus-ai/ | 320 | 18.45 | 18.05 |
 | /projects/liwalink-nexus/ | 320 | 20.58 | 20.13 |
 | /brief/ | 320 | 4.4 | 4.38 |
-| / | 375 | 5.56 | 4.75 |
+| / | 375 | 5.56 | 4.81 |
 | /projects/talentgraph/ | 375 | 17.13 | 16.9 |
 | /projects/veridian/ | 375 | 8.86 | 8.73 |
 | /projects/flowrescue-ai/ | 375 | 8.01 | 7.86 |
@@ -68,7 +68,7 @@ Nothing is deployed. To discard: `git checkout main && git branch -D feature/por
 | /projects/terranexus-ai/ | 375 | 15 | 14.75 |
 | /projects/liwalink-nexus/ | 375 | 16.29 | 16.03 |
 | /brief/ | 375 | 3.32 | 3.31 |
-| / | 390 | 5.39 | 4.59 |
+| / | 390 | 5.39 | 4.65 |
 | /projects/talentgraph/ | 390 | 16.24 | 15.99 |
 | /projects/veridian/ | 390 | 8.47 | 8.34 |
 | /projects/flowrescue-ai/ | 390 | 7.61 | 7.46 |
@@ -76,7 +76,7 @@ Nothing is deployed. To discard: `git checkout main && git branch -D feature/por
 | /projects/terranexus-ai/ | 390 | 14.24 | 13.98 |
 | /projects/liwalink-nexus/ | 390 | 15.4 | 15.09 |
 | /brief/ | 390 | 3.13 | 3.12 |
-| / | 430 | 4.97 | 4.05 |
+| / | 430 | 4.97 | 4.1 |
 | /projects/talentgraph/ | 430 | 14.26 | 14.09 |
 | /projects/veridian/ | 430 | 7.36 | 7.22 |
 | /projects/flowrescue-ai/ | 430 | 6.65 | 6.55 |
@@ -84,7 +84,7 @@ Nothing is deployed. To discard: `git checkout main && git branch -D feature/por
 | /projects/terranexus-ai/ | 430 | 12.7 | 12.52 |
 | /projects/liwalink-nexus/ | 430 | 13.49 | 13.28 |
 | /brief/ | 430 | 2.62 | 2.61 |
-| / | 1366 | 9.12 | 5.95 |
+| / | 1366 | 9.12 | 6.05 |
 | /projects/talentgraph/ | 1366 | 11.25 | 10.81 |
 | /projects/veridian/ | 1366 | 5.96 | 5.6 |
 | /projects/flowrescue-ai/ | 1366 | 5.72 | 5.4 |
@@ -92,7 +92,7 @@ Nothing is deployed. To discard: `git checkout main && git branch -D feature/por
 | /projects/terranexus-ai/ | 1366 | 10.84 | 10.38 |
 | /projects/liwalink-nexus/ | 1366 | 11.12 | 10.62 |
 | /brief/ | 1366 | 1.94 | 1.86 |
-| / | 1440 | 8.35 | 5.19 |
+| / | 1440 | 8.35 | 5.3 |
 | /projects/talentgraph/ | 1440 | 9.76 | 9.37 |
 | /projects/veridian/ | 1440 | 5.22 | 4.89 |
 | /projects/flowrescue-ai/ | 1440 | 4.92 | 4.63 |
@@ -100,7 +100,7 @@ Nothing is deployed. To discard: `git checkout main && git branch -D feature/por
 | /projects/terranexus-ai/ | 1440 | 9.41 | 8.99 |
 | /projects/liwalink-nexus/ | 1440 | 9.64 | 9.21 |
 | /brief/ | 1440 | 1.67 | 1.6 |
-| / | 1920 | 7.81 | 4.55 |
+| / | 1920 | 7.81 | 4.64 |
 | /projects/talentgraph/ | 1920 | 8.2 | 7.86 |
 | /projects/veridian/ | 1920 | 4.41 | 4.11 |
 | /projects/flowrescue-ai/ | 1920 | 4.11 | 3.89 |
@@ -111,12 +111,12 @@ Nothing is deployed. To discard: `git checkout main && git branch -D feature/por
 
 # Home first screen
 
-| Width | Hero height 7.0 | Hero height 7.1 | Hero share of viewport 7.1 |
+| Viewport | Hero 7.0 | Hero 7.1 | Share 7.1 |
 |---|---:|---:|---:|
-| 320×700 | 644 px | 481 px | 69% |
-| 375×812 | 747 px | 509 px | 63% |
-| 390×844 | 776 px | 494 px | 59% |
-| 430×932 | 857 px | 462 px | 50% |
+| 320×700 | 644 px | 530 px | 76% |
+| 375×812 | 747 px | 558 px | 69% |
+| 390×844 | 776 px | 543 px | 64% |
+| 430×932 | 857 px | 511 px | 55% |
 | 1366×768 | 768 px | 508 px | 66% |
 | 1440×900 | 900 px | 561 px | 62% |
 | 1920×1080 | 1080 px | 607 px | 56% |
