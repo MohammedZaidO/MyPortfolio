@@ -56,8 +56,7 @@ test.describe("selected work", () => {
     await expect(page.locator("#p-veridian .ex-proof strong")).toHaveText("34 / 34");
     await expect(page.locator("#p-flowrescue-ai .ex-proof strong")).toHaveText("1 × 200, 3 × 409");
     await expect(page.locator("#p-apex-engine .ex-proof strong")).toHaveText("30.73 ms");
-    await expect(page.locator("#p-ava .ex-proof strong")).toHaveText("19 / 20");
-    await expect(page.locator("#p-ava .ex-proof .prov")).toHaveText("Synthetic");
+    await expect(page.locator("#p-ava .ex-proof strong")).toHaveCount(0);
     await expect(page.locator("#p-aivaiter .ex-proof strong")).toHaveCount(0);
   });
   for (const via of ["visual", "details", "keyboard"]) test(`detail room opens from the ${via}, closes and returns focus`, async ({ page }) => {
