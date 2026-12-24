@@ -93,7 +93,11 @@
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = $("h3", r).textContent;
       b.setAttribute("aria-pressed", String(i === 0)); b.setAttribute("aria-controls", r.id);
-      b.addEventListener("click", () => list.scrollTo({ left: r.offsetLeft - rows[0].offsetLeft, behavior: motionOK() ? "smooth" : "auto" }));
+      b.addEventListener("click", () => {
+        const behavior = motionOK() ? "smooth" : "auto";
+        list.scrollTo({ left: r.offsetLeft - rows[0].offsetLeft, behavior });
+        if (list.getBoundingClientRect().bottom > innerHeight) list.scrollIntoView({ block: "nearest", behavior });
+      });
       pick.append(b); return b;
     });
     let raf = 0;
