@@ -12,7 +12,7 @@
   /* hero: the lineage draws once, three packets travel the wire, the nearest stage lights up */
   const hero = $(".hero"), lin = $(".lineage"), wire = $("#wire");
   if (lin && wire) {
-    const dots = $$(".pk circle", lin), stages = $$(".lbl [data-stage]", lin), xs = [30, 330, 560, 1030], len = wire.getTotalLength();
+    const dots = $$(".pk circle", lin), stages = $$(".lbl [data-stage]", lin), xs = [0, 288, 493, 952], len = wire.getTotalLength();
     let running = 0;
     const travel = (dot, delay, dur = 2600) => new Promise(res => {
       if (!motionOK()) return res();
@@ -37,10 +37,11 @@
     if (fine.matches) {
       svg.addEventListener("pointermove", e => {
         const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1200;
-        let n = 0; xs.forEach((v, i) => { if (x >= v - 40) n = i; }); light(n);
+        let n = 0; xs.forEach((v, i) => { if (x >= v) n = i; }); light(n);
       }, { passive: true });
       svg.addEventListener("pointerleave", () => light(-1));
-      svg.addEventListener("pointerenter", () => { if (!running) travel(dots[0], 0, 1800); });
+      let extra = 0;
+      svg.addEventListener("pointerenter", () => { if (!running && extra < 3) { extra++; travel(dots[0], 0, 1800); } });
       if (motionOK()) hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--lx", `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`); hero.style.setProperty("--ly", `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`); }, { passive: true });
     }
   }
@@ -53,11 +54,14 @@
 
   /* detail rooms: the project visual travels into the dialog and back */
   let origin = null;
+  let busy = null;
   const vt = (fn, from, to) => {
+    if (busy) busy.skipTransition();
     if (!document.startViewTransition || !motionOK() || !from) return fn();
     from.style.viewTransitionName = "ex-art";
-    const t = document.startViewTransition(() => { from.style.viewTransitionName = ""; fn(); const el = to(); if (el) el.style.viewTransitionName = "ex-art"; });
-    t.finished.finally(() => { const el = to(); if (el) el.style.viewTransitionName = ""; });
+    const t = busy = document.startViewTransition(() => { from.style.viewTransitionName = ""; fn(); const el = to(); if (el) el.style.viewTransitionName = "ex-art"; });
+    t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {});
+    t.finished.catch(() => {}).finally(() => { const el = to(); if (el) el.style.viewTransitionName = ""; if (busy === t) busy = null; });
   };
   const openRoom = btn => {
     const ex = btn.closest(".ex"), dlg = $(".room", ex), art = $(".ex-vis .ex-zoom", ex);
@@ -70,7 +74,9 @@
   };
   const closeRoom = dlg => {
     const ex = dlg.closest(".ex");
-    vt(() => { dlg.close(); origin?.focus({ preventScroll: true }); }, $(".room-art .ex-zoom", dlg), () => $(".ex-vis .ex-zoom", ex));
+    const back = origin;
+    vt(() => { dlg.close(); back?.focus({ preventScroll: true }); }, $(".room-art .ex-zoom", dlg), () => $(".ex-vis .ex-zoom", ex));
+    requestAnimationFrame(() => { if (!dlg.open && document.activeElement === document.body) back?.focus({ preventScroll: true }); });
   };
   $$("[data-open]").forEach(b => b.addEventListener("click", () => openRoom(b)));
   $$(".room").forEach(d => {

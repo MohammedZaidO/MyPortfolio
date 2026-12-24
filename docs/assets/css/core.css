@@ -132,6 +132,7 @@ main{padding-top:var(--nav-space)}
   .palette-btn{width:38px;padding:0;justify-content:center}
 }
 @media (max-width:520px){.nav-cta{display:none}.nav{gap:8px}}
+@media (max-width:374px){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (prefers-reduced-transparency:reduce){.glass,.nav{background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 
 /* buttons ----------------------------------------------------------------- */
