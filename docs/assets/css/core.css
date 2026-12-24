@@ -222,3 +222,4 @@ dialog::backdrop{background:rgba(5,5,4,.66)}
   .site-header,.site-footer,.skip-link,dialog{display:none!important}
   body{background:#fff;color:#000}
 }
+.site-header>.progress{left:0;right:0;margin-inline:auto;width:calc(min(1180px,100% - 28px) - 56px)}
