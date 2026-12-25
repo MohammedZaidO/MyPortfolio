@@ -51,7 +51,7 @@
   }
 
   gsap.registerPlugin(ScrollTrigger);
-  root.classList.add('pin-on');
+  root.classList.add('pin-on', 'motion');
 
   let lenis = null;
   if (window.Lenis) {
@@ -98,6 +98,7 @@
   gsap.to('.hero-in', { y: 120, opacity: 0.15, scrollTrigger: heroScroll });
   gsap.to('.blobs', { scale: 1.35, opacity: 0.35, scrollTrigger: heroScroll });
 
+  const later = [() => {
   const mq = gsap.to('.mq-track', { xPercent: -50, duration: 30, ease: 'none', repeat: -1 });
   ScrollTrigger.create({
     trigger: '.marquee', start: 'top bottom', end: 'bottom top',
@@ -110,7 +111,17 @@
     }
   });
 
-  gsap.fromTo('.statement .w', { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  const ws = st.querySelectorAll('.w');
+  let lit = -1;
+  ScrollTrigger.create({
+    trigger: '.statement', start: 'top 80%', end: 'bottom 45%',
+    onUpdate: s => {
+      const n = Math.round(s.progress * ws.length);
+      if (n === lit) return;
+      lit = n;
+      ws.forEach((w, i) => w.classList.toggle('lit', i < n));
+    }
+  });
   gsap.from('.stat', { y: 60, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.stats', start: 'top 85%' } });
   document.querySelectorAll('[data-count]').forEach(el => {
     const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suffix = el.dataset.suffix || '';
@@ -122,6 +133,7 @@
 
   gsap.from('.w-title', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.w-head', start: 'top 80%' } });
 
+  }, () => {
   const work = document.querySelector('.work');
   const panels = gsap.utils.toArray('.panel');
   const count = document.querySelector('.w-count b');
@@ -153,7 +165,16 @@
         gsap.from(p.querySelector('.p-shot'), { rotate: 4, scale: 0.86, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left 85%' } });
       }
     });
-    return () => root.classList.remove('pin-on');
+    const pin = document.querySelector('.w-pin');
+    const onFocus = e => {
+      const p = e.target.closest('.panel');
+      if (!p) return;
+      pin.scrollLeft = 0;
+      const y = tween.scrollTrigger.start + Math.min(p.offsetLeft, dist());
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
+    };
+    track.addEventListener('focusin', onFocus);
+    return () => { track.removeEventListener('focusin', onFocus); root.classList.remove('pin-on'); };
   });
   mm.add('(max-width: 1023px)', () => {
     root.classList.remove('pin-on');
@@ -169,6 +190,10 @@
   gsap.utils.toArray('.j-list li').forEach(li => gsap.from(li, { x: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 85%' } }));
   gsap.from('.c-title', { yPercent: 40, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 75%' } });
   gsap.from('.c-actions > *', { y: 30, opacity: 0, duration: 1, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.c-actions', start: 'top 90%' } });
+
+  }];
+  const run = () => { const f = later.shift(); if (f) { f(); setTimeout(run, 0); } else ScrollTrigger.refresh(); };
+  requestAnimationFrame(() => setTimeout(run, 0));
 
   if (fine) {
     root.classList.add('has-cursor');
