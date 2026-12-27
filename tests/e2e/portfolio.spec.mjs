@@ -61,39 +61,40 @@ test("axe · light theme has no serious violations on any page", async ({ page }
   }
 });
 
-test("mobile menu opens, traps nothing, and closes on link click", async ({ page }) => {
+test("mobile menu opens, closes on link click and on Escape", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("./");
-  const toggle = page.locator(".menu-toggle");
+  const toggle = page.locator(".menu-btn");
   await expect(toggle).toBeVisible();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await page.locator('#site-menu a[href="#about"]').click();
+  await page.locator('#nav-menu a[href="#about"]').click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("#about")).toBeInViewport({ ratio: 0.05 });
+  await page.mouse.wheel(0, -300);
+  await expect(toggle).toBeInViewport();
   await toggle.click();
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toBeFocused();
 });
 
-test("mobile menu keeps keyboard focus inside while open", async ({ page }) => {
+test("mobile menu links follow the button in keyboard order", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.locator(".menu-toggle").focus();
+  await page.locator(".menu-btn").focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#site-menu a").first()).toBeFocused();
-  const n = await page.locator("#site-menu a").count();
-  for (let i = 1; i < n; i++) await page.keyboard.press("Tab");
-  await expect(page.locator("#site-menu a").last()).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(page.locator(".menu-toggle")).toBeFocused();
+  await expect(page.locator("#nav-menu a")).toHaveCount(4);
+  await page.locator("#nav-menu a").first().focus();
+  for (let i = 1; i < 4; i++) await page.keyboard.press("Tab");
+  await expect(page.locator("#nav-menu a").last()).toBeFocused();
 });
 
-test("menu duplicates of social links stay hidden when header icons are visible", async ({ page }) => {
-  await page.setViewportSize({ width: 768, height: 900 });
+test("desktop shows the section links and hides the menu button", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("./");
-  await page.locator(".menu-toggle").click();
-  await expect(page.locator("#site-menu .menu-only").first()).toBeHidden();
+  await expect(page.locator(".menu-btn")).toBeHidden();
+  await expect(page.locator("#nav-menu a").first()).toBeVisible();
 });
 
 test("reduced motion: content is visible without animation", async ({ browser }) => {

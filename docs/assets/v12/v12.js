@@ -18,12 +18,25 @@
 
   const nav = document.querySelector('.nav');
   const progress = document.querySelector('.progress i');
+  const menuBtn = document.querySelector('.menu-btn');
+  const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+  const links = [...nav.querySelectorAll('ul a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(l => l.hash === '#' + e.target.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(l => { const t = document.querySelector(l.hash); if (t) spy.observe(t); });
+
   let lastY = 0;
   const onScroll = y => {
     const max = root.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     nav.classList.toggle('solid', y > 24);
-    nav.classList.toggle('hide', y > lastY && y > 480);
+    nav.classList.toggle('hide', !nav.classList.contains('open') && y > lastY && y > 480);
     lastY = y;
   };
 
@@ -153,7 +166,7 @@
     const ring = cur.querySelector('.c-ring'), ringText = ring.querySelector('b');
     const dx = gsap.quickTo('.c-dot', 'x', { duration: 0.08 }), dy = gsap.quickTo('.c-dot', 'y', { duration: 0.08 });
     const rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
-    addEventListener('pointermove', e => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
+    addEventListener('pointermove', e => { cur.classList.add('live'); dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
     document.addEventListener('pointerover', e => {
       const v = e.target.closest('[data-cursor]'), l = e.target.closest('a, button');
       cur.classList.toggle('view', !!v);
