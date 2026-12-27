@@ -100,11 +100,12 @@
   const toc = $$(".toc a");
   if (toc.length && "IntersectionObserver" in window) {
     const map = new Map(toc.map(a => [document.getElementById(a.hash.slice(1)), a]).filter(([s]) => s));
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      toc.forEach(a => { a.classList.remove("active"); a.removeAttribute("aria-current"); });
-      const a = map.get(e.target); if (a) { a.classList.add("active"); a.setAttribute("aria-current", "location"); }
-    }), { rootMargin: "-30% 0px -60% 0px" });
+    const set = a => { toc.forEach(x => { x.classList.remove("active"); x.removeAttribute("aria-current"); }); if (a) { a.classList.add("active"); a.setAttribute("aria-current", "location"); } };
+    // near the end the last short sections never reach the band, so the lowest one in view wins
+    const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const endPick = () => set([...map].filter(([s]) => s.getBoundingClientRect().top < innerHeight * .7).pop()?.[1]);
+    const io = new IntersectionObserver(es => { if (atEnd()) return endPick(); es.forEach(e => { if (e.isIntersecting) set(map.get(e.target)); }); }, { rootMargin: "-30% 0px -60% 0px" });
     map.forEach((_, s) => io.observe(s));
+    addEventListener("scroll", () => { if (atEnd()) endPick(); }, { passive: true });
   }
 })();

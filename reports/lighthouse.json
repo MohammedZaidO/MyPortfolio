@@ -3,13 +3,13 @@
     "categories": {
       "page": "/",
       "formFactor": "mobile",
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.7 s",
-      "cls": "0",
-      "tbt": "20 ms",
+      "lcp": "1.8 s",
+      "cls": "0.01",
+      "tbt": "0 ms",
       "fcp": "1.2 s"
     },
     "failing": [
@@ -39,9 +39,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.1 s",
+      "lcp": "2.0 s",
       "cls": "0.006",
-      "tbt": "30 ms",
+      "tbt": "0 ms",
       "fcp": "1.5 s"
     },
     "failing": []
@@ -54,9 +54,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
+      "lcp": "2.1 s",
       "cls": "0.006",
-      "tbt": "30 ms",
+      "tbt": "0 ms",
       "fcp": "1.4 s"
     },
     "failing": []
@@ -65,13 +65,13 @@
     "categories": {
       "page": "/projects/flowrescue-ai/",
       "formFactor": "mobile",
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.8 s",
+      "lcp": "1.7 s",
       "cls": "0.006",
-      "tbt": "80 ms",
+      "tbt": "0 ms",
       "fcp": "1.4 s"
     },
     "failing": []
@@ -86,7 +86,7 @@
       "seo": 100,
       "lcp": "1.8 s",
       "cls": "0.005",
-      "tbt": "20 ms",
+      "tbt": "10 ms",
       "fcp": "1.4 s"
     },
     "failing": []
@@ -100,9 +100,9 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "2.0 s",
-      "cls": "0.006",
-      "tbt": "80 ms",
-      "fcp": "1.5 s"
+      "cls": "0",
+      "tbt": "70 ms",
+      "fcp": "1.4 s"
     },
     "failing": []
   },
@@ -116,8 +116,8 @@
       "seo": 100,
       "lcp": "2.0 s",
       "cls": "0.006",
-      "tbt": "0 ms",
-      "fcp": "1.4 s"
+      "tbt": "80 ms",
+      "fcp": "1.5 s"
     },
     "failing": []
   },
@@ -147,7 +147,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.4 s",
-      "cls": "0.008",
+      "cls": "0.007",
       "tbt": "0 ms",
       "fcp": "0.3 s"
     },
@@ -215,7 +215,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.4 s",
-      "cls": "0.002",
+      "cls": "0.001",
       "tbt": "0 ms",
       "fcp": "0.3 s"
     },
@@ -249,9 +249,9 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.5 s",
-      "cls": "0.011",
+      "cls": "0.014",
       "tbt": "0 ms",
-      "fcp": "0.3 s"
+      "fcp": "0.4 s"
     },
     "failing": [
       "label-content-name-mismatch"

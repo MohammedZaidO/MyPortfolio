@@ -228,7 +228,7 @@ test.describe("case-study regressions", () => {
   test("palette has a tappable close button and a touch entry point at 390 px", async ({ browser }) => {
     const ctx = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage();
-    await page.goto("./");
+    await page.goto("projects/talentgraph/");
     const btn = page.locator(".palette-btn");
     await expect(btn).toBeVisible();
     await btn.tap();

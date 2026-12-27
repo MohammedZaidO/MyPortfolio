@@ -2,7 +2,7 @@
 .cs-terminal .cs-hero,.cs-terminal .lab{--bg:#0b0d07;--bg-2:#10130a;--surface:#151a0d;--surface-2:#1b2111;--ink:#eef3df;--ink-2:#c3cbb0;--ink-3:#97a083;--line:rgba(220,240,180,.1);--line-2:rgba(220,240,180,.17);--line-3:rgba(220,240,180,.3);--c:#c9f35c;--accent:#c9f35c;--accent-ink:#141806;color-scheme:dark}
 .cs-terminal .cs-hero{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 40px,var(--bg);color:var(--ink);border:1px solid var(--line-2);padding:clamp(20px,3vw,40px);margin-top:18px}
 .cs-terminal .cs-hero .lead{color:var(--ink-2)}
-.cs-terminal .cs-hero h1{font:500 clamp(40px,5.6vw,80px)/1 var(--mono);letter-spacing:-.05em;text-transform:uppercase}
+.cs-terminal .cs-hero h1{font:500 clamp(30px,3.5vw,54px)/1.05 var(--mono);letter-spacing:-.05em;text-transform:uppercase}
 .cs-terminal .cs-hero h1::after{content:"";display:inline-block;width:.5em;height:.82em;background:var(--c);margin-left:.12em;vertical-align:-.06em}
 .cs-terminal .cs-issue{border-bottom-color:var(--line-3)}
 .cs-terminal .cs-issue .status{color:var(--c)}
@@ -20,7 +20,7 @@
 .ticker b{font-size:clamp(15px,1.5vw,20px);font-weight:600;color:var(--c);letter-spacing:-.02em;overflow-wrap:anywhere}
 .ticker i{font-style:normal;font-size:10px;color:var(--ink-3)}
 /* function-key headings */
-.cs-terminal .prose h2{font:600 clamp(24px,2.4vw,32px)/1.15 var(--sans);letter-spacing:-.025em;align-items:center}
+.cs-terminal .prose h2{font:600 clamp(22px,2.1vw,30px)/1.15 var(--sans);letter-spacing:-.025em;align-items:center}
 .cs-terminal .prose h2 .h-n,.cs-terminal .toc a span{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:24px;padding:0 6px;border:1px solid var(--line-3);border-bottom-width:2px;border-radius:3px;font:600 11px var(--mono);color:var(--ink-2);letter-spacing:0}
 .cs-terminal .prose h2 .h-n::before,.cs-terminal .toc a span::before{content:"F"}
 .cs-terminal .toc a{grid-template-columns:48px 1fr;align-items:center}

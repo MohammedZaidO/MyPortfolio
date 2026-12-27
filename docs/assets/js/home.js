@@ -36,7 +36,7 @@
     const light = n => { lin.classList.toggle("focus", n >= 0); stages.forEach((g, i) => g.classList.toggle("on", i === n)); };
     if (fine.matches) {
       svg.addEventListener("pointermove", e => {
-        const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1200;
+        const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
         let n = 0; xs.forEach((v, i) => { if (x >= v) n = i; }); light(n);
       }, { passive: true });
       svg.addEventListener("pointerleave", () => light(-1));
@@ -93,7 +93,11 @@
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = $("h3", r).textContent;
       b.setAttribute("aria-pressed", String(i === 0)); b.setAttribute("aria-controls", r.id);
-      b.addEventListener("click", () => list.scrollTo({ left: r.offsetLeft - rows[0].offsetLeft, behavior: motionOK() ? "smooth" : "auto" }));
+      b.addEventListener("click", () => {
+        const behavior = motionOK() ? "smooth" : "auto";
+        list.scrollTo({ left: r.offsetLeft - rows[0].offsetLeft, behavior });
+        if (list.getBoundingClientRect().bottom > innerHeight) list.scrollIntoView({ block: "nearest", behavior });
+      });
       pick.append(b); return b;
     });
     let raf = 0;
