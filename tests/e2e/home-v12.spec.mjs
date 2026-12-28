@@ -145,7 +145,7 @@ test.describe("navigation", () => {
   test("numbered section links and the indicator follows the section", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("./");
-    expect(await page.locator("#nav-menu a").allTextContents()).toEqual(["01About", "02Work", "04Journey", "05Contact"]);
+    expect(await page.locator("#nav-menu a").allTextContents()).toEqual(["01About", "02Work", "03Skills", "05Journey", "06Contact"]);
     await page.locator("#journey").scrollIntoViewIfNeeded();
     await expect(page.locator('#nav-menu a[href="#journey"]')).toHaveAttribute("aria-current", "true");
   });
@@ -246,7 +246,7 @@ test.describe("budgets and privacy", () => {
     await expect(page.locator("#contact").getByRole("link", { name: /60-second brief/i })).toHaveCount(1);
   });
   test("home page stays compact", async ({ page }) => {
-    for (const [w, h, max] of [[1440, 900, 11], [390, 844, 16]]) { await page.setViewportSize({ width: w, height: h }); await page.goto("./"); expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(max); }
+    for (const [w, h, max] of [[1440, 900, 12], [390, 844, 17]]) { await page.setViewportSize({ width: w, height: h }); await page.goto("./"); expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(max); }
   });
 });
 
@@ -279,5 +279,18 @@ test.describe("project scenes", () => {
     }
     await scenes.first().scrollIntoViewIfNeeded();
     await expect(scenes.first()).toHaveClass(/run/);
+  });
+});
+
+test.describe("skills trace", () => {
+  test("picking a skill highlights only the projects that use it", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.getByRole("button", { name: /^Python/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".sk-proj li.on")).toHaveCount(6);
+    await page.getByRole("button", { name: /^OR-Tools/ }).click();
+    await expect(page.getByRole("button", { name: /^Python/ })).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".sk-name")).toHaveText("OR-Tools");
+    await expect(page.locator(".sk-cnt")).toHaveText("Used in 2 of 11 projects");
+    expect(await page.locator(".sk-proj li.on").allTextContents()).toEqual(["FlowRescue AI", "LiwaLink Nexus"]);
   });
 });

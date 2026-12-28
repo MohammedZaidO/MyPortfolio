@@ -340,3 +340,21 @@
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('run', e.isIntersecting)), { rootMargin: '80px 0px' });
   sc.forEach(s => io.observe(s));
 })();
+
+(() => {
+  const out = document.querySelector('.sk-out');
+  if (!out) return;
+  const btns = [...document.querySelectorAll('.sk')], rows = [...out.querySelectorAll('.sk-proj li')];
+  const name = out.querySelector('.sk-name'), cnt = out.querySelector('.sk-cnt'), meter = out.querySelector('.sk-meter b');
+  const show = b => {
+    const ks = b.dataset.p.split(' ');
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    rows.forEach(r => r.classList.toggle('on', ks.includes(r.dataset.k)));
+    out.classList.add('sel');
+    name.textContent = b.firstChild.textContent;
+    cnt.textContent = `Used in ${ks.length} of ${rows.length} projects`;
+    meter.style.setProperty('--f', ks.length / rows.length);
+  };
+  btns.forEach(b => b.addEventListener('click', () => show(b)));
+  if (btns[0]) show(btns[0]);
+})();

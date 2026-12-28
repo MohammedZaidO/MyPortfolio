@@ -84,9 +84,9 @@ test("mobile menu links follow the button in keyboard order", async ({ page }) =
   await page.goto("./");
   await page.locator(".menu-btn").focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#nav-menu a")).toHaveCount(4);
+  await expect(page.locator("#nav-menu a")).toHaveCount(5);
   await page.locator("#nav-menu a").first().focus();
-  for (let i = 1; i < 4; i++) await page.keyboard.press("Tab");
+  for (let i = 1; i < 5; i++) await page.keyboard.press("Tab");
   await expect(page.locator("#nav-menu a").last()).toBeFocused();
 });
 
