@@ -176,6 +176,14 @@
     rise('.c-card > :not(.c-light)', '.c-card', { stagger: 0.07 });
     gsap.fromTo('.c-card', { clipPath: 'inset(7% 6% 0% 6% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 95%', end: 'top 35%', scrub: true } });
     rise('.rail-top > *', '.rail', { y: 24 });
+    const fmk = document.querySelector('.foot-mark');
+    if (fmk) {
+      const dot = fmk.querySelector('span');
+      fmk.textContent = '';
+      [...'Mohammed Zaid'].forEach(ch => { const s = document.createElement('span'); s.className = 'fm'; s.textContent = ch === ' ' ? '\u00a0' : ch; fmk.appendChild(s); });
+      dot.classList.add('fm'); fmk.appendChild(dot);
+      gsap.from(fmk.children, { yPercent: 105, stagger: 0.025, ease: 'none', scrollTrigger: { trigger: fmk, start: 'top bottom', end: 'bottom 92%', scrub: 0.6 } });
+    }
     gsap.from('.rail-track', { x: 160, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.rail', start: 'top 85%' } });
     ScrollTrigger.refresh();
   };
@@ -256,12 +264,12 @@
   const render = () => {
     x += (target - x) * 0.09;
     if (!drag && Math.abs(target - x) < 0.05) x = target;
-    const half = W / 2, base = (cw - iw) / 2, arc = Math.min(cw, 1600) * 0.28;
+    const half = W / 2, base = (cw - iw) / 2, narrow = cw < 700, arc = Math.min(cw, 1600) * (narrow ? 0.14 : 0.28), rot = narrow ? 7 : 14;
     let best = 0, bd = Infinity;
     for (let i = 0; i < items.length; i++) {
       const w = ((i * step + x + half) % W + W) % W - half;
       const d = w / cw, ad = Math.min(Math.abs(d), 1.2);
-      items[i].style.transform = `translate3d(${base + w}px,${d * d * arc}px,0) rotate(${d * 14}deg) scale(${1 - ad * 0.08})`;
+      items[i].style.transform = `translate3d(${base + w}px,${d * d * arc}px,0) rotate(${d * rot}deg) scale(${1 - ad * 0.08})`;
       if (imgs[i]) imgs[i].style.transform = `translateX(${-d * 36}px)`;
       if (Math.abs(w) < bd) { bd = Math.abs(w); best = i; }
     }
