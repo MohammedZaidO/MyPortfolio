@@ -293,4 +293,15 @@ test.describe("skills trace", () => {
     await expect(page.locator(".sk-cnt")).toHaveText("Used in 2 of 11 projects");
     expect(await page.locator(".sk-proj li.on").allTextContents()).toEqual(["FlowRescue AI", "LiwaLink Nexus"]);
   });
+
+  test("hovering previews a skill without changing the selection", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("./");
+    await page.locator("#skills").scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: /^HiGHS/ }).hover();
+    await expect(page.locator(".sk-name")).toHaveText("HiGHS");
+    await expect(page.getByRole("button", { name: /^Python/ })).toHaveAttribute("aria-pressed", "true");
+    await page.mouse.move(2, 2);
+    await expect(page.locator(".sk-name")).toHaveText("Python");
+  });
 });

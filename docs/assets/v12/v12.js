@@ -346,9 +346,11 @@
   if (!out) return;
   const btns = [...document.querySelectorAll('.sk')], rows = [...out.querySelectorAll('.sk-proj li')];
   const name = out.querySelector('.sk-name'), cnt = out.querySelector('.sk-cnt'), meter = out.querySelector('.sk-meter b');
-  const show = b => {
+  let cur;
+  const show = (b, commit = true) => {
     const ks = b.dataset.p.split(' ');
-    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (commit) { cur = b; btns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+    btns.forEach(x => x.classList.toggle('pv', !commit && x === b));
     rows.forEach(r => r.classList.toggle('on', ks.includes(r.dataset.k)));
     out.classList.add('sel');
     name.textContent = b.firstChild.textContent;
@@ -356,5 +358,9 @@
     meter.style.setProperty('--f', ks.length / rows.length);
   };
   btns.forEach(b => b.addEventListener('click', () => show(b)));
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    btns.forEach(b => b.addEventListener('pointerenter', () => show(b, b === cur)));
+    document.querySelector('.sk-groups').addEventListener('pointerleave', () => cur && show(cur));
+  }
   if (btns[0]) show(btns[0]);
 })();
