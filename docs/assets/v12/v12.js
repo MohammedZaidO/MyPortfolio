@@ -333,3 +333,10 @@
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); } }).observe(rail);
   addEventListener('resize', () => { const k = step ? target / step : 0; measure(); target = x = k * step; cancelAnimationFrame(raf); raf = 0; vis && (raf = requestAnimationFrame(render)); }, { passive: true });
 })();
+
+(() => {
+  const sc = document.querySelectorAll('.p-scene');
+  if (!sc.length || !('IntersectionObserver' in window)) { sc.forEach(s => s.classList.add('run')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('run', e.isIntersecting)), { rootMargin: '80px 0px' });
+  sc.forEach(s => io.observe(s));
+})();
