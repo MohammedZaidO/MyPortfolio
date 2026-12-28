@@ -225,3 +225,9 @@ dialog::backdrop{background:rgba(5,5,4,.66)}
   body{background:#fff;color:#000}
 }
 .site-header>.progress{left:0;right:0;margin-inline:auto;width:calc(min(1040px,100% - 28px) - 56px)}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .4s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vtIn .7s cubic-bezier(.7,0,.2,1) both}
+@keyframes vtOut{to{opacity:.4;transform:translateY(-3%) scale(.985)}}
+@keyframes vtIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

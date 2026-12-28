@@ -68,6 +68,7 @@
   let lenis = null;
   if (window.Lenis) {
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -81,7 +82,18 @@
   }
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => onScroll(s.scroll()) });
 
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  let introDelay = 0;
+  const ld = document.querySelector('.loader');
+  if (root.classList.contains('intro') && ld) {
+    introDelay = 1.1;
+    const o = { v: 0 }, ln = ld.querySelector('.ld-n');
+    gsap.timeline({ onComplete: () => { root.classList.remove('intro'); try { sessionStorage.setItem('mz-intro', '1'); } catch (e) {} } })
+      .to(o, { v: 100, duration: 0.9, ease: 'power2.inOut', onUpdate: () => { ln.textContent = String(Math.round(o.v)).padStart(3, '0'); } }, 0)
+      .to('.ld-bar', { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, 0)
+      .from('.ld-name, .ld-top', { yPercent: 40, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0)
+      .to(ld, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.8, ease: 'expo.inOut' }, 0.95);
+  }
+  const intro = gsap.timeline({ delay: introDelay, defaults: { ease: 'expo.out' } });
   intro.from('.h-line .ch', { yPercent: 110, duration: 1.1, stagger: 0.03 }, 0.1)
     .from('.eyebrow, .h-role, .h-lede, .h-cta > *', { y: 22, opacity: 0, duration: 0.9, stagger: 0.06 }, 0.45)
     .from('.h-status', { opacity: 0, duration: 1 }, 0.3)
@@ -128,11 +140,17 @@
     document.querySelectorAll('.s-head').forEach(h => rise(h.querySelectorAll('.s-k, .s-title, .legend'), h));
     rise('.stat', '.stats');
     document.querySelectorAll('[data-count]').forEach(el => {
-      const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suffix = el.dataset.suffix || '';
-      const fmt = v => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suffix;
-      const o = { v: 0 };
-      el.innerHTML = fmt(0);
-      ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: () => { el.innerHTML = fmt(o.v); } }) });
+      const txt = el.textContent.trim(), sr = document.createElement('span'), odo = document.createElement('span');
+      sr.className = 'sr'; sr.textContent = txt;
+      odo.className = 'odo'; odo.setAttribute('aria-hidden', 'true');
+      [...txt].forEach((ch, k) => {
+        const c = document.createElement('i');
+        if (/\d/.test(ch)) { c.className = 'od'; c.style.setProperty('--d', ch); c.style.setProperty('--k', k); }
+        else { c.className = 'os'; c.dataset.c = ch === ' ' ? '\u00a0' : ch; }
+        odo.appendChild(c);
+      });
+      el.textContent = ''; el.append(sr, odo);
+      ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => el.classList.add('go') });
     });
 
     const panels = gsap.utils.toArray('.panel');
@@ -156,6 +174,9 @@
     gsap.fromTo(jl, { '--jp': 0 }, { '--jp': 1, ease: 'none', scrollTrigger: { trigger: jl, start: 'top 80%', end: 'bottom 60%', scrub: true } });
     rise('.j-list li', jl, { stagger: 0.12 });
     rise('.c-card > :not(.c-light)', '.c-card', { stagger: 0.07 });
+    gsap.fromTo('.c-card', { clipPath: 'inset(7% 6% 0% 6% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 95%', end: 'top 35%', scrub: true } });
+    rise('.rail-top > *', '.rail', { y: 24 });
+    gsap.from('.rail-track', { x: 160, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.rail', start: 'top 85%' } });
     ScrollTrigger.refresh();
   };
   requestAnimationFrame(() => setTimeout(later, 0));
@@ -204,4 +225,103 @@
   };
   new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on) { size(); raf = requestAnimationFrame(draw); } }).observe(cv);
   addEventListener('resize', () => on && size(), { passive: true });
+})();
+
+(() => {
+  const rail = document.querySelector('.rail');
+  if (!rail) return;
+  const track = rail.querySelector('.rail-track'), num = rail.querySelector('.rail-n');
+  const orig = [...track.children], n = orig.length, btns = rail.querySelectorAll('.rail-b');
+  const setNum = i => { num.textContent = String(i + 1).padStart(2, '0'); };
+  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const w = () => orig[0].offsetWidth + gap();
+    btns.forEach(b => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.dir * w() })));
+    track.addEventListener('scroll', () => setNum(Math.min(n - 1, Math.round(track.scrollLeft / w()))), { passive: true });
+    return;
+  }
+
+  orig.forEach(li => {
+    const c = li.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; });
+    track.appendChild(c);
+  });
+  rail.classList.add('rail-on');
+  const items = [...track.children], imgs = items.map(li => li.querySelector('.rc-shot img'));
+  let iw = 0, step = 0, W = 0, cw = 0, x = 0, target = 0, raf = 0, vis = false, drag = null, moved = 0, vel = 0, snapT = 0, cur = -1;
+
+  const measure = () => { iw = items[0].offsetWidth; step = iw + gap(); W = step * items.length; cw = track.clientWidth; };
+  const render = () => {
+    x += (target - x) * 0.09;
+    if (!drag && Math.abs(target - x) < 0.05) x = target;
+    const half = W / 2, base = (cw - iw) / 2, arc = Math.min(cw, 1600) * 0.28;
+    let best = 0, bd = Infinity;
+    for (let i = 0; i < items.length; i++) {
+      const w = ((i * step + x + half) % W + W) % W - half;
+      const d = w / cw, ad = Math.min(Math.abs(d), 1.2);
+      items[i].style.transform = `translate3d(${base + w}px,${d * d * arc}px,0) rotate(${d * 14}deg) scale(${1 - ad * 0.08})`;
+      if (imgs[i]) imgs[i].style.transform = `translateX(${-d * 36}px)`;
+      if (Math.abs(w) < bd) { bd = Math.abs(w); best = i; }
+    }
+    if (best !== cur) { cur = best; setNum(best % n); items.forEach((li, i) => li.classList.toggle('on', i === best)); }
+    raf = vis && (drag || x !== target) ? requestAnimationFrame(render) : 0;
+  };
+  const kick = () => { if (!raf && vis) raf = requestAnimationFrame(render); };
+  const snap = () => { target = Math.round(target / step) * step; kick(); };
+  const go = dir => { target = Math.round(target / step) * step - dir * step; kick(); };
+
+  btns.forEach(b => b.addEventListener('click', () => go(+b.dataset.dir)));
+  rail.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  track.addEventListener('focusin', e => {
+    const i = items.indexOf(e.target.closest('.rc'));
+    if (i < 0) return;
+    let t = -i * step;
+    t += Math.round((target - t) / W) * W;
+    target = t; kick();
+  });
+  track.addEventListener('dragstart', e => e.preventDefault());
+  track.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false }; moved = 0; vel = 0;
+  });
+  addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.on) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }
+      drag.on = true; track.classList.add('grab');
+    }
+    drag.x = e.clientX; moved += Math.abs(dx); vel = dx;
+    target += dx * 1.15; kick();
+  }, { passive: true });
+  const up = () => {
+    if (!drag) return;
+    const was = drag.on; drag = null; track.classList.remove('grab');
+    if (was) { target += vel * 10; snap(); }
+  };
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+  track.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  track.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || !window.__lenis) return;
+    e.preventDefault();
+    window.__lenis.scrollTo(a.getAttribute('href'), { duration: 1.3, offset: -8 });
+  });
+  track.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    target -= e.deltaX; kick();
+    clearTimeout(snapT); snapT = setTimeout(snap, 140);
+  }, { passive: false });
+
+  measure();
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); } }).observe(rail);
+  addEventListener('resize', () => { const k = step ? target / step : 0; measure(); target = x = k * step; cancelAnimationFrame(raf); raf = 0; vis && (raf = requestAnimationFrame(render)); }, { passive: true });
 })();
