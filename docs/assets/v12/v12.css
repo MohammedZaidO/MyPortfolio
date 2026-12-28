@@ -140,6 +140,12 @@ html:not(.motion) .rot>span:first-child{transform:none;opacity:1}
 .orb-stage button:hover{color:var(--ink)}
 .orb-stage button[aria-pressed=true]{color:var(--acc-ink);background:var(--acc)}
 .orb.no-gl canvas,.orb.no-gl .orb-stage{display:none}
+.orb-view{cursor:grab}.orb-view.grab{cursor:grabbing}
+.orb-hud{grid-area:1/1;align-self:end;z-index:1;display:flex;gap:14px;margin:0 40px 22px;font:500 14px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.orb-hud b{font-weight:500;color:var(--ink)}
+.orb-hud em{margin-left:auto;font-style:normal}
+.orb.no-gl .orb-hud{display:none}
+@media (pointer:coarse){.orb-hud em{display:none}}
 
 /* console */
 .console-stage{perspective:1600px;padding-bottom:clamp(64px,10vh,112px)}
@@ -336,8 +342,11 @@ html:not(.motion) .rot>span:first-child{transform:none;opacity:1}
   .stat{min-height:0}
   .stat+.stat{border-left:0;border-top:1px solid var(--line)}
   .stat strong{margin-top:8px}
-  .orb-stage{display:flex;overflow-x:auto;scrollbar-width:none}
-  .orb-stage button{flex:1 0 auto;padding:0 12px;font-size:14px;letter-spacing:0}
+  .orb-stage button{padding:0;font-family:var(--disp);text-transform:none;letter-spacing:0}
+  .orb-hud{margin:0 28px 18px;white-space:nowrap}
+  .orb-hud em{display:none}
 }
 @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.has-cursor .orb-view{cursor:none}
+@media (max-width:400px){.orb-sys{display:none}.orb-top{white-space:nowrap}}
