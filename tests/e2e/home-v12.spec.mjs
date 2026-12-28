@@ -17,7 +17,7 @@ test.describe("first screen", () => {
       await page.goto("./");
       await expect(page.locator("h1")).toHaveAccessibleName("Mohammed Zaid");
       await expect(page.locator(".eyebrow")).toContainText("AI & Data Engineer");
-      for (const n of [/see my work/i, /^github/i, /^linkedin/i]) await expect(page.locator(".h-cta").getByRole("link", { name: n })).toBeInViewport();
+      for (const n of [/message me on linkedin/i, /see my work/i, /^github/i]) await expect(page.locator(".h-cta").getByRole("link", { name: n })).toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     });
   }

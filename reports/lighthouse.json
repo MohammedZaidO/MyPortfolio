@@ -3,29 +3,27 @@
     "categories": {
       "page": "/",
       "formFactor": "mobile",
-      "performance": 99,
+      "performance": 92,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.8 s",
-      "cls": "0.01",
-      "tbt": "0 ms",
-      "fcp": "1.2 s"
+      "lcp": "1.9 s",
+      "cls": "0",
+      "tbt": "340 ms",
+      "fcp": "1.1 s"
     },
-    "failing": [
-      "label-content-name-mismatch"
-    ]
+    "failing": []
   },
   "mobile brief/": {
     "categories": {
       "page": "/brief/",
       "formFactor": "mobile",
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.7 s",
-      "cls": "0",
+      "lcp": "1.8 s",
+      "cls": "0.018",
       "tbt": "0 ms",
       "fcp": "1.4 s"
     },
@@ -39,9 +37,9 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.0 s",
+      "lcp": "2.1 s",
       "cls": "0.006",
-      "tbt": "0 ms",
+      "tbt": "20 ms",
       "fcp": "1.5 s"
     },
     "failing": []
@@ -54,7 +52,7 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "2.1 s",
+      "lcp": "2.0 s",
       "cls": "0.006",
       "tbt": "0 ms",
       "fcp": "1.4 s"
@@ -86,7 +84,7 @@
       "seo": 100,
       "lcp": "1.8 s",
       "cls": "0.005",
-      "tbt": "10 ms",
+      "tbt": "70 ms",
       "fcp": "1.4 s"
     },
     "failing": []
@@ -100,9 +98,9 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "2.0 s",
-      "cls": "0",
-      "tbt": "70 ms",
-      "fcp": "1.4 s"
+      "cls": "0.006",
+      "tbt": "90 ms",
+      "fcp": "1.5 s"
     },
     "failing": []
   },
@@ -116,8 +114,8 @@
       "seo": 100,
       "lcp": "2.0 s",
       "cls": "0.006",
-      "tbt": "80 ms",
-      "fcp": "1.5 s"
+      "tbt": "0 ms",
+      "fcp": "1.4 s"
     },
     "failing": []
   },
@@ -129,14 +127,12 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "0.4 s",
+      "lcp": "0.5 s",
       "cls": "0",
-      "tbt": "0 ms",
+      "tbt": "10 ms",
       "fcp": "0.3 s"
     },
-    "failing": [
-      "label-content-name-mismatch"
-    ]
+    "failing": []
   },
   "desktop brief/": {
     "categories": {
@@ -163,7 +159,7 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "0.6 s",
+      "lcp": "0.5 s",
       "cls": "0.001",
       "tbt": "0 ms",
       "fcp": "0.4 s"
@@ -214,7 +210,7 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "0.4 s",
+      "lcp": "0.5 s",
       "cls": "0.001",
       "tbt": "0 ms",
       "fcp": "0.3 s"
@@ -232,7 +228,7 @@
       "bestPractices": 100,
       "seo": 100,
       "lcp": "0.5 s",
-      "cls": "0.001",
+      "cls": "0",
       "tbt": "0 ms",
       "fcp": "0.3 s"
     },
@@ -251,7 +247,7 @@
       "lcp": "0.5 s",
       "cls": "0.014",
       "tbt": "0 ms",
-      "fcp": "0.4 s"
+      "fcp": "0.3 s"
     },
     "failing": [
       "label-content-name-mismatch"
