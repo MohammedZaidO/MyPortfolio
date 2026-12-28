@@ -246,7 +246,7 @@ test.describe("budgets and privacy", () => {
     await expect(page.locator("#contact").getByRole("link", { name: /60-second brief/i })).toHaveCount(1);
   });
   test("home page stays compact", async ({ page }) => {
-    for (const [w, h, max] of [[1440, 900, 10], [390, 844, 15]]) { await page.setViewportSize({ width: w, height: h }); await page.goto("./"); expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(max); }
+    for (const [w, h, max] of [[1440, 900, 11], [390, 844, 16]]) { await page.setViewportSize({ width: w, height: h }); await page.goto("./"); expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(max); }
   });
 });
 
@@ -265,5 +265,19 @@ test.describe("project index rail", () => {
     await page.getByRole("button", { name: "Previous project" }).click();
     await page.getByRole("button", { name: "Previous project" }).click();
     await expect(page.locator(".rail-n")).toHaveText("06");
+  });
+});
+
+test.describe("project scenes", () => {
+  test("each project card has one decorative looping scene with a caption", async ({ page }) => {
+    await page.goto("./");
+    const scenes = page.locator(".panel .p-scene");
+    await expect(scenes).toHaveCount(6);
+    for (let i = 0; i < 6; i++) {
+      await expect(scenes.nth(i)).toHaveAttribute("aria-hidden", "true");
+      await expect(scenes.nth(i).locator("figcaption")).not.toBeEmpty();
+    }
+    await scenes.first().scrollIntoViewIfNeeded();
+    await expect(scenes.first()).toHaveClass(/run/);
   });
 });
