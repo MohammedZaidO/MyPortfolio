@@ -25,11 +25,12 @@
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preload" href="./assets/v12/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./assets/v12/v12.css">
-<script>try{var t=localStorage.getItem('mz-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<script>try{var t=localStorage.getItem('mz-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('mz-intro'))document.documentElement.classList.add('intro')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mohammed Zaid", "url": "https://mohammedzaido.github.io/MyPortfolio/", "jobTitle": "AI and Data Engineer", "address": {"@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Middlesex University Dubai"}, "sameAs": ["https://github.com/MohammedZaidO", "https://www.linkedin.com/in/mohammedzaidmz/"], "knowsAbout": ["Data engineering", "Analytics engineering", "Applied machine learning", "AI agent governance", "Mathematical optimisation", "PostgreSQL", "Python", "TypeScript"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><div class="ld-top"><span>~/mohammed-zaid</span><span>Loading evidence.log</span></div><div class="ld-row"><span class="ld-name">Mohammed Zaid<span>.</span></span><span class="ld-n">000</span></div><i class="ld-bar"></i></div>
 <div class="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"><b></b></span></div>
 <div class="progress" aria-hidden="true"><i></i></div>
 <header class="nav">
@@ -116,6 +117,17 @@
       <p class="s-k"><span>02</span>Selected work</p>
       <div class="s-main"><h2 class="s-title"><span id="work-h">Six systems,</span> <span class="dim">each built to prove it works.</span></h2><p class="legend" aria-label="Evidence types"><span class="ev" data-ev="rec"><i></i>Recorded run</span><span class="ev" data-ev="bench"><i></i>Controlled local benchmark</span><span class="ev" data-ev="syn"><i></i>Synthetic workload</span></p></div>
     </header>
+    <div class="rail" role="region" aria-label="Project index. Drag, swipe or use the arrow buttons.">
+      <div class="wrap rail-top"><p class="rail-k"><span class="rail-n">01</span> / 06 <span class="rail-hint">· Drag to explore</span></p><p class="rail-ctl"><button type="button" class="rail-b" data-dir="-1" aria-label="Previous project"><span aria-hidden="true">←</span></button><button type="button" class="rail-b" data-dir="1" aria-label="Next project"><span aria-hidden="true">→</span></button></p></div>
+      <ul class="rail-track" data-cursor="Drag">
+      <li class="rc"><a href="#p-talentgraph"><span class="rc-shot"><img src="assets/shots/tg22-lineage-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></span><span class="rc-meta"><span>01</span><span class="ev" data-ev="rec"><i></i>Recorded run</span></span><b>TalentGraph</b><span class="rc-v">137,016 / 137,019 rows inserted</span></a></li>
+      <li class="rc"><a href="#p-veridian"><span class="rc-shot"><img src="assets/shots/veridian-gateway-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></span><span class="rc-meta"><span>02</span><span class="ev" data-ev="syn"><i></i>Synthetic workload</span></span><b>VERIDIAN</b><span class="rc-v">34 / 34 unapproved actions blocked</span></a></li>
+      <li class="rc"><a href="#p-flowrescue-ai"><span class="rc-shot"><img src="assets/v12/img/flowrescue-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></span><span class="rc-meta"><span>03</span><span class="ev" data-ev="bench"><i></i>Controlled local benchmark</span></span><b>FlowRescue AI</b><span class="rc-v">1 × 200, 3 × 409: one approval wins</span></a></li>
+      <li class="rc"><a href="#p-apex-engine"><span class="rc-shot"><img src="assets/shots/apex-terminal-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></span><span class="rc-meta"><span>04</span><span class="ev" data-ev="bench"><i></i>Controlled local benchmark</span></span><b>APEX Engine</b><span class="rc-v">30.73 ms median load of 100,000 bars</span></a></li>
+      <li class="rc"><a href="#p-terranexus-ai"><span class="rc-shot"><img src="assets/shots/terra-hardware-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></span><span class="rc-meta"><span>05</span><span class="ev" data-ev="rec"><i></i>Recorded run</span></span><b>TerraNexus AI</b><span class="rc-v">34 hardware packets, 0 parse errors</span></a></li>
+      <li class="rc"><a href="#p-liwalink-nexus"><span class="rc-shot"><img src="assets/shots/liwa-discover-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></span><span class="rc-meta"><span>06</span><span class="ev" data-ev="syn"><i></i>Synthetic workload</span></span><b>LiwaLink Nexus</b><span class="rc-v">AED 9,247 vs 7,395 producer outcome</span></a></li>
+      </ul>
+    </div>
     <div class="wrap w-list">
       <article class="panel" id="p-talentgraph" aria-labelledby="p0" style="--i:0">
         <div class="p-text">

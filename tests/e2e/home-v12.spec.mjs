@@ -249,3 +249,21 @@ test.describe("budgets and privacy", () => {
     for (const [w, h, max] of [[1440, 900, 10], [390, 844, 15]]) { await page.setViewportSize({ width: w, height: h }); await page.goto("./"); expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(max); }
   });
 });
+
+test.describe("project index rail", () => {
+  test("lists the six projects, links each to its card and steps with the arrows", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("./");
+    const cards = page.locator(".rail .rc:not([aria-hidden]) a");
+    await expect(cards).toHaveCount(6);
+    for (const [i, slug] of ["talentgraph", "veridian", "flowrescue-ai", "apex-engine", "terranexus-ai", "liwalink-nexus"].entries())
+      await expect(cards.nth(i)).toHaveAttribute("href", `#p-${slug}`);
+    await page.locator(".rail").scrollIntoViewIfNeeded();
+    await expect(page.locator(".rail-n")).toHaveText("01");
+    await page.getByRole("button", { name: "Next project" }).click();
+    await expect(page.locator(".rail-n")).toHaveText("02");
+    await page.getByRole("button", { name: "Previous project" }).click();
+    await page.getByRole("button", { name: "Previous project" }).click();
+    await expect(page.locator(".rail-n")).toHaveText("06");
+  });
+});

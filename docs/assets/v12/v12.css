@@ -346,6 +346,59 @@ html:not(.motion) .rot>span:first-child{transform:none;opacity:1}
   .orb-hud{margin:0 28px 18px;white-space:nowrap}
   .orb-hud em{display:none}
 }
+/* intro loader */
+.loader{display:none;position:fixed;inset:0;z-index:300;pointer-events:none;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,56px);background:var(--bg);clip-path:inset(0% 0% 0% 0%)}
+.intro .loader{display:flex;animation:ldOut .5s 3s forwards}
+.ld-top{display:flex;justify-content:space-between;gap:16px;font:500 14px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ld-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:20px}
+.ld-name{font:700 clamp(26px,4.4vw,64px)/.95 var(--disp);letter-spacing:-.045em;text-transform:uppercase;color:var(--ink)}
+.ld-name span{color:var(--acc)}
+.ld-n{font:500 clamp(56px,9vw,128px)/.8 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ld-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%}
+@keyframes ldOut{to{opacity:0;visibility:hidden}}
+
+/* odometer */
+.stat strong .odo{font-size:inherit;line-height:1}
+.odo{display:inline-flex;height:1em;overflow:hidden;line-height:1;vertical-align:top}
+.odo i{display:block;font-style:normal}
+.os::before{content:attr(data-c);white-space:pre}
+.od{height:1em;overflow:hidden}
+.od::before{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";display:block;white-space:pre;line-height:1;transition:transform 1.9s cubic-bezier(.16,1,.3,1) calc(var(--k)*75ms)}
+.go .od::before{transform:translateY(calc((var(--d) + 10)*-1em))}
+
+/* project index rail */
+.rail{position:relative;overflow:clip;margin-bottom:clamp(48px,7vw,88px)}
+.rail-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.rail-k{margin:0;font:500 14px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.rail-n{color:var(--acc)}
+.rail-ctl{display:flex;gap:8px;margin:0}
+.rail-b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 18px/1 var(--disp);cursor:pointer;transition:border-color .25s,background-color .25s,color .25s}
+.rail-b:hover{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+.rail-track{list-style:none;margin:0;padding:8px var(--pad) 24px;display:flex;gap:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail-track::-webkit-scrollbar{display:none}
+.rc{flex:none;width:clamp(260px,24vw,350px);scroll-snap-align:center;transform-origin:50% 100%}
+.rc a{display:flex;flex-direction:column;gap:12px;height:100%;padding:12px 12px 18px;border:1px solid var(--line2);border-radius:var(--r3);background:var(--s1);transition:border-color .35s,box-shadow .35s}
+.rc-shot{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r2);background:#fff}
+.rc-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;-webkit-user-drag:none}
+.rc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:4px;font:600 14px/1 var(--mono);color:var(--acc)}
+.rc-meta .ev{font-size:12.5px;font-weight:500}
+.rc b{padding-inline:4px;font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.rc-v{padding-inline:4px;font-size:14.5px;line-height:1.4}
+.rc.on a,.rc a:hover{border-color:color-mix(in oklab,var(--acc) 55%,var(--line2));box-shadow:0 30px 70px -34px color-mix(in oklab,var(--acc) 50%,transparent)}
+.rail.rail-on .rail-track{display:grid;overflow:visible;padding:8px 0 110px;margin-bottom:-86px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.rail.rail-on .rail-track.grab{cursor:grabbing}
+.rail.rail-on .rc{grid-area:1/1;will-change:transform}
+.rail.rail-on .rc-shot img{scale:1.16}
+.has-cursor .rail.rail-on .rail-track{cursor:none}
+@media (max-width:640px){.rc{width:min(76vw,300px)}.rail-hint{display:none}}
+
+/* cross-page transition */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .4s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vtIn .7s cubic-bezier(.7,0,.2,1) both}
+@keyframes vtOut{to{opacity:.4;transform:translateY(-3%) scale(.985)}}
+@keyframes vtIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .has-cursor .orb-view{cursor:none}
